@@ -1,6 +1,6 @@
 This and connected pages summarise some of the design notes of [SONATA's Gatekeeper](https://github.com/sonata-nfv/son-gkeeper).
 
-# Download package file
+# [Download package file](https://github.com/sonata-nfv/son-gkeeper/issues/430)
 
 From [sonata-nfv/son-catalogue-repos#157](https://github.com/sonata-nfv/son-catalogue-repos/issues/157):
 > Package files (son-packages) are currently identified by the a uuid (same way as descriptors are). This uuid is now included in the package descriptor meta-data when it is stored in the catalogue. It takes a new field called "son_package_uuid". Thus, every stored package descriptor now is linked to its stored package file.
