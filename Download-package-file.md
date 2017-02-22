@@ -1,4 +1,6 @@
-[#430](https://github.com/sonata-nfv/son-gkeeper/issues/430) 
+See [#430](https://github.com/sonata-nfv/son-gkeeper/issues/430).
+
+V2.0 of the SONATA Service Platform allows the SDK to download only the meta-data related to a package. We want to be able to download the exact package file that has been uploaded.
 
 From [sonata-nfv/son-catalogue-repos#157](https://github.com/sonata-nfv/son-catalogue-repos/issues/157):
 > Package files (son-packages) are currently identified by the a uuid (same way as descriptors are). This uuid is now included in the package descriptor meta-data when it is stored in the catalogue. It takes a new field called "son_package_uuid". Thus, every stored package descriptor now is linked to its stored package file.
