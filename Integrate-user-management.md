@@ -15,6 +15,12 @@ The complete API (still a WiP) might be:
 * `GET /users`: lists all users:
   * `GET /users?limit=10&offset=0`: lists all users with pagination (default values for `limit`and `offset` shown);
 * `GET /users/:user_name`: lists data on a specific user (**Note:** `user_name` is used, not `user_uuid`);
+* `PUT /users/:user_name`: updates data on a specific user (**Note:** `user_name` is used, not `user_uuid`);
+* `DELETE /users/:user_name`: deletes data on a specific user (**Note:** `user_name` is used, not `user_uuid`);
+  * it's ok if we do not delete the user record but just mark it as '`DELETED`', disallowing him/her from logging in;
+* `POST /users/:user_name/session`: creates a session for that specific user (**Note:** `user_name` is used, not `user_uuid`);
+* `DELETE /users/:user_name/session`: deletes the existing session for that specific user (**Note:** `user_name` is used, not `user_uuid`, and only one session per user is assumed);
+
 
 # Existing User Management API
 
