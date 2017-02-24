@@ -39,8 +39,8 @@ User authorization management | POST | /users/<username>/authorizations | 200: O
 
 Action | HTTP method | Path | Response | Requires token | Notes
 ------ | ----------- | ---- | -------- | -------------- | -----
-root | POST | / | 200 ok<br>40X: Unauthorized/Forbidden | none
-Log | POST | /log | 200 ok<br>40X: Unauthorized/Forbidden | none
+root | POST | / | 200 OK<br>40X: Unauthorized/Forbidden | none
+Log | POST | /log | 200 OK<br>40X: Unauthorized/Forbidden | none
 User Registration | POST | /api/v1/register/user | 201 Created<br>400: Bad request | none
 Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad request | none
 User Log-in | POST | /api/v1/login/user | 200: OK<br>401: Unauthorized | none
@@ -49,6 +49,6 @@ Log-out | POST | /sessions/logout | 204: No Content<br>401: Unauthorized | beare
 Token Authentication | POST | /api/v1/authenticate | 200: OK<br>401: Unauthorized | bearer id_token | Unused
 Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized | bearer access_token
 Userinfo<br>(OAuth 2.0 Claims) | POST | /api/v1/userinfo | 200: OK<br>401: Unauthorized | bearer access_token
-Token Refresh | POST | /api/v1/? | Not implemented yet
-User profile update | POST | /api/v1/users | Not implemented yet
-User authorization management | POST | /api/v1/roles | Not implemented yet
+Token Refresh | POST | /api/v1/refresh | WIP
+User profile update | POST | /api/v1/users/? | WIP
+User authorization management | POST | /api/v1/roles/? | WIP
