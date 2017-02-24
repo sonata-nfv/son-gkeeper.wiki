@@ -45,7 +45,7 @@ User Registration | POST | /api/v1/register/user | 201 Created<br>400: Bad reque
 Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad request | none
 User Log-in | POST | /api/v1/login/user | 200: OK<br>401: Unauthorized | none
 Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | none					  
-Log-out | POST | /sessions/logout | 204: No Content<br>401: Unauthorized | bearer access_token
+Log-out | POST | /api/v1/logout | 204: No Content<br>401: Unauthorized | bearer access_token
 Token Authentication | POST | /api/v1/authenticate | 200: OK<br>401: Unauthorized | bearer id_token | Unused
 Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized | bearer access_token
 Userinfo<br>(OAuth 2.0 Claims) | POST | /api/v1/userinfo | 200: OK<br>401: Unauthorized | bearer access_token
