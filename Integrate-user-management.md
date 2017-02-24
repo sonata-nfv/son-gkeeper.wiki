@@ -24,53 +24,13 @@ The complete API (still a WiP) might be (**Note:** `user_name` is used, not `use
 
 # Existing User Management API
 
-Action HTTP
-method
-Path Response Requires token
-Registration POST /sessions/register
-❼ 200 OK
-❼ 40X
-Unauthorized/Forbidden
-none
-Log-in POST /sessions/login
-❼ 200 OK
-❼ 40X
-Unauthorized/Forbidden
-none
-Log-out POST /sessions/logout
-❼ 200 OK
-❼ 40X
-Unauthorized/Forbidden
-bearer token
-Token Authentication
-POST /sessions/auth
-❼ 200 OK
-❼ 40X
-Unauthorized/Forbidden
-bearer token
-Token Authorization
-POST /sessions/authorize
-❼ 200 OK
-❼ 40X
-Unauthorized/Forbidden
-bearer token
-Userinfo
-(OAuth 2.0
-Claims)
-POST /users/<username>/userinfo
-❼ 200 OK
-❼ 40X
-Unauthorized/Forbidden
-bearer token
-User profile update
-POST /users/<username>/profile
-❼ 200 OK
-❼ 40X
-Unauthorized/Forbidden
-bearer token
-User authorization
-management
-POST /users/<username>/authorizations
-❼ 200 OK
-❼ 40X
-Unauthorized/Forbidden
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Registration | POST | /sessions/register | 200 ok<br>40X: Unauthorized/Forbidden | none
+Log-in | POST | /sessions/login | 200: OK<br>40X: Unauthorized/Forbidden | none															  
+Log-out | POST | /sessions/logout | 200: OK<br>40X: Unauthorized/Forbidden | bearer token
+Token Authentication | POST | /sessions/auth | 200: OK<br>40X: Unauthorized/Forbidden | bearer token
+Token Authorization | POST | /sessions/authorize | 200: OK<br>40X: Unauthorized/Forbidden | bearer token
+Userinfo<br>(OAuth 2.0 Claims) | POST | /users/<username>/userinfo | 200: OK<br>40X: Unauthorized/Forbidden | bearer token
+User profile update | POST | /users/<username>/profile | 200: OK<br> 40X: Unauthorized/Forbidden | bearer token
+User authorization management | POST | /users/<username>/authorizations | 200: OK<br> 40X: Unauthorized/Forbidden | none
