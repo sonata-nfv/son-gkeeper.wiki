@@ -34,3 +34,21 @@ Token Authorization | POST | /sessions/authorize | 200: OK<br>40X: Unauthorized/
 Userinfo<br>(OAuth 2.0 Claims) | POST | /users/<username>/userinfo | 200: OK<br>40X: Unauthorized/Forbidden | bearer token
 User profile update | POST | /users/<username>/profile | 200: OK<br> 40X: Unauthorized/Forbidden | bearer token
 User authorization management | POST | /users/<username>/authorizations | 200: OK<br> 40X: Unauthorized/Forbidden | none
+
+# Updated User Management API (Initial release Paderborn F2F)
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+root | POST | / | 200 ok<br>40X: Unauthorized/Forbidden | none
+Log | POST | /log | 200 ok<br>40X: Unauthorized/Forbidden | none
+User Registration | POST | /api/v1/register/user | 200 ok<br>400: Bad request | none
+Service Registration | POST | /api/v1/register/service | 200 ok<br>400: Bad request | none
+User Log-in | POST | /api/v1/login/user | 200: OK<br>401: Unauthorized | none
+Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | none					  
+Log-out | POST | /sessions/logout | 204: OK<br>401: Unauthorized | bearer access_token
+Token Authentication | POST | /api/v1/authenticate | 200: OK<br>401: Unauthorized | bearer id_token
+Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized | bearer token
+Userinfo<br>(OAuth 2.0 Claims) | POST | /api/v1/userinfo | 200: OK<br>401: Unauthorized | bearer access_token
+Token Refresh | POST | /api/v1/? | Not implemented yet
+User profile update | POST | /api/v1/users | Not implemented yet
+User authorization management | POST | /api/v1/roles | Not implemented yet
