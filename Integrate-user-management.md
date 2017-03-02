@@ -53,7 +53,7 @@ Token Refresh | POST | /api/v1/refresh | DEPRECATED
 User profile update | POST | /api/v1/users/? | WIP
 User authorization management | POST | /api/v1/roles/? | WIP
 
-Token Authorization Endpoint:
-POST /api/v1/authorize/?
-Expected query from Gatekeeper API, e.g.
-/api/v1/authorize?path=/services/&method=GET
+# Proposed Authorization Endpoint:
+* `/api/v1/authorize/?`: 
+POST 
+Expected query from Gatekeeper API, e.g. `/api/v1/authorize?path=/services/&method=GET`
