@@ -46,9 +46,14 @@ Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad
 User Log-in | POST | /api/v1/login/user | 200: OK<br>401: Unauthorized | none
 Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | none					  
 Log-out | POST | /api/v1/logout | 204: No Content<br>401: Unauthorized | bearer access_token
-Token Authentication | POST | /api/v1/authenticate | 200: OK<br>401: Unauthorized | bearer id_token | Unused
+Token Authentication | POST | /api/v1/authenticate | 200: OK<br>401: Unauthorized | bearer id_token | DEPRECATED
 Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized | bearer access_token
 Userinfo<br>(OAuth 2.0 Claims) | POST | /api/v1/userinfo | 200: OK<br>401: Unauthorized | bearer access_token
-Token Refresh | POST | /api/v1/refresh | WIP
+Token Refresh | POST | /api/v1/refresh | DEPRECATED
 User profile update | POST | /api/v1/users/? | WIP
 User authorization management | POST | /api/v1/roles/? | WIP
+
+Token Authorization Endpoint:
+POST /api/v1/authorize/?
+Expected query from Gatekeeper API, e.g.
+/api/v1/authorize?path=/services/&method=GET
