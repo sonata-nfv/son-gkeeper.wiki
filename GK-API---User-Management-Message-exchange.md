@@ -128,7 +128,7 @@ User Management expected message format for both User or Service to logout:
 
 Examples:
 `url = URI("http://<address>:<port>/api/v1/logout")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0..."` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
@@ -136,10 +136,13 @@ Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized  |
 
 User Management expected message format:
 
-Examples:
-
-
 # Authorization Endpoint:
 * `/api/v1/authorize/?`: 
 POST 
 Expected query from Gatekeeper API, e.g. `/api/v1/authorize?path=/services/&method=GET`
+
+Examples:
+`url = URI("http://<address>:<port>/api/v1/authorize")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+
+
