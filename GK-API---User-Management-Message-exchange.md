@@ -54,7 +54,7 @@ User Management expected message format:
       "protocol": "openid-connect",
       "fullScopeAllowed": false}`
 
-Examples:
+Examples: <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/register/user")` <br>
 `request.content_type = 'application/json'` <br>
@@ -95,7 +95,7 @@ encoded_username_password = base64.encode64("username"+":"+"password") <br>
 `username = plain_pass.split(':').first # params[:username]` <br>
 `password = plain_pass.split(':').last # params[:password]` <br>
 
-Examples:
+Examples: <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/login/user")` <br>
 `request["authorization"] = 'Basic YWRtaW46YWRtaW4="` <br>
@@ -112,7 +112,7 @@ encoded_clientName_secret = base64.encode64("clientName"+":"+"secret") <br>
 `clientName = plain_pass.split(':').first # params[:clientName]` <br>
 `secret = plain_pass.split(':').last # params[:secret]` <br>
 
-Examples:
+Examples: <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/login/service")` <br>
 `request["authorization"] = 'Basic YWRtaW46YWRtaW4="` <br>
@@ -131,7 +131,7 @@ User Management expected message format for both User or Service to logout:
 - User Management parses authorization header this way: <br>
 `user_token = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
 
-Examples:
+Examples: <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/logout")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
@@ -164,7 +164,7 @@ This is critical because the User Management needs to know which is the resource
 - Body: x-www-form-urlencoded form <br>
 `payload = "path=%2FpathTotheResource&method=httpMethod"`
 
-Examples using `application/json`:
+Examples using `application/json`: <br>
 - User requests to GET a descriptor from SP Catalogues <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/authorize")` <br>
