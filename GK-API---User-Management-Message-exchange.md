@@ -7,19 +7,19 @@ Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad
 
 User Management expected message format:
 
-- Content-type: JSON recommended<br>
-`request.content_type == 'application/x-www-form-urlencoded'` 
+- Content-type: JSON recommended <br>
+`request.content_type == 'application/x-www-form-urlencoded'` <br> 
 `request.content_type == 'application/json'`
 
 - User Registration JSON object:
 
-`{"username" => "tester",`
-          `"enabled" => true,`
+`{"username" => "user",
+          "enabled" => true,
           "totp" => false,
           "emailVerified" => false,
           "firstName" => "User",
           "lastName" => "Sample",
-          "email" => "tester.sample@email.com.br",
+          "email" => "user.sample@email.com.br",
           "credentials" => [
               {"type" => "password",
                "value" => "1234"}
