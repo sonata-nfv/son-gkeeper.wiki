@@ -31,6 +31,30 @@ User Management expected message format:
           "clientRoles" => {},
           "groups" => []}`
 
+- Service Registration JSON object:
+
+`{"clientId": "myclient",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "1234",
+      "redirectUris": [
+          "/auth/myclient"
+      ],
+      "webOrigins": [],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "fullScopeAllowed": false
+  }`
+
 Examples:
 
 
