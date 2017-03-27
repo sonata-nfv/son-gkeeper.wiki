@@ -83,7 +83,7 @@ Action | HTTP method | Path | Response | Requires token
 User Log-in | POST | /api/v1/login/user | 200: OK<br>401: Unauthorized | No
 Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | No
 
-User Management expected message format:
+User Management expected message format for User Login:
 - Authorization header must include a string following the next pattern: <br>
 encoded_username_password = base64.encode64("username"+":"+"password") <br>
 `request.env["HTTP_AUTHORIZATION"] = "Basic encoded_username_password"` <br>
@@ -95,7 +95,25 @@ encoded_username_password = base64.encode64("username"+":"+"password") <br>
 `password = plain_pass.split(':').last # params[:password]` <br>
 
 Examples:
+`url = URI("http://<address>:<port>/api/v1/login/user")` <br>
+`request["authorization"] = 'Basic YWRtaW46YWRtaW4="` <br>
 
+User Management expected message format for Service Login:
+- Authorization header must include a string following the next pattern: <br>
+encoded_clientName_password = base64.encode64("clientName"+":"+"secret") <br>
+`request.env["HTTP_AUTHORIZATION"] = "Basic encoded_clientName_password"` <br>
+
+- User Management parses authorization header this way: <br>
+`pass = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
+`plain_pass  = Base64.decode64(pass)` <br>
+`clientName = plain_pass.split(':').first # params[:clientName]` <br>
+`secret = plain_pass.split(':').last # params[:secret]` <br>
+
+Examples:
+`url = URI("http://<address>:<port>/api/v1/login/service")` <br>
+`request["authorization"] = 'Basic YWRtaW46YWRtaW4="` <br>
+
+--------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------			  
