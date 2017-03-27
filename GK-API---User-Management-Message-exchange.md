@@ -8,8 +8,8 @@ Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad
 User Management expected message format:
 
 - Content-type: JSON recommended <br>
-`request.content_type == 'application/x-www-form-urlencoded'` <br> 
-`request.content_type == 'application/json'`
+`request.content_type = 'application/x-www-form-urlencoded'` <br> 
+`request.content_type = 'application/json'`
 
 - User Registration JSON object:
 
@@ -52,10 +52,29 @@ User Management expected message format:
       "publicClient": false,
       "frontchannelLogout": false,
       "protocol": "openid-connect",
-      "fullScopeAllowed": false
-  }`
+      "fullScopeAllowed": false}`
 
 Examples:
+
+url = URI("http://<address>:<port>/api/v1/register/user")
+`request.content_type = 'application/json'`
+`request.body = {"username" => "sampleuser",
+          "enabled" => true,
+          "totp" => false,
+          "emailVerified" => false,
+          "firstName" => "User",
+          "lastName" => "Sample",
+          "email" => "user.sample@email.com.br",
+          "credentials" => [
+              {"type" => "password",
+               "value" => "1234"}
+          ],
+          "requiredActions" => [],
+          "federatedIdentities" => [],
+          "attributes" => {"developer" => ["true"], "customer" => ["false"], "admin" => ["false"]},
+          "realmRoles" => [],
+          "clientRoles" => {},
+          "groups" => ["developers"]}`
 
 
 Action | HTTP method | Path | Response | Requires token
