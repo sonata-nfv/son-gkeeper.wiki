@@ -7,7 +7,7 @@ Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad
 
 User Management expected message format:
 
-- Content-type: JSON recommended
+- Content-type: JSON recommended<br>
 `request.content_type == 'application/x-www-form-urlencoded'` 
 `request.content_type == 'application/json'`
 
