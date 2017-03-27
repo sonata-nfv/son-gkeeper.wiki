@@ -2,13 +2,13 @@
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-User Registration | POST | /api/v1/register/user | 201 Created<br>400: Bad request
-Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad request
+User Registration | POST | /api/v1/register/user | 201 Created<br>400: Bad request | No
+Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad request | No
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-User Log-in | POST | /api/v1/login/user | 200: OK<br>401: Unauthorized
-Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized
+User Log-in | POST | /api/v1/login/user | 200: OK<br>401: Unauthorized | No
+Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | No
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------			  
