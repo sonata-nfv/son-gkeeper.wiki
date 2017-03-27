@@ -1,4 +1,4 @@
-# Updated User Management API (Initial release version)
+# User Management API Input Message definition (Initial release version)
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
@@ -6,7 +6,7 @@ User Registration | POST | /api/v1/register/user | 201 Created<br>400: Bad reque
 Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad request | No
 
 User Management expected message format:
-
+- HTTP method: POST <br>
 - Content-type: JSON recommended <br>
 `request.content_type = 'application/x-www-form-urlencoded'` <br> 
 `request.content_type = 'application/json'`
@@ -55,7 +55,7 @@ User Management expected message format:
       "fullScopeAllowed": false}`
 
 Examples:
-
+`POST` <br>
 `url = URI("http://<address>:<port>/api/v1/register/user")` <br>
 `request.content_type = 'application/json'` <br>
 `request.body = {"username" => "sampleuser",
@@ -84,6 +84,7 @@ User Log-in | POST | /api/v1/login/user | 200: OK<br>401: Unauthorized | No
 Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | No
 
 User Management expected message format for User Login:
+- HTTP method: POST <br>
 - Authorization header must include a string following the next pattern: <br>
 encoded_username_password = base64.encode64("username"+":"+"password") <br>
 `request.env["HTTP_AUTHORIZATION"] = "Basic encoded_username_password"` <br>
@@ -95,10 +96,12 @@ encoded_username_password = base64.encode64("username"+":"+"password") <br>
 `password = plain_pass.split(':').last # params[:password]` <br>
 
 Examples:
+`POST` <br>
 `url = URI("http://<address>:<port>/api/v1/login/user")` <br>
 `request["authorization"] = 'Basic YWRtaW46YWRtaW4="` <br>
 
 User Management expected message format for Service Login:
+- HTTP method: POST <br>
 - Authorization header must include a string following the next pattern: <br>
 encoded_clientName_secret = base64.encode64("clientName"+":"+"secret") <br>
 `request.env["HTTP_AUTHORIZATION"] = "Basic encoded_clientName_secret"` <br>
@@ -110,6 +113,7 @@ encoded_clientName_secret = base64.encode64("clientName"+":"+"secret") <br>
 `secret = plain_pass.split(':').last # params[:secret]` <br>
 
 Examples:
+`POST` <br>
 `url = URI("http://<address>:<port>/api/v1/login/service")` <br>
 `request["authorization"] = 'Basic YWRtaW46YWRtaW4="` <br>
 
@@ -120,6 +124,7 @@ Action | HTTP method | Path | Response | Requires token
 Log-out | POST | /api/v1/logout | 204: No Content<br>401: Unauthorized | Yes
 
 User Management expected message format for both User or Service to logout:
+- HTTP method: POST <br>
 - Authorization header must include a string following the next pattern: <br>
 `request.env["HTTP_AUTHORIZATION"] = "Bearer <access_token>` <br>
 
@@ -127,6 +132,7 @@ User Management expected message format for both User or Service to logout:
 `user_token = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
 
 Examples:
+`POST` <br>
 `url = URI("http://<address>:<port>/api/v1/logout")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
 
@@ -135,14 +141,53 @@ Action | HTTP method | Path | Response | Requires token
 Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized  | Yes
 
 User Management expected message format:
+- HTTP method: POST <br>
+- Authorization header must include a string following the next pattern: <br>
+`request.env["HTTP_AUTHORIZATION"] = "Bearer <access_token>` <br>
 
-# Authorization Endpoint:
-* `/api/v1/authorize/?`: 
-POST 
-Expected query from Gatekeeper API, e.g. `/api/v1/authorize?path=/services/&method=GET`
+- Content-type: JSON or x-www-form-urlencoded are supported <br>
+`request.content_type = 'application/x-www-form-urlencoded'` <br> 
+`request.content_type = 'application/json'`
 
-Examples:
+The Gatekeeper API needs to provide two critical parameters: <br>
+- provide the UrlPath the user is trying to access (/path) <br>
+- provide the HTTP method from the user request (GET, POST, PUT, DELETE, ...) <br>
+The Gatekeeper can provide this information to the User management in the request Body, using JSON or form formats.  <br>
+This is critical because the User Management needs to know which is the resource the user is trying to access through the URL path, and which is the action the user is trying to trigger through the HTTP method. The user management will evaluate if the user has the proper role to access the resource and read/write/execute the resource.
+
+- Body: JSON object <br>
+`{"path": "/pathTotheResource",` <br>
+` "method": "httpMethod"}` <br>
+
+- Body: x-www-form-urlencoded form <br>
+`payload = "path=%2FpathTotheResource&method=httpMethod"`
+
+Examples using `application/json`:
+- User requests to GET a descriptor from SP Catalogues <br>
+`POST` <br>
 `url = URI("http://<address>:<port>/api/v1/authorize")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request.content_type = 'application/json'` <br>
+`request.body = {"path": "/services", "method": "GET"}` <br>
 
+- User requests to POST a package to SP Catalogues <br>
+`POST` <br>
+`url = URI("http://<address>:<port>/api/v1/authorize")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request.content_type = 'application/json'` <br>
+`request.body = {"path": "/packages", "method": "POST"}` <br>
 
+Examples using `x-www-form-urlencoded`: <br>
+- User requests to GET a descriptor from SP Catalogues <br>
+`POST` <br>
+`url = URI("http://<address>:<port>/api/v1/authorize")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request.content_type = x-www-form-urlencoded'` <br>
+`request.body = "path/services&method=GET"` <br>
+
+- User requests to POST a package to SP Catalogues <br>
+`POST` <br>
+`url = URI("http://<address>:<port>/api/v1/authorize")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request.content_type = x-www-form-urlencoded'` <br>
+`request.body = "path/packages&method=POST"` <br>
