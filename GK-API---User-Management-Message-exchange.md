@@ -152,8 +152,8 @@ User Management expected message format:
 `request.content_type = 'application/json'`
 
 The Gatekeeper API needs to provide two critical parameters: <br>
-- provide the UrlPath the user is trying to access (/path) <br>
-- provide the HTTP method from the user request (GET, POST, PUT, DELETE, ...) <br>
+- provide the **UrlPath** the user is trying to access (/path) <br>
+- provide the **HTTP method** from the user request (GET, POST, PUT, DELETE, ...) <br>
 The Gatekeeper can provide this information to the User management in the request Body, using JSON or form formats.  <br>
 This is critical because the User Management needs to know which is the resource the user is trying to access through the URL path, and which is the action the user is trying to trigger through the HTTP method. The user management will evaluate if the user has the proper role to access the resource and read/write/execute the resource.
 
@@ -162,7 +162,7 @@ This is critical because the User Management needs to know which is the resource
 ` "method": "httpMethod"}` <br>
 
 - Body: x-www-form-urlencoded form <br>
-`payload = "path=%2FpathTotheResource&method=httpMethod"`
+`payload = "path=/pathTotheResource/?&method=httpMethod"`
 
 Examples using `application/json`: <br>
 - User requests to GET a descriptor from SP Catalogues <br>
