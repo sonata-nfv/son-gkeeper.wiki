@@ -6,14 +6,15 @@ User Registration | POST | /api/v1/register/user | 201 Created<br>400: Bad reque
 Service Registration | POST | /api/v1/register/service | 201 Created<br>400: Bad request | No
 
 User Management expected message format:
+
 - Content-type: JSON recommended
 `request.content_type == 'application/x-www-form-urlencoded'` 
 `request.content_type == 'application/json'`
 
 - User Registration JSON object:
 
-`{"username" => "tester",
-          "enabled" => true,
+`{"username" => "tester",`
+          `"enabled" => true,`
           "totp" => false,
           "emailVerified" => false,
           "firstName" => "User",
