@@ -134,7 +134,9 @@ User Management expected message format for both User or Service to logout:
 Examples:
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/logout")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+
+--------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
@@ -166,14 +168,14 @@ Examples using `application/json`:
 - User requests to GET a descriptor from SP Catalogues <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/authorize")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
 `request.content_type = 'application/json'` <br>
 `request.body = {"path": "/services", "method": "GET"}` <br>
 
 - User requests to POST a package to SP Catalogues <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/authorize")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
 `request.content_type = 'application/json'` <br>
 `request.body = {"path": "/packages", "method": "POST"}` <br>
 
@@ -181,13 +183,13 @@ Examples using `x-www-form-urlencoded`: <br>
 - User requests to GET a descriptor from SP Catalogues <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/authorize")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
 `request.content_type = x-www-form-urlencoded'` <br>
 `request.body = "path/services&method=GET"` <br>
 
 - User requests to POST a package to SP Catalogues <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/authorize")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJS...iAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0...'` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
 `request.content_type = x-www-form-urlencoded'` <br>
 `request.body = "path/packages&method=POST"` <br>
