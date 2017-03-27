@@ -86,7 +86,7 @@ Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | N
 User Management expected message format for User Login:
 - HTTP method: POST <br>
 - Authorization header must include a string following the next pattern: <br>
-encoded_username_password = base64.encode64("username"+":"+"password") <br>
+encoded_username_password = base64.strict_encode64("username"+":"+"password") <br>
 `request.env["HTTP_AUTHORIZATION"] = "Basic encoded_username_password"` <br>
 
 - User Management parses authorization header this way: <br>
