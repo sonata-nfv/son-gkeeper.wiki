@@ -56,8 +56,8 @@ User Management expected message format:
 
 Examples:
 
-url = URI("http://<address>:<port>/api/v1/register/user") >br>
-`request.content_type = 'application/json'`
+`url = URI("http://<address>:<port>/api/v1/register/user")` <br>
+`request.content_type = 'application/json'` <br>
 `request.body = {"username" => "sampleuser",
           "enabled" => true,
           "totp" => false,
