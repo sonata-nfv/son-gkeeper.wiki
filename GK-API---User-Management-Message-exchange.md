@@ -76,6 +76,7 @@ Examples:
           "clientRoles" => {},
           "groups" => ["developers"]}`
 
+--------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
@@ -84,14 +85,12 @@ Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | N
 
 User Management expected message format:
 - Authorization header must include a string following the next pattern: <br>
-encoded_username_password = encode.base64("username"+":"+"password") <br>
+encoded_username_password = base64.encode64("username"+":"+"password") <br>
 `request.env["HTTP_AUTHORIZATION"] = "Basic encoded_username_password"` <br>
 
-User Management parses authorization header this way: <br>
-
+- User Management parses authorization header this way: <br>
 `pass = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
 `plain_pass  = Base64.decode64(pass)` <br>
-
 `username = plain_pass.split(':').first # params[:username]` <br>
 `password = plain_pass.split(':').last # params[:password]` <br>
 
