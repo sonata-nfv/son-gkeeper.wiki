@@ -100,8 +100,8 @@ Examples:
 
 User Management expected message format for Service Login:
 - Authorization header must include a string following the next pattern: <br>
-encoded_clientName_password = base64.encode64("clientName"+":"+"secret") <br>
-`request.env["HTTP_AUTHORIZATION"] = "Basic encoded_clientName_password"` <br>
+encoded_clientName_secret = base64.encode64("clientName"+":"+"secret") <br>
+`request.env["HTTP_AUTHORIZATION"] = "Basic encoded_clientName_secret"` <br>
 
 - User Management parses authorization header this way: <br>
 `pass = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
@@ -119,10 +119,16 @@ Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------			  
 Log-out | POST | /api/v1/logout | 204: No Content<br>401: Unauthorized | Yes
 
-User Management expected message format:
+User Management expected message format for both User or Service to logout:
+- Authorization header must include a string following the next pattern: <br>
+`request.env["HTTP_AUTHORIZATION"] = "Bearer <access_token>` <br>
+
+- User Management parses authorization header this way: <br>
+`user_token = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
 
 Examples:
-
+`url = URI("http://<address>:<port>/api/v1/logout")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia1heHFrMzkxX0NpUUhmTm9nIn0..."` <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
