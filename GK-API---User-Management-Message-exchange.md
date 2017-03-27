@@ -12,11 +12,11 @@ Service Log-in | POST | /api/v1/login/service | 200: OK<br>401: Unauthorized | N
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------			  
-Log-out | POST | /api/v1/logout | 204: No Content<br>401: Unauthorized
+Log-out | POST | /api/v1/logout | 204: No Content<br>401: Unauthorized | Yes
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized
+Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized  | Yes
 
 # Authorization Endpoint:
 * `/api/v1/authorize/?`: 
