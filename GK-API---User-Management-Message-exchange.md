@@ -79,27 +79,47 @@ Examples: <br>
 **@jbonnet -> @dang03**: please provide some text with the meaning/options of each field in the example;
 ...also a minimal example and a full example would be great, with fields that are mandatory and must be verified.<br>
 <br>
-`username` => The user account name. REQUIRED <br>
-`enabled` => States if the user account is enabled. **true** by default. REQUIRED <br>
-`totp` => Time Based QR code authentication. **false** by default <br>
-`emailVerified` => States if the user has verified the provided email address. **false** by default. REQUIRED <br>
-`firstName` => User's first name. REQUIRED <br>
-`lastName` => User's last name. REQUIRED <br>
-`email` => User's email address. REQUIRED <br>
-`credentials` =>  <br>
-`{type` => Type of credential. Set to **password** for users. REQUIRED <br>
-`value}` =>  The user's password. REQUIRED <br>
-`requiredActions` => Required actions by the user to enable the account. Set it **[]** by default. REQUIRED <br>
-`federatedIdentities` => Links electronic user's identity. Set it **[]** by default.  <br>
-`attributes` =>  Custom dict to set user's properties. Each dict's key value is a list. This is used by son-gtkusr to assign User Type roles: <br>
-`{"userType" => ["true"]}` => User type declares the user role to be assigned. REQUIRED <br>
-`realmRoles` => User roles that enables permissions for realm scope. Set it **[]** by default. <br>
-`clientRoles` => User roles that enables permissions for micro-service scope. Set it **{}** by default. <br>
-`groups` => User aggregation groups. Set it **[]** by default. <br>
-
-
-
-
+User registration template definition:
+<br>
+`username`: The user account name. REQUIRED <br>
+`enabled`: States if the user account is enabled. **true** by default. REQUIRED <br>
+`totp`: Time Based QR code authentication. **false** by default <br>
+`emailVerified`: States if the user has verified the provided email address. **false** by default. REQUIRED <br>
+`firstName`: User's first name. REQUIRED <br>
+`lastName`: User's last name. REQUIRED <br>
+`email`: User's email address. REQUIRED <br>
+`credentials`:  <br>
+`{type`: Type of credential. Set to **password** for users. REQUIRED <br>
+`value}`:  The user's password. REQUIRED <br>
+`requiredActions`: Required actions by the user to enable the account. Set it **[]** by default. REQUIRED <br>
+`federatedIdentities`: Links electronic user's identity. Set it **[]** by default.  <br>
+`attributes`:  Custom dict to set user's properties. Each dict's key value is a list. This is used by son-gtkusr to assign User Type roles: <br>
+`{"userType": ["true"]}` => User type declares the user role to be assigned. REQUIRED <br>
+`realmRoles`: User roles that enables permissions for realm scope. Set it **[]** by default. <br>
+`clientRoles`: User roles that enables permissions for micro-service scope. Set it **{}** by default. <br>
+`groups`: User aggregation groups. Set it **[]** by default. <br>
+<br>
+Micro-service Client registration template definition:
+<br>
+`clientId`: "myclient". REQUIRED <br>
+`surrogateAuthRequired`: **false**,
+`enabled`: **true**. REQUIRED <br>
+`clientAuthenticatorType`: **client-secret**. REQUIRED <br>
+`secret`: "1234". REQUIRED <br>
+`redirectUris`:
+`["/auth/myclient"]`. REQUIRED <br>
+`webOrigins`: **[]**,
+`notBefore`: **0**,
+`bearerOnly`: **false**. REQUIRED <br>
+`consentRequired`: **false**. REQUIRED <br>
+`standardFlowEnabled`: **true**. REQUIRED <br>
+`implicitFlowEnabled`: **false**. REQUIRED <br>
+`directAccessGrantsEnabled`: **true**. REQUIRED <br>
+`serviceAccountsEnabled`: **true**. REQUIRED <br>
+`publicClient`: **false**. REQUIRED <br>
+`frontchannelLogout`: **false**,
+`protocol`: **"openid-connect"**. REQUIRED <br>
+`fullScopeAllowed`: **false**. REQUIRED <br>
 
 --------------------------------------------------------------------------------------------------
 
