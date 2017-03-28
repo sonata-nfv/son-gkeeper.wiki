@@ -101,25 +101,25 @@ User registration template definition:
 <br>
 Micro-service Client registration template definition:
 <br>
-`clientId`: "myclient". REQUIRED <br>
-`surrogateAuthRequired`: **false**,
-`enabled`: **true**. REQUIRED <br>
-`clientAuthenticatorType`: **client-secret**. REQUIRED <br>
-`secret`: "1234". REQUIRED <br>
-`redirectUris`:
-`["/auth/myclient"]`. REQUIRED <br>
-`webOrigins`: **[]**,
-`notBefore`: **0**,
-`bearerOnly`: **false**. REQUIRED <br>
-`consentRequired`: **false**. REQUIRED <br>
-`standardFlowEnabled`: **true**. REQUIRED <br>
+`clientId`: Micro-service name. REQUIRED <br>
+`surrogateAuthRequired`: Set **false** by default. <br>
+`enabled`: Set to **true** to enable the service account. REQUIRED <br>
+`clientAuthenticatorType`: Type of credentials. Set to **client-secret**. REQUIRED <br>
+`secret`: Service account password value. REQUIRED <br>
+`redirectUris`: Sets a redirect URI. It is not used but is a required field. <br>
+`["/auth/myclient"]`: Pattern of redirect URI. REQUIRED <br>
+`webOrigins`: Root of the micro-service. Set to **[]** by default. <br>
+`notBefore`: Internal parameter: Set to **0** by default. <br>
+`bearerOnly`: Set to **false**. REQUIRED <br>
+`consentRequired`: Set to **false**. REQUIRED <br>
+`standardFlowEnabled`: Enables standard token flow. Set to **true**. REQUIRED <br>
 `implicitFlowEnabled`: **false**. REQUIRED <br>
-`directAccessGrantsEnabled`: **true**. REQUIRED <br>
-`serviceAccountsEnabled`: **true**. REQUIRED <br>
-`publicClient`: **false**. REQUIRED <br>
-`frontchannelLogout`: **false**,
-`protocol`: **"openid-connect"**. REQUIRED <br>
-`fullScopeAllowed`: **false**. REQUIRED <br>
+`directAccessGrantsEnabled`: Enables service account auth flow. Set to **true**. REQUIRED <br>
+`serviceAccountsEnabled`: Enables a service account for the micro-service. Set to **true**. REQUIRED <br>
+`publicClient`: Disables auth. Set to **false**. REQUIRED <br>
+`frontchannelLogout`: Allows external logout. Set to **false**, <br>
+`protocol`: States the auth standard protocol. Set to **"openid-connect"**. REQUIRED <br>
+`fullScopeAllowed`: Enables admin role. Set to **false**. REQUIRED <br>
 
 --------------------------------------------------------------------------------------------------
 
