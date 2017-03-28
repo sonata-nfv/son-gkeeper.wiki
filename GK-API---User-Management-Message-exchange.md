@@ -53,29 +53,7 @@ User Management expected message format:
       "frontchannelLogout": false,
       "protocol": "openid-connect",
       "fullScopeAllowed": false}`
-
-Examples: <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/register/user")` <br>
-`request.content_type = 'application/json'` <br>
-`request.body = {"username" => "sampleuser",
-          "enabled" => true,
-          "totp" => false,
-          "emailVerified" => false,
-          "firstName" => "User",
-          "lastName" => "Sample",
-          "email" => "user.sample@email.com.br",
-          "credentials" => [
-              {"type" => "password",
-               "value" => "1234"}
-          ],
-          "requiredActions" => [],
-          "federatedIdentities" => [],
-          "attributes" => {"developer" => ["true"], "customer" => ["false"], "admin" => ["false"]},
-          "realmRoles" => [],
-          "clientRoles" => {},
-          "groups" => ["developers"]}`
-
+<br>
 **@jbonnet -> @dang03**: please provide some text with the meaning/options of each field in the example;
 ...also a minimal example and a full example would be great, with fields that are mandatory and must be verified.<br>
 <br>
@@ -121,6 +99,32 @@ Micro-service Client registration template definition:
 `frontchannelLogout`: Allows external logout. Set to **false**, <br>
 `protocol`: States the auth standard protocol. Set to **"openid-connect"**. REQUIRED <br>
 `fullScopeAllowed`: Enables admin role. Set to **false**. REQUIRED <br>
+<br>
+User 'sampleuser' registration example: <br>
+`POST` <br>
+`url = URI("http://<address>:<port>/api/v1/register/user")` <br>
+`request.content_type = 'application/json'` <br>
+`request.body = {"username" => "sampleuser",
+          "enabled" => true,
+          "totp" => false,
+          "emailVerified" => false,
+          "firstName" => "User",
+          "lastName" => "Sample",
+          "email" => "user.sample@email.com.br",
+          "credentials" => [
+              {"type" => "password",
+               "value" => "1234"}
+          ],
+          "requiredActions" => [],
+          "federatedIdentities" => [],
+          "attributes" => {"developer" => ["true"], "customer" => ["false"], "admin" => ["false"]},
+          "realmRoles" => [],
+          "clientRoles" => {},
+          "groups" => ["developers"]}` <br>
+<br>
+Micro-service'sampleclient' registration example: <br>
+`POST` <br>
+
 
 --------------------------------------------------------------------------------------------------
 
