@@ -79,6 +79,29 @@ Examples: <br>
 **@jbonnet -> @dang03**: please provide some text with the meaning/options of each field in the example;
 ...also a minimal example and a full example would be great, with fields that are mandatory and must be verified.
 
+`username` =>
+`enabled` => **true** by default
+`totp` => false,
+`emailVerified` => false,
+`firstName` => "User",
+`lastName` => "Sample",
+`email` => "user.sample@email.com.br",
+`credentials` => 
+    `type` => `password`
+    `value` => 
+          
+`requiredActions` => [],
+`federatedIdentities` => [],
+`attributes` => 
+    {"developer" => ["true"], "customer" => ["false"], "admin" => ["false"]},
+`realmRoles` => [],
+`clientRoles` => {},
+`groups` => []
+
+
+
+
+
 --------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
