@@ -76,6 +76,8 @@ Examples: <br>
           "clientRoles" => {},
           "groups" => ["developers"]}`
 
+@jbonnet -> @dang03: please provide some text with the meaning/options of each field in the example;
+
 --------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
@@ -105,6 +107,8 @@ User Management expected message format for Service Login:
 - Authorization header must include a string following the next pattern: <br>
 encoded_clientName_secret = base64.encode64("clientName"+":"+"secret") <br>
 `request.env["HTTP_AUTHORIZATION"] = "Basic encoded_clientName_secret"` <br>
+
+@jbonnet -> @dang03: don't you need to use (in `ruby`) `strict_encode64`, instead of `encode64`? The later adds a `\n` to the encoded string, at least in the version(s) I've been using...
 
 - User Management parses authorization header this way: <br>
 `pass = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
