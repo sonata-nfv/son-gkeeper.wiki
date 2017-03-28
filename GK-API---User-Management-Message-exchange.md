@@ -77,7 +77,7 @@ Examples: <br>
           "groups" => ["developers"]}`
 
 **@jbonnet -> @dang03**: please provide some text with the meaning/options of each field in the example;
-...also a minimal example and a full example would be great, with fields that are mandatory and must be verified.
+...also a minimal example and a full example would be great, with fields that are mandatory and must be verified.<br>
 <br>
 `username` => The user account name. REQUIRED <br>
 `enabled` => States if the user account is enabled. **true** by default. REQUIRED <br>
@@ -87,8 +87,8 @@ Examples: <br>
 `lastName` => User's last name. REQUIRED <br>
 `email` => User's email address. REQUIRED <br>
 `credentials` =>  <br>
-    `type` => Type of credential. Set to **password** for users. REQUIRED <br>
-    `value` =>  The user's password. REQUIRED <br>          
+`{type` => Type of credential. Set to **password** for users. REQUIRED <br>
+`value}` =>  The user's password. REQUIRED <br>
 `requiredActions` => Required actions by the user to enable the account. Set it **[]** by default. REQUIRED <br>
 `federatedIdentities` => Links electronic user's identity. Set it **[]** by default.  <br>
 `attributes` =>  Custom dict to set user's properties. Each dict's key value is a list. This is used by son-gtkusr to assign User Type roles: <br>
