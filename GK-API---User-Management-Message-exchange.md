@@ -84,7 +84,7 @@ User registration template definition:
 `username`: The user account name. REQUIRED <br>
 `enabled`: States if the user account is enabled. **true** by default. REQUIRED <br>
 `totp`: Time Based QR code authentication. **false** by default <br>
-`emailVerified`: States if the user has verified the provided email address. **false** by default. REQUIRED <br>
+`emailVerified`: States if user's email address is verified . **false** by default. REQUIRED <br>
 `firstName`: User's first name. REQUIRED <br>
 `lastName`: User's last name. REQUIRED <br>
 `email`: User's email address. REQUIRED <br>
@@ -93,7 +93,8 @@ User registration template definition:
 `value}`:  The user's password. REQUIRED <br>
 `requiredActions`: Required actions by the user to enable the account. Set it **[]** by default. REQUIRED <br>
 `federatedIdentities`: Links electronic user's identity. Set it **[]** by default.  <br>
-`attributes`:  Custom dict to set user's properties. Each dict's key value is a list. This is used by son-gtkusr to assign User Type roles: <br>
+`attributes`:  Custom dict to set user's properties. Each dict's key value is a list. <br>
+This is used by son-gtkusr to assign User Type roles: <br>
 `{"userType": ["true"]}` => User type declares the user role to be assigned. REQUIRED <br>
 `realmRoles`: User roles that enables permissions for realm scope. Set it **[]** by default. <br>
 `clientRoles`: User roles that enables permissions for micro-service scope. Set it **{}** by default. <br>
