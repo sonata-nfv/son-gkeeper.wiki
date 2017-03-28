@@ -79,24 +79,24 @@ Examples: <br>
 **@jbonnet -> @dang03**: please provide some text with the meaning/options of each field in the example;
 ...also a minimal example and a full example would be great, with fields that are mandatory and must be verified.
 
-`username` =>
-`enabled` => **true** by default
-`totp` => false,
-`emailVerified` => false,
-`firstName` => "User",
-`lastName` => "Sample",
-`email` => "user.sample@email.com.br",
-`credentials` => 
-    `type` => `password`
-    `value` => 
-          
-`requiredActions` => [],
-`federatedIdentities` => [],
-`attributes` => 
-    {"developer" => ["true"], "customer" => ["false"], "admin" => ["false"]},
-`realmRoles` => [],
-`clientRoles` => {},
-`groups` => []
+`username` => The user account name. REQUIRED <br>
+`enabled` => States if the user account is enabled. **true** by default. REQUIRED <br>
+`totp` => Time Based QR code authentication. **false** by default <br>
+`emailVerified` => States if the user has verified the provided email address. **false** by default. REQUIRED <br>
+`firstName` => User's first name. REQUIRED <br>
+`lastName` => User's last name. REQUIRED <br>
+`email` => User's email address. REQUIRED <br>
+`credentials` =>  <br>
+    `type` => Type of credential. Set to **password** for users. REQUIRED <br>
+    `value` =>  The user's password. REQUIRED <br>
+<br>          
+`requiredActions` => States actions required by the user to enable the account. Set it **[]** by default. REQUIRED <br>
+`federatedIdentities` => Links electronic user's identity. Set it **[]** by default.  <br>
+`attributes` =>  Custom dict to set user's properties. Each dict's key value is a list. This is used by son-gtkusr to assign User Type roles: <br>
+    `{"userType" => ["true"]}` => User type declares the user role to be assigned. REQUIRED <br>
+`realmRoles` => User roles that enables permissions for realm scope. Set it **[]** by default. <br>
+`clientRoles` => User roles that enables permissions for micro-service scope. Set it **{}** by default. <br>
+`groups` => User aggregation groups. Set it **[]** by default. <br>
 
 
 
