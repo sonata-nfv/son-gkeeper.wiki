@@ -76,7 +76,8 @@ Examples: <br>
           "clientRoles" => {},
           "groups" => ["developers"]}`
 
-@jbonnet -> @dang03: please provide some text with the meaning/options of each field in the example;
+**@jbonnet -> @dang03**: please provide some text with the meaning/options of each field in the example;
+...also a minimal example and a full example would be great, with fields that are mandatory and must be verified.
 
 --------------------------------------------------------------------------------------------------
 
