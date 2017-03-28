@@ -91,7 +91,7 @@ User registration template definition:
 `credentials`:  <br>
 `{type`: Type of credential. Set to **password** for users. REQUIRED <br>
 `value}`:  The user's password. REQUIRED <br>
-`requiredActions`: Required actions by the user to enable the account. Set it **[]** by default. REQUIRED <br>
+`requiredActions`: User's actions to enable the account. Set it **[]** by default. REQUIRED <br>
 `federatedIdentities`: Links electronic user's identity. Set it **[]** by default.  <br>
 `attributes`:  Custom dict to set user's properties. Each dict's key value is a list. <br>
 This is used by son-gtkusr to assign User Type roles: <br>
