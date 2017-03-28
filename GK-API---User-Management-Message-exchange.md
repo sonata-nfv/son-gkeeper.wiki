@@ -122,9 +122,31 @@ User 'sampleuser' registration example: <br>
           "clientRoles" => {},
           "groups" => ["developers"]}` <br>
 <br>
-Micro-service'sampleclient' registration example: <br>
+Micro-service 'son-catalogue' registration example: <br>
 `POST` <br>
-
+`url = URI("http://<address>:<port>/api/v1/register/service")` <br>
+`request.content_type = 'application/json'` <br>
+`request.body = {"clientId"=> "son-catalogue",
+    "surrogateAuthRequired"=> false,
+    "enabled"=> true,
+    "clientAuthenticatorType"=> "client-secret",
+    "secret"=> "1234",
+    "redirectUris": [
+        "/auth/son-catalogue"
+    ],
+    "webOrigins"=> [],
+    "notBefore"=> 0,
+    "bearerOnly"=> false,
+    "consentRequired"=> false,
+    "standardFlowEnabled"=> true,
+    "implicitFlowEnabled"=> false,
+    "directAccessGrantsEnabled"=> true,
+    "serviceAccountsEnabled"=> true,
+    "publicClient"=> false,
+    "frontchannelLogout"=> false,
+    "protocol"=> "openid-connect",
+    "fullScopeAllowed"=> false
+}`
 
 --------------------------------------------------------------------------------------------------
 
