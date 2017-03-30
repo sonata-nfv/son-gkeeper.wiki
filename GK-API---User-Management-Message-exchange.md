@@ -267,3 +267,11 @@ Examples using `x-www-form-urlencoded`: <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
 `request.content_type = x-www-form-urlencoded'` <br>
 `request.body = "path/packages&method=POST"` <br>
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized  | Yes
+
+{"sub":"8031545e-d4da-4086-8cb2-a417f3460de2","name":"","preferred_username":"tester01","email":"tommy.jenkins@email.com.br"}
