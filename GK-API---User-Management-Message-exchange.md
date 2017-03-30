@@ -272,6 +272,33 @@ Examples using `x-www-form-urlencoded`: <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized  | Yes
+Userinfo (OIDC endpoint) | POST | /api/v1/userinfo  | 200: OK<br>401: Unauthorized  | Yes
 
-{"sub":"8031545e-d4da-4086-8cb2-a417f3460de2","name":"","preferred_username":"tester01","email":"tommy.jenkins@email.com.br"}
+The UserInfo Endpoint is an OAuth 2.0 Protected Resource that returns Claims about the authenticated End-User. To obtain the requested Claims about the End-User, the Client makes a request to the UserInfo Endpoint using an Access Token obtained through OpenID Connect Authentication. These Claims are normally represented by a JSON object that contains a collection of name and value pairs for the Claims. <br>
+
+User Management expected message format for Userinfo endpoint:
+- HTTP method: POST <br>
+- Authorization header must include a string following the next pattern: <br>
+`request.env["HTTP_AUTHORIZATION"] = "Bearer <user_access_token>` <br>
+
+- User Management parses authorization header this way: <br>
+`user_token = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
+
+Examples: <br>
+`POST` <br>
+`url = URI("http://<address>:<port>/api/v1/userinfo")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+
+- Response: <br>
+`{"sub":"8031545e-d4da-4086-8cb2-a417f3460de2","name":"myName myLastName","preferred_username":"tester01","given_name":"myName","family_name":"myLastName","email":"myname.company@email.com"}`
+
+- Where:
+`sub: Subject-Identifier for the End-User at the Issuer. Internal to the User management <br>
+`name`: End-User's full name in displayable form including all name parts <br>
+`preferred_username`: Shorthand name by which the End-User is referred to at the Service Platform <br>
+`given_name`: Given name(s) or first name(s) of the End-User <br>
+`family_name`: Surname(s) or last name(s) of the End-User <br>
+`email`: End-User's preferred e-mail address <br>
+
+- Gatekeeper API suggestion:
+In order to get the `username` from any user's Access Token, GK API should parse `preferred_username` from this request response.
