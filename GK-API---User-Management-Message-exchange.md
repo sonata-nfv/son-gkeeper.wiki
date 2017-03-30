@@ -292,13 +292,13 @@ Examples: <br>
 - Response: <br>
 `{"sub":"8031545e-d4da-4086-8cb2-a417f3460de2","name":"myName myLastName","preferred_username":"tester01","given_name":"myName","family_name":"myLastName","email":"myname.company@email.com"}`
 
-- Where:
-`sub: Subject-Identifier for the End-User at the Issuer. Internal to the User management <br>
+- Where: <br>
+`sub`: Subject-Identifier for the End-User at the Issuer. Internal to the User management <br>
 `name`: End-User's full name in displayable form including all name parts <br>
 `preferred_username`: Shorthand name by which the End-User is referred to at the Service Platform <br>
 `given_name`: Given name(s) or first name(s) of the End-User <br>
 `family_name`: Surname(s) or last name(s) of the End-User <br>
 `email`: End-User's preferred e-mail address <br>
 
-- Gatekeeper API suggestion:
-In order to get the `username` from any user's Access Token, GK API should parse `preferred_username` from this request response.
+- Gatekeeper API suggestion: <br>
+In order to get the `username` from any user's Access Token, **GK API should parse** `preferred_username` from this request response.
