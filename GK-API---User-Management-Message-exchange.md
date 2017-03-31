@@ -301,4 +301,30 @@ Examples: <br>
 `email`: End-User's preferred e-mail address <br>
 
 - Gatekeeper API suggestion: <br>
-In order to get the `username` from any user's Access Token, **GK API should parse** `preferred_username` from this request response.
+In order to get the `username` from any user's Access Token, **GK API should parse** `preferred_username` from this request response. <br>
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+UM Public Key | GET | /api/v1/public-key  | 200: OK<br>400: Bad request  | No
+
+This endpoint exposes the SONATA 'realm' `public key` from the Keycloak. The `public key` is required to decode the JWT (Access Token) and obtain its header, payload, and signature. This is the process required to verify the status of the token (expiration time). <br>
+
+User Management expected message format for Public key endpoint: <br>
+- HTTP method: GET <br>
+
+- User Management response: <br>
+It returns a `text/html;charset=utf-8` that contains string with the `public key`. The `public key` is not provided in PEM format, so the client requesting it will have to add `-----BEGIN PUBLIC KEY-----` at the beginning and `-----END PUBLIC KEY-----` at the end of the `public key`. <br>
+
+Examples: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/public-key")` <br>
+
+- Response: <br>
+`MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB`
+
+- PEM format Public key: <br>
+`-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB
+-----END PUBLIC KEY-----`
