@@ -315,7 +315,7 @@ User Management expected message format for Public key endpoint: <br>
 - HTTP method: GET <br>
 
 - User Management response: <br>
-It returns a `text/html;charset=utf-8` that contains string with the `public key`. The `public key` is not provided in PEM format, so the client requesting it will have to add `-----BEGIN PUBLIC KEY-----` at the beginning and `-----END PUBLIC KEY-----` at the end of the `public key`. <br>
+It returns a `text/html;charset=utf-8` that contains string with the `public key`. The `public key` is **not** provided in the encapsulated message format (Encapsulation Boundaries), so the client requesting it will have to add `-----BEGIN PUBLIC KEY-----` at the beginning and `-----END PUBLIC KEY-----` at the end of the `public key`. <br>
 
 Examples: <br>
 `GET` <br>
@@ -324,7 +324,7 @@ Examples: <br>
 - Response: <br>
 `MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB`
 
-- PEM format Public key: <br>
+- Client Encapsulated message format Public key: <br>
 `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB
 -----END PUBLIC KEY-----`
