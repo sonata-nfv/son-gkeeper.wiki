@@ -73,7 +73,7 @@ User registration template definition:
 `federatedIdentities`: Links electronic user's identity. Set it **[]** by default.  <br>
 `attributes`:  Custom dict to set user's properties. Each dict's key value is a list. <br>
 This is used by son-gtkusr to assign User Type roles: <br>
-`{"userType": ["Type of user"]}` => User type declares the user role to be assigned. REQUIRED <br>
+`{"userType": ["Type of user"]}`: User type declares the user role to be assigned (developer, customer..). REQUIRED <br>
 `realmRoles`: User roles that enables permissions for realm scope. Set it **[]** by default. <br>
 `clientRoles`: User roles that enables permissions for micro-service scope. Set it **{}** by default. <br>
 `groups`: User aggregation groups. Set it **[]** by default. <br>
