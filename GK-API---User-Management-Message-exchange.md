@@ -328,3 +328,24 @@ Examples: <br>
 `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB` <br>
 `-----END PUBLIC KEY-----`
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Translate username to User ID| POST | /api/v1/userid?username=  | 200: OK<br>400: Bad request  | No
+
+User Management expected message format for user ID endpoint: <br>
+- HTTP method: POST <br>
+
+- User Management response: <br>
+It returns the user ID for the given username.
+
+Examples: <br>
+`POST` <br>
+`url = URI("http://<address>:<port>/api/v1/userid?username=user01")` <br>
+
+- Response: <br>
+`{'userId': '773746-24fsf2-24dsr2-424dd'}`
+
+
