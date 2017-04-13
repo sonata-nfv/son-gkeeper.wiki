@@ -214,7 +214,7 @@ Examples: <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized  | Yes
+Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized | Yes
 
 User Management expected message format:
 - HTTP method: POST <br>
@@ -272,7 +272,7 @@ Examples using `x-www-form-urlencoded`: <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Userinfo (OIDC endpoint) | POST | /api/v1/userinfo  | 200: OK<br>401: Unauthorized  | Yes
+Userinfo (OIDC endpoint) | POST | /api/v1/userinfo | 200: OK<br>401: Unauthorized | Yes
 
 The UserInfo Endpoint is an OAuth 2.0 Protected Resource that returns Claims about the authenticated End-User. To obtain the requested Claims about the End-User, the Client makes a request to the UserInfo Endpoint using an Access Token obtained through OpenID Connect Authentication. These Claims are normally represented by a JSON object that contains a collection of name and value pairs for the Claims. <br>
 
@@ -307,7 +307,7 @@ In order to get the `username` from any user's Access Token, **GK API should par
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-UM Public Key | GET | /api/v1/public-key  | 200: OK<br>400: Bad request  | No
+UM Public Key | GET | /api/v1/public-key | 200: OK<br>400: Bad request  | No
 
 This endpoint exposes the SONATA 'realm' `public key` from the Keycloak. The `public key` is required to decode the JWT (Access Token) and obtain its header, payload, and signature. This is the process required to verify the status of the token (expiration time). <br>
 
@@ -333,7 +333,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Translate username to User ID| GET | /api/v1/userid <br> /api/v1/userid?username=  | 200: OK<br>400: Bad request  | Yes
+Translate username to User ID | GET | /api/v1/userid <br> /api/v1/userid?username= | 200: OK<br>400: Bad request | Yes
 
 User Management expected message format for user ID endpoint: <br>
 - HTTP method: GET <br>
@@ -360,18 +360,8 @@ Examples: <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-List registered users | GET | /api/v1/userid <br> /api/v1/users  | 200: OK<br>400: Bad request  | Yes
-
---------------------------------------------------------------------------------------------------
-
-Action | HTTP method | Path | Response | Requires token
------- | ----------- | ---- | -------- | --------------
-List registered client services | GET | /api/v1/userid <br> /api/v1/services  | 200: OK<br>400: Bad request  | Yes
-
---------------------------------------------------------------------------------------------------
-
-Action | HTTP method | Path | Response | Requires token
------- | ----------- | ---- | -------- | --------------
-List available roles | GET | /api/v1/userid <br> /api/v1/roles  | 200: OK<br>400: Bad request  | Yes
+List registered users | GET | /api/v1/users | 200: OK<br>400: Bad request | Yes
+List registered client services | GET | /api/v1/services | 200: OK<br>400: Bad request | Yes
+List available roles | GET | /api/v1/roles | 200: OK<br>400: Bad request | Yes
 
 
