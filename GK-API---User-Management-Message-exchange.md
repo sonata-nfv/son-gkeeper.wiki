@@ -368,7 +368,9 @@ List available roles | GET | /api/v1/roles | 200: OK<br>400: Bad request | Yes
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-List current user sessions | GET | /api/v1/sessions/users| 200: OK<br>400: Bad request | Yes
-List current client service sessions | GET | /api/v1/sessions/services| 200: OK<br>400: Bad request | Yes
+List current user sessions | GET | /api/v1/sessions/users | 200: OK<br>400: Bad request | Yes
+List user's sessions | GET | /api/v1/sessions/users/:username | 200: OK<br>400: Bad request | Yes
+List current client service sessions | GET | /api/v1/sessions/services | 200: OK<br>400: Bad request | Yes
+
 
 
