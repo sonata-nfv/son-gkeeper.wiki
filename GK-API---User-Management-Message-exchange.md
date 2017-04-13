@@ -333,7 +333,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Translate username to User ID| GET | /api/v1/userid?username=  | 200: OK<br>400: Bad request  | No
+Translate username to User ID| GET | /api/v1/userid <br> /api/v1/userid?username=  | 200: OK<br>400: Bad request  | yes
 
 User Management expected message format for user ID endpoint: <br>
 - HTTP method: GET <br>
