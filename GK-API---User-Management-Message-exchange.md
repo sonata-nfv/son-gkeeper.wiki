@@ -333,7 +333,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Translate username to User ID| GET | /api/v1/userid <br> /api/v1/userid?username=  | 200: OK<br>400: Bad request  | yes
+Translate username to User ID| GET | /api/v1/userid <br> /api/v1/userid?username=  | 200: OK<br>400: Bad request  | Yes
 
 User Management expected message format for user ID endpoint: <br>
 - HTTP method: GET <br>
@@ -355,5 +355,23 @@ Examples: <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
 `{'userId': '773746-24fsf2-24dsr2-424dd'}`
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+List registered users | GET | /api/v1/userid <br> /api/v1/users  | 200: OK<br>400: Bad request  | Yes
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+List registered client services | GET | /api/v1/userid <br> /api/v1/services  | 200: OK<br>400: Bad request  | Yes
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+List available roles | GET | /api/v1/userid <br> /api/v1/roles  | 200: OK<br>400: Bad request  | Yes
 
 
