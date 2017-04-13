@@ -337,14 +337,22 @@ Translate username to User ID| GET | /api/v1/userid <br> /api/v1/userid?username
 
 User Management expected message format for user ID endpoint: <br>
 - HTTP method: GET <br>
+- Authentication header includes the Access Token
+- Optional: username can be queried in the URL
 
 - User Management response: <br>
-It returns the user ID for the given username.
+It returns the user ID for the given Access Token or queried username
 
 Examples: <br>
 `GET` <br>
-`url = URI("http://<address>:<port>/api/v1/userid?username=user01")` <br>
+`url = URI("http://<address>:<port>/api/v1/userid")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`{'userId': '773746-24fsf2-24dsr2-424dd'}` <br>
 
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/userid?username=user01")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
 `{'userId': '773746-24fsf2-24dsr2-424dd'}`
 
