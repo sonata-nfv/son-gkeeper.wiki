@@ -333,7 +333,7 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Translate username to User ID| POST | /api/v1/userid?username=  | 200: OK<br>400: Bad request  | No
+Translate username to User ID| GET | /api/v1/userid?username=  | 200: OK<br>400: Bad request  | No
 
 User Management expected message format for user ID endpoint: <br>
 - HTTP method: POST <br>
@@ -342,7 +342,7 @@ User Management expected message format for user ID endpoint: <br>
 It returns the user ID for the given username.
 
 Examples: <br>
-`POST` <br>
+`GET` <br>
 `url = URI("http://<address>:<port>/api/v1/userid?username=user01")` <br>
 
 - Response: <br>
