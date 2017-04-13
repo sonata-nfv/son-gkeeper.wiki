@@ -336,7 +336,7 @@ Action | HTTP method | Path | Response | Requires token
 Translate username to User ID| GET | /api/v1/userid?username=  | 200: OK<br>400: Bad request  | No
 
 User Management expected message format for user ID endpoint: <br>
-- HTTP method: POST <br>
+- HTTP method: GET <br>
 
 - User Management response: <br>
 It returns the user ID for the given username.
