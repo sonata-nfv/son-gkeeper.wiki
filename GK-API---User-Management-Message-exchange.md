@@ -364,4 +364,11 @@ List registered users | GET | /api/v1/users | 200: OK<br>400: Bad request | Yes
 List registered client services | GET | /api/v1/services | 200: OK<br>400: Bad request | Yes
 List available roles | GET | /api/v1/roles | 200: OK<br>400: Bad request | Yes
 
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+List current user sessions | GET | /api/v1/sessions/users| 200: OK<br>400: Bad request | Yes
+List current client service sessions | GET | /api/v1/sessions/services| 200: OK<br>400: Bad request | Yes
+
 
