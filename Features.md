@@ -2,7 +2,7 @@ This page lists all the features the SONATA's Gatekeeper is capable of. It is a 
 
 # Users
 
-* [[User registration|Registration]]
+* [[Registration]](User registration)
 
 # Packages
 
