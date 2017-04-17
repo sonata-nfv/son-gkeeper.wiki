@@ -4,7 +4,7 @@ This page lists all the features the SONATA's Gatekeeper is capable of. It is a 
 
 * [[User registration|Registration]]
 
-# Packages on-boarding
+# Packages
 
 * [[Package on-boarding|On-boarding]]
 * [[Package updating|Updating]]
