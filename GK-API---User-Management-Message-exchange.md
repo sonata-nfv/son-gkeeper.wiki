@@ -421,6 +421,29 @@ Examples: <br>
   }
 ]`
 
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+BROKEN
+
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/roles")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`[
+  {
+    "id": "01f4eb68-be6e-4497-a35c-f885af23c17d",
+    "name": "customer",
+    "description": "${role_read-repositories},${role_write-repositories},${role_execute-catalogue}",
+    "scopeParamRequired": false,
+    "composite": false,
+    "clientRole": false,
+    "containerId": "5605a737-93ff-402d-a0fe-064f9b0f05dd"
+  },
+  ....
+]`
+
 
 --------------------------------------------------------------------------------------------------
 
