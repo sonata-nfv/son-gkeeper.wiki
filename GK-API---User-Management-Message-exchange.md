@@ -438,8 +438,7 @@ Examples: <br>
 `url = URI("http://<address>:<port>/api/v1/services?name=adapter")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
-`[
- {
+`{
     "id": "7653c60b-7324-4a2e-9a68-56b158f81c21",
     "clientId": "adapter",
     "surrogateAuthRequired": false,
@@ -452,8 +451,7 @@ Examples: <br>
       "http://localhost:8081"
     ],
 ....
-}
-]`
+}`
 
 `GET` <br>
 `url = URI("http://<address>:<port>/api/v1/roles")` <br>
@@ -494,18 +492,67 @@ Examples: <br>
 `url = URI("http://<address>:<port>/api/v1/sessions/users")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
+`[
+  {
+    "id": "18073909-1cd0-405a-988d-e7073717e2c3",
+    "username": "service-account-adapter",
+    "userId": "743676a5-cdd7-4e33-9c16-3bba5f3ff9cc",
+    "ipAddress": "127.0.0.1",
+    "start": 1492597076000,
+    "lastAccess": 1492597076000,
+    "clients": {
+      "78aab20b-78a2-49c3-a6c7-9115053d421f": "adapter"
+    }
+  },
+  {
+    "id": "3ae6e7f7-d144-4881-a354-45a16a78723c",
+    "username": "user04",
+    "userId": "c2e01595-81c8-4c9c-8b19-387cbb08ae62",
+    "ipAddress": "172.20.0.17",
+    "start": 1492597606000,
+    "lastAccess": 1492597606000,
+    "clients": {
+      "78aab20b-78a2-49c3-a6c7-9115053d421f": "adapter"
+    }
+  }
+]`
 
 Examples: <br>
 `GET` <br>
 `url = URI("http://<address>:<port>/api/v1/sessions/users/:username")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
+`[
+  {
+    "id": "3ae6e7f7-d144-4881-a354-45a16a78723c",
+    "username": "user04",
+    "userId": "c2e01595-81c8-4c9c-8b19-387cbb08ae62",
+    "ipAddress": "172.20.0.17",
+    "start": 1492597606000,
+    "lastAccess": 1492597606000,
+    "clients": {
+      "78aab20b-78a2-49c3-a6c7-9115053d421f": "adapter"
+    }
+  }
+]`
 
 Examples: <br>
 `GET` <br>
 `url = URI("http://<address>:<port>/api/v1/sessions/services")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
+`[
+  {
+    "clientId": "adapter",
+    "active": "4",
+    "id": "78aab20b-78a2-49c3-a6c7-9115053d421f"
+  },
+  {
+    "clientId": "son-catalogue",
+    "active": "1",
+    "id": "9325ee76-105a-434a-9d32-d6b6c03bc672"
+  }
+]`
 
 
 
