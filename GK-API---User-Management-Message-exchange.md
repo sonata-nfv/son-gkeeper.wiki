@@ -484,11 +484,28 @@ List current client service sessions | GET | /api/v1/sessions/services | 200: OK
 User Management expected message format for list sessions of users, user's sessions and sessions of client services: <br>
 - HTTP method: GET <br>
 - Authentication header includes the Access Token (Adapter token)
-- Optional: `username` can be queried in the URL
+- Optional: `username` can be added as parameter
 
 - User Management response: <br>
 It returns a list of current users sessions, or client services sessions, or a user's current sessions
 
+Examples: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/sessions/users")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+
+Examples: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/sessions/users/:username")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+
+Examples: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/sessions/services")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
 
 
 
