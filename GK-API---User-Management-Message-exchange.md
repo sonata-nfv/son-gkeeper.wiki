@@ -481,5 +481,14 @@ List current user sessions | GET | /api/v1/sessions/users | 200: OK<br>400: Bad 
 List user's sessions | GET | /api/v1/sessions/users/:username | 200: OK<br>400: Bad request | Yes
 List current client service sessions | GET | /api/v1/sessions/services | 200: OK<br>400: Bad request | Yes
 
+User Management expected message format for list sessions of users, user's sessions and sessions of client services: <br>
+- HTTP method: GET <br>
+- Authentication header includes the Access Token (Adapter token)
+- Optional: `username` can be queried in the URL
+
+- User Management response: <br>
+It returns a list of current users sessions, or client services sessions, or a user's current sessions
+
+
 
 
