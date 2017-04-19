@@ -122,6 +122,11 @@ User 'sampleuser' registration example: <br>
           "clientRoles" => {},
           "groups" => ["developers"]}` <br>
 <br>
+- Response: <br>
+`{
+  "username": "sampleuser",
+  "userId": "83c4118a-f25e-4963-b6fe-b5dedfed6503"
+}`
 Micro-service 'son-catalogue' registration example: <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/register/service")` <br>
@@ -146,12 +151,6 @@ Micro-service 'son-catalogue' registration example: <br>
     "frontchannelLogout"=> false,
     "protocol"=> "openid-connect",
     "fullScopeAllowed"=> false
-}`
-
-- Response: <br>
-`{
-  "username": "user04",
-  "userId": "83c4118a-f25e-4963-b6fe-b5dedfed6503"
 }`
 
 --------------------------------------------------------------------------------------------------
