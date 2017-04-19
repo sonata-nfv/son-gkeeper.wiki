@@ -148,6 +148,12 @@ Micro-service 'son-catalogue' registration example: <br>
     "fullScopeAllowed"=> false
 }`
 
+- Response: <br>
+`{
+  "username": "user04",
+  "userId": "83c4118a-f25e-4963-b6fe-b5dedfed6503"
+}`
+
 --------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
