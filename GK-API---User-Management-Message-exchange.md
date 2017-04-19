@@ -422,10 +422,38 @@ Examples: <br>
 ]`
 
 `GET` <br>
-`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
+`url = URI("http://<address>:<port>/api/v1/services")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
-BROKEN
+`[
+{
+    "id": "7653c60b-7324-4a2e-9a68-56b158f81c21",
+    "clientId": "adapter",
+    ....,
+},
+....
+]`
+
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/services?name=adapter")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`[
+ {
+    "id": "7653c60b-7324-4a2e-9a68-56b158f81c21",
+    "clientId": "adapter",
+    "surrogateAuthRequired": false,
+    "enabled": true,
+    "clientAuthenticatorType": "client-secret",
+    "redirectUris": [
+      "http://localhost:8081/adapter"
+    ],
+    "webOrigins": [
+      "http://localhost:8081"
+    ],
+....
+}
+]`
 
 `GET` <br>
 `url = URI("http://<address>:<port>/api/v1/roles")` <br>
