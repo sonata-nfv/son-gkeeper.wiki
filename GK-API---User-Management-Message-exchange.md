@@ -127,6 +127,7 @@ User 'sampleuser' registration example: <br>
   "username": "sampleuser",
   "userId": "83c4118a-f25e-4963-b6fe-b5dedfed6503"
 }`
+
 Micro-service 'son-catalogue' registration example: <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/register/service")` <br>
