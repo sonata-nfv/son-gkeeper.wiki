@@ -519,7 +519,7 @@ Examples: <br>
 
 Examples: <br>
 `GET` <br>
-`url = URI("http://<address>:<port>/api/v1/sessions/users/:username")` <br>
+`url = URI("http://<address>:<port>/api/v1/sessions/users/user04")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
 `[
