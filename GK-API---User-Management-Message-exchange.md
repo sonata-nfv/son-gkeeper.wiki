@@ -364,6 +364,58 @@ List registered users | GET | /api/v1/users | 200: OK<br>400: Bad request | Yes
 List registered client services | GET | /api/v1/services | 200: OK<br>400: Bad request | Yes
 List available roles | GET | /api/v1/roles | 200: OK<br>400: Bad request | Yes
 
+User Management expected message format for list users, client services and roles: <br>
+- HTTP method: GET <br>
+- Authentication header includes the Access Token (Adapter token)
+- Optional: `username` and `clientId` can be queried in the URL
+
+- User Management response: <br>
+It returns a list of users, client services or roles, with their stored information
+
+Examples: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/users")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`[
+  {
+    "id": "5e1ef7d8-b5cd-4835-8bcb-68b182140fa9",
+    ....
+  },
+  { "id": "5e1ef7d8-b5cd-4835-845f-61b18a230da1",
+    ....
+  },
+  ....
+]` <br>
+
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`[
+  {
+    "id": "5e1ef7d8-b5cd-4835-8bcb-68b182140fa9",
+    "createdTimestamp": 1492094414797,
+    "username": "user01",
+    "enabled": true,
+    "totp": false,
+    "emailVerified": false,
+    "firstName": "User",
+    "lastName": "Sample",
+    "email": "user.sample@email.com",
+    "attributes": {
+      "userType": [
+        "developer"
+      ]
+    },
+    "disableableCredentialTypes": [
+      "password"
+    ],
+    "requiredActions": []
+  }
+]`
+
+
 --------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
