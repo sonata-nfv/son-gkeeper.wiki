@@ -554,5 +554,16 @@ Examples: <br>
   }
 ]`
 
+--------------------------------------------------------------------------------------------------
 
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Update user's Public key and/or certificate | PUT | /api/v1/signatures/:username| 200: OK<br>400: Bad request | Yes
 
+User Management expected message format in order to add or update user's Public key and certificate (optional). This is only allowed to 'developer' users: <br>
+- HTTP method: PUT <br>
+- Authentication header includes the Access Token
+- Parameter: `username`
+
+- User Management response: <br>
+...
