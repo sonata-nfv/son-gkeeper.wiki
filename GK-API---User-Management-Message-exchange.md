@@ -566,4 +566,63 @@ User Management expected message format in order to add or update user's Public 
 - Parameter: `username`
 
 - User Management response: <br>
-...
+- 200, OK
+
+Examples: <br>
+- Before: <br>
+`[
+  {
+    "id": "b8bef49d-87ff-4fcd-a64d-15e0d34fcdcb",
+    "createdTimestamp": 1493038492034,
+    "username": "user04",
+    "enabled": true,
+    "totp": false,
+    "emailVerified": false,
+    "firstName": "firstName",
+    "lastName": "lastName",
+    "email": "mail1234@mail.com",
+    "attributes": {
+      "phone_number": [
+        "123123123"
+      ],
+      "userType": [
+        "developer"
+      ],
+      "cert": null,
+      "pub_key": null
+    },
+    "disableableCredentialTypes": [
+      "password"
+    ],
+    "requiredActions": []
+  }
+]`
+
+- After: <br>
+`[
+  {
+    "id": "b8bef49d-87ff-4fcd-a64d-15e0d34fcdcb",
+    "createdTimestamp": 1493038492034,
+    "username": "user04",
+    "enabled": true,
+    "totp": false,
+    "emailVerified": false,
+    "firstName": "firstName",
+    "lastName": "lastName",
+    "email": "mail1234@mail.com",
+    "attributes": {
+      "phone_number": [
+        "123123123"
+      ],
+      "userType": [
+        "developer"
+      ],
+      "cert": null,
+      "pub_key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArVFiBHBiLPFRGrMobAxcK98SJRKKXJOkA66NL0UEgR7g8hOjVySchYUvtGAU5wi2ZCjmPGDT0hrJd1WEBplv0kT7YrIgdRGXGH73OJFjH8c7iX+XBwk0sH1K+KMUbszSbWFCKAlyHhYa8vz95RyzmzoMJZW6TeadlhRLuVw52RECaK9eIJu311oFA8os3z8J65olLexT0vF+B9Oqtn1gVJUfC0w984PXwMoGzSOVCbb5jD0/blAXonMS8PU+JFSGF4trTwRcmjw349NDEifUQamdHE8pynuxSpAuMN2WAPAlJpjnw/fHUxQFgRNGki6vHmegnQ6qmcbuorVW3oXkMwIDAQAB"
+    },
+    "disableableCredentialTypes": [
+      "password"
+    ],
+    "requiredActions": []
+  }
+]`
