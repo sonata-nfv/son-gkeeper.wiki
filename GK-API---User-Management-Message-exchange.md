@@ -366,13 +366,12 @@ Examples: <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-List registered users | GET | /api/v1/users | 200: OK<br>400: Bad request | Yes
-List registered client services | GET | /api/v1/services | 200: OK<br>400: Bad request | Yes
-List available roles | GET | /api/v1/roles | 200: OK<br>400: Bad request | Yes
+List registered users | GET | /api/v1/users | 200: OK<br>400: Bad request | No
+List registered client services | GET | /api/v1/services | 200: OK<br>400: Bad request | No
+List available roles | GET | /api/v1/roles | 200: OK<br>400: Bad request | No
 
 User Management expected message format for list users, client services and roles: <br>
 - HTTP method: GET <br>
-- Authentication header includes the Access Token (Adapter token)
 - Optional: `username` and `clientId` can be queried in the URL
 
 - User Management response: <br>
@@ -475,13 +474,12 @@ Examples: <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-List current user sessions | GET | /api/v1/sessions/users | 200: OK<br>400: Bad request | Yes
-List user's sessions | GET | /api/v1/sessions/users/:username | 200: OK<br>400: Bad request | Yes
-List current client service sessions | GET | /api/v1/sessions/services | 200: OK<br>400: Bad request | Yes
+List current user sessions | GET | /api/v1/sessions/users | 200: OK<br>400: Bad request | No
+List user's sessions | GET | /api/v1/sessions/users/:username | 200: OK<br>400: Bad request | No
+List current client service sessions | GET | /api/v1/sessions/services | 200: OK<br>400: Bad request | No
 
 User Management expected message format for list sessions of users, user's sessions and sessions of client services: <br>
 - HTTP method: GET <br>
-- Authentication header includes the Access Token (Adapter token)
 - Optional: `username` can be added as parameter
 
 - User Management response: <br>
@@ -565,9 +563,9 @@ User Management expected message format in order to add or update user's Public 
 - Authentication header includes the Access Token
 - Parameter: `username`
 - Body: JSON object that includes `public_key` field (required) and `certificate` field (optional)
+`{"public_key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArVFiBHBiLPFRGrMobAxcK98SJRKKXJOkA66NL0UEgR7g8hOjVySchYUvtGAU5wi2ZCjmPGDT0hrJd1WEBplv0kT7YrIgdRGXGH73OJFjH8c7iX+XBwk0sH1K+KMUbszSbWFCKAlyHhYa8vz95RyzmzoMJZW6TeadlhRLuVw52RECaK9eIJu311oFA8os3z8J65olLexT0vF+B9Oqtn1gVJUfC0w984PXwMoGzSOVCbb5jD0/blAXonMS8PU+JFSGF4trTwRcmjw349NDEifUQamdHE8pynuxSpAuMN2WAPAlJpjnw/fHUxQFgRNGki6vHmegnQ6qmcbuorVW3oXkMwIDAQAB", "certificate": "optional"}` <br>
 
-- User Management response: <br>
-- 200, OK
+- User Management response: `200, OK`
 
 Examples: <br>
 - Before: <br>
@@ -627,3 +625,80 @@ Examples: <br>
     "requiredActions": []
   }
 ]`
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Get user data / List registered users | GET | /api/v1/users<br>/api/v1/users?username="username"<br>/api/v1/users?id="id"<br> | 200: OK<br>400: Bad request | No
+Update user data | PUT | /api/v1/users?username="username"<br>/api/v1/users?id="id"<br> | 204: No content<br>400: Bad request | No
+Delete user | DELETE | /api/v1/users?username="username"<br>/api/v1/users?id="id"<br> | 204: No content<br>400: Bad request | No
+
+User Management expected message format for get/list, update and delete users: <br>
+- HTTP method: GET <br>
+- Optional: GET method optionally can query for `username` and `id` in the URL<br>
+
+- User Management GET response: <br>
+It returns a list of users or user data with their/its stored information<br>
+
+Example: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`[
+  {
+    "id": "5e1ef7d8-b5cd-4835-8bcb-68b182140fa9",
+    "createdTimestamp": 1492094414797,
+    "username": "user01",
+    "enabled": true,
+    "totp": false,
+    "emailVerified": false,
+    "firstName": "User",
+    "lastName": "Sample",
+    "email": "user.sample@email.com",
+    "attributes": {
+      "userType": [
+        "developer"
+      ]
+    },
+    "disableableCredentialTypes": [
+      "password"
+    ],
+    "requiredActions": []
+  }
+]`
+
+- HTTP method: PUT <br>
+- Required: PUT method requires either `username` or `id` query in the URL
+- Body must contain a JSON object similar to the user registration form, however `username`, `id`, `email` are forbidden fields<br>
+
+- User Management PUT response: <br>
+It returns a 204 code response<br>
+
+Example: <br>
+`PUT` <br>
+`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+`body = {
+"credentials":[{"type":"password","value":"1234"}],
+"firstName": "MYFIRSTNAME",
+"lastName": "lastName",
+"attributes":{"phone_number":[123123123],"userType":["developer"], "public_key": "asniu42783GgGFGg3827receg", "deck_num": "192"}
+}`
+- Response: <br>
+`204 No Content`<br>
+
+- HTTP method: DELETE <br>
+- Required: DELETE method requires either `username` or `id` query in the URL<br>
+
+- User Management GET response: <br>
+It returns a 204 code response<br>
+
+Example: <br>
+`DELETE` <br>
+`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`204 No Content`
+
