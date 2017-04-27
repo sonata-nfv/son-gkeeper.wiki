@@ -692,12 +692,55 @@ Example: <br>
 - HTTP method: DELETE <br>
 - Required: DELETE method requires either `username` or `id` query in the URL<br>
 
-- User Management GET response: <br>
+- User Management DELETE response: <br>
 It returns a 204 code response<br>
 
 Example: <br>
 `DELETE` <br>
 `url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`204 No Content`
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Get service data / List registered service clients | GET | /api/v1/services<br>/api/v1/services?name="name"<br>/api/v1/services?id="id"<br> | 200: OK<br>400: Bad request | No
+Delete service client | DELETE | /api/v1/services?name="name"<br>/api/v1/services?id="id"<br> | 204: No content<br>400: Bad request | No
+
+
+User Management expected message format for get/list and delete services: <br>
+- HTTP method: GET <br>
+- Optional: GET method optionally can query for `name` and `id` in the URL<br>
+- User Management GET response: <br>
+It returns a list of service' clients or client data with their/its stored information<br>
+
+Example: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/services?name=son-catalogue")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`[
+{
+    "id": "e3688103-2132-47d6-859b-2742ee9e4662",
+    "clientId": "son-catalogue",
+    "surrogateAuthRequired": false,
+    "enabled": true,
+    "clientAuthenticatorType": "client-secret",
+...
+]
+`
+
+- HTTP method: DELETE <br>
+- Required: DELETE method requires either `name` or `id` query in the URL<br>
+
+- User Management DELETE response: <br>
+It returns a 204 code response<br>
+
+Example: <br>
+`DELETE` <br>
+`url = URI("http://<address>:<port>/api/v1/services?name=son-catalogue")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
 `204 No Content`
