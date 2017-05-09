@@ -16,9 +16,11 @@ This page lists all the features the SONATA's Gatekeeper is capable of. It is a 
 
 * [[Service descriptor downloading|Service descriptor downloading feature]]
 * [[Service instantiation|Service instantiation feature]]
+* [[Service instance monitoring|Service instance monitoring feature]]
 
 # Functions
 
 * [[Function descriptor downloading|Function descriptor downloading feature]]
 * [[Function instantiation|Function instantiation feature]]: this is new, and needed for Pilot #3 (SP-to-SP)
+* [[Function instance monitoring|Function instance monitoring feature]]
 
