@@ -7,18 +7,18 @@ This page lists all the features the SONATA's Gatekeeper is capable of. It is a 
 
 # Packages
 
-* [[Package on-boarding feature|Package on-boarding]]
-* [[Package updating feature|Package updating]]
-* [[Package downloading feature|Package downloading]]
-* [[Package descriptor downloading feature|Package descriptor downloading]]
+* [[Package on-boarding|Package on-boarding feature]]
+* [[Package updating|Package updating feature]]
+* [[Package downloading|Package downloading feature]]
+* [[Package descriptor downloading|Package descriptor downloading feature]]
 
 # Services
 
-* [[Service descriptor downloading feature|Service descriptor downloading]]
-* [[Service instantiation feature|Service instantiation]]
+* [[Service descriptor downloading|Service descriptor downloading feature]]
+* [[Service instantiation|Service instantiation feature]]
 
 # Functions
 
-* [[Function descriptor downloading feature|Function descriptor downloading]]
-* [[Function instantiation feature|Function instantiation]]: this is new, and needed for Pilot #3 (SP-to-SP)
+* [[Function descriptor downloading|Function descriptor downloading feature]]
+* [[Function instantiation|Function instantiation feature]]: this is new, and needed for Pilot #3 (SP-to-SP)
 
