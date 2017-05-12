@@ -365,6 +365,28 @@ Examples: <br>
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
+Check if token's status is active | GET | /api/v1/token-status | 200: OK<br>401: Unauthorized | Yes
+Check if token has expired  | GET | /api/v1/token-check | 200: OK<br>401: Unauthorized | Yes
+
+Both Actions serve the same purpose which is checking if the provided access token is still valid. The difference between these Actions is found in the logics behind the checks. User Management expected message format for token status or expiry check: <br>
+- HTTP method: GET <br>
+- Required header: `Authentication` set with the token to be evaluated
+
+- User Management response: <br>
+It returns an HTTP code which states the result of the check.
+
+Examples: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/token-status")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+Valid token: 200, OK
+Expired token: 401, Unauthorized
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
 List registered users | GET | /api/v1/users | 200: OK<br>400: Bad request | No
 List registered client services | GET | /api/v1/services | 200: OK<br>400: Bad request | No
 List available roles | GET | /api/v1/roles | 200: OK<br>400: Bad request | No
