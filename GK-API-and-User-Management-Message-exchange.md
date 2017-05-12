@@ -380,7 +380,7 @@ Examples: <br>
 `url = URI("http://<address>:<port>/api/v1/token-status")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
-Valid token: 200, OK
+Valid token: 200, OK <br>
 Expired token: 401, Unauthorized
 
 --------------------------------------------------------------------------------------------------
