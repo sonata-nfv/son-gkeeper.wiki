@@ -28,5 +28,9 @@ A successful **user registration** returns the `username` and the user `uuid`, l
 ```shell
 {"username":"sonata","uuid":"9f107932-19b0-4e9e-87e9-3b0b2ec318a7"}
 ```
+
 # See also
-* ...
+* [[User login|User login feature]]
+* [[Micro-service registration|Micro-service registration feature]]
+* [[Micro-service login|Micro-service login feature]]
+
