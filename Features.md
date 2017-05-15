@@ -3,7 +3,9 @@ This page lists all the features the SONATA's Gatekeeper is capable of. It is a 
 # Users
 
 * [[User registration|User registration feature]]
+* [[User login|User login feature]]
 * [[Micro-service registration|Micro-service registration feature]]
+* [[Micro-service login|Micro-service login feature]]
 
 # Packages
 
