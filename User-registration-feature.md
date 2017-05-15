@@ -15,9 +15,18 @@ To register a new user using the GUI you must ...
 
 ## Registering a user using the API
 To register a new user using the API you may use any tool, such as `curl`, like in
-```shel
+```shell
 $ curl -d '{"username":"sonata","password":"1234","user_type":"developer","email":"sonata@sonata-nfv.eu"}' <IP>:<port>/api/v2/users
 ```
+These fields are:
+* `username`: must be unique within the platform;
+* `password`: never, ever show these lines to anyone;
+* `user_type`: it should be either 'developer` or `customer`;
+* `email`: must be unique within the platform.
 
+A successful **user registration** returns the `username` and the user `uuid`, like in
+```shell
+{"username":"sonata","uuid":"9f107932-19b0-4e9e-87e9-3b0b2ec318a7"}
+```
 # See also
 * ...
