@@ -41,7 +41,7 @@ By default there is no admin user created so you won't be able to login to the U
 
 
 Platform admin account:
-*
+* work in progress...
 
 # See also
 * [[User login|User login feature]]
