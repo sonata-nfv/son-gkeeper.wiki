@@ -10,6 +10,18 @@ In the Sonata Service Platform, users may be of three types:
 
 Non-admin users of the Service Platform are able to register users either through the GUI (see `son-gui`, for developers), the BSS (see `son-bss`, for customers), or directly through the API.
 
+## User Management admins
+
+Default admin account (master):
+
+By default there is no admin user created so you won't be able to login to the User Management nor the admin console. To create an admin account you need to use environment variables to pass in an initial username and password. This is done by setting in `son-gkeeper / son-keycloak / create_predefined_entities.sh`:
+* `KEYCLOAK_USER=<USERNAME>`
+* `KEYCLOAK_PASSWORD=<PASSWORD>`
+
+
+Platform admin account:
+* work in progress...
+
 # User data
 
 These fields are:
@@ -45,18 +57,6 @@ To register a new user using the API you may use any tool, such as `curl`, like 
 ```shell
 $ curl -d '{"username":"sonata","password":"1234","user_type":"developer","email":"sonata@sonata-nfv.eu"}' <IP>:<port>/api/v2/users
 ```
-
-## User Management admins
-
-Default admin account (master):
-
-By default there is no admin user created so you won't be able to login to the User Management nor the admin console. To create an admin account you need to use environment variables to pass in an initial username and password. This is done by setting in `son-gkeeper / son-keycloak / create_predefined_entities.sh`:
-* `KEYCLOAK_USER=<USERNAME>`
-* `KEYCLOAK_PASSWORD=<PASSWORD>`
-
-
-Platform admin account:
-* work in progress...
 
 # See also
 * [[User login|User login feature]]
