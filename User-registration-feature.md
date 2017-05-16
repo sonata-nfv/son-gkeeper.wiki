@@ -33,11 +33,15 @@ A successful **user registration** returns the `username` and the user `uuid`, l
 
 ## User Management admins
 
-Creating admin account:
+Default admin account (master):
 
 By default there is no admin user created so you won't be able to login to the User Management nor the admin console. To create an admin account you need to use environment variables to pass in an initial username and password. This is done by setting in `son-gkeeper / son-keycloak / create_predefined_entities.sh`:
 * `KEYCLOAK_USER=<USERNAME>`
 * `KEYCLOAK_PASSWORD=<PASSWORD>`
+
+
+Platform admin account:
+*
 
 # See also
 * [[User login|User login feature]]
