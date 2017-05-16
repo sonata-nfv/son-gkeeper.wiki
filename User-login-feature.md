@@ -31,6 +31,7 @@ eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJhOWV5Rm96V2Z6aEVrWWdBMmFycVVu
 ```
 
 # See also
-* [[User registration|User registration feature]]
-* [[Micro-service registration|Micro-service registration feature]]
 * [[Micro-service login|Micro-service login feature]]
+* [[Micro-service registration|Micro-service registration feature]]
+* [[User logout|User logout feature]]
+* [[User registration|User registration feature]]
