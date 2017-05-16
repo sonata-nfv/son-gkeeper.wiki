@@ -22,6 +22,18 @@ These fields are:
 * `user_type`: the user's type, should be either 'developer` or `customer`;
 * `username`: the user's name, must be unique within the platform;
 
+# Results
+
+A successful **user registration** request returns a `201`(`Created`) code and the `username` and the user `uuid`, like in
+```shell
+{"username":"sonata","uuid":"9f107932-19b0-4e9e-87e9-3b0b2ec318a7"}
+```
+## Errors and exceptions
+When unsuccessful, the **user registration** request returns:
+
+* `400` (`Bad request`) when there was something wrong with passed parameters;
+* `409` (`Conflict`) when either the `username` or the `email` is already registered.
+
 # Examples
 This section shows some examples of usage of this **user registration** feature.
 
@@ -32,11 +44,6 @@ To register a new user using the GUI please check [here](https://github.com/sona
 To register a new user using the API you may use any tool, such as `curl`, like in
 ```shell
 $ curl -d '{"username":"sonata","password":"1234","user_type":"developer","email":"sonata@sonata-nfv.eu"}' <IP>:<port>/api/v2/users
-```
-
-A successful **user registration** returns the `username` and the user `uuid`, like in
-```shell
-{"username":"sonata","uuid":"9f107932-19b0-4e9e-87e9-3b0b2ec318a7"}
 ```
 
 ## User Management admins
