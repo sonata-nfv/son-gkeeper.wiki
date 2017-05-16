@@ -1,6 +1,8 @@
 # Input data
 # Results
 ## Errors
+When unsuccessful, the **user logout** request returns:
+* `401`(`Unauthorized`) when...
 
 # Examples
 ```
