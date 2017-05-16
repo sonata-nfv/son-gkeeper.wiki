@@ -7,24 +7,30 @@ In the Sonata Service Platform, users may be of three types:
 * **Customers:** those buying services (or, instantiations of services).
 
 Non-admin users of the Service Platform are able to register users either through the GUI (see `son-gui`, for developers), the BSS (see `son-bss`, for customers), or directly through the API.
- 
+
+# User data
+
+These fields are:
+* `certificate`: the user's certificate (optional);
+* `email`: the user's email, must be unique within the platform;
+* `first_name`: the user's first name (optional at the Gatekeeper's API level, mandatory for Customers -- register in the BSS);
+* `last_name`: the user's last name (optional at the Gatekeeper's API level, mandatory for Customers -- register in the BSS);
+* `password`: the user's password, remember to never, ever show these lines to anyone;
+* `private_key`: the user's private key (optional, but strongly recommended for developers);
+* `user_type`: the user's type, should be either 'developer` or `customer`;
+* `username`: the user's name, must be unique within the platform;
+
 # Examples
 This section shows some examples of usage of this **user registration** feature.
 
 ## Registering a user using the GUI
-To register a new user using the GUI you must ...
-<see `son-gui`>
+To register a new user using the GUI please check [here](https://github.com/sonata-nfv/son-gui/wiki).
 
 ## Registering a user using the API
 To register a new user using the API you may use any tool, such as `curl`, like in
 ```shell
 $ curl -d '{"username":"sonata","password":"1234","user_type":"developer","email":"sonata@sonata-nfv.eu"}' <IP>:<port>/api/v2/users
 ```
-These fields are:
-* `username`: the user's name, must be unique within the platform;
-* `password`: the user's password, remember to never, ever show these lines to anyone;
-* `user_type`: the user's type, should be either 'developer` or `customer`;
-* `email`: the user's email, must be unique within the platform.
 
 A successful **user registration** returns the `username` and the user `uuid`, like in
 ```shell
