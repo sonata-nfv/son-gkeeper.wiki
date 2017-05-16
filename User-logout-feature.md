@@ -1,5 +1,6 @@
 # Input data
 # Results
+`204` (`No content`)
 ## Errors
 When unsuccessful, the **user logout** request returns:
 * `401`(`Unauthorized`) when...
