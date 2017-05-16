@@ -65,7 +65,8 @@ A successful **user registration** request returns a `201`(`Created`) code and t
 {"username":"sonata","uuid":"9f107932-19b0-4e9e-87e9-3b0b2ec318a7"}
 ```
 # See also
-* [[User login|User login feature]]
-* [[Micro-service registration|Micro-service registration feature]]
 * [[Micro-service login|Micro-service login feature]]
+* [[Micro-service registration|Micro-service registration feature]]
+* [[User login|User login feature]]
+* [[User logout|User logout feature]]
 
