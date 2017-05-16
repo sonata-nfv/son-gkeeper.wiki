@@ -14,7 +14,7 @@ Non-admin users of the Service Platform are able to register users either throug
 
 Default admin account (master):
 
-By default there is no admin user created so you won't be able to login to the User Management nor the admin console. To create an admin account you need to use environment variables to pass in an initial username and password. This is done by setting in `son-gkeeper / son-keycloak / create_predefined_entities.sh`:
+By default there is no admin user created so you won't be able to login to the User Management nor the admin console. To create an admin account you need to use environment variables to pass in an initial username and password. This is done by editing settings found in `son-gkeeper/son-keycloak/create_predefined_entities.sh` in [son-keycloak component](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-keycloak):
 * `KEYCLOAK_USER=<USERNAME>`
 * `KEYCLOAK_PASSWORD=<PASSWORD>`
 
