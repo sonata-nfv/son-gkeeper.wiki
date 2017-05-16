@@ -1,5 +1,7 @@
 In order for the Service Platform to be able to control who can access which resources, we need to **know who the user is**. 
 
+**Also known as:** User sign-up.
+
 # Kinds of users
 In the Sonata Service Platform, users may be of three types:
 * **Admins:** those with a little more privileges than others. The default admin user is defined at the Service Platform's set-up and installation (see `son-install`);
