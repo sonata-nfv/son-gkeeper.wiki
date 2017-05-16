@@ -22,9 +22,8 @@ By default there is no admin user created so you won't be able to login to the U
 Platform admin account:
 * work in progress...
 
-# User data
-
-These fields are:
+# Input data
+Input data for user registration is comprised of the following fields:
 * `certificate`: the user's certificate (optional);
 * `email`: the user's email, must be unique within the platform;
 * `first_name`: the user's first name (optional at the Gatekeeper's API level, mandatory for Customers -- register in the BSS);
