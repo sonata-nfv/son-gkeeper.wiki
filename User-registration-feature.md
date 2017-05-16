@@ -49,7 +49,10 @@ When unsuccessful, the **user registration** request returns:
 This section shows some examples of usage of this **user registration** feature.
 
 ## Registering a user using the GUI
-To register a new user using the GUI please check [here](https://github.com/sonata-nfv/son-gui/wiki).
+To register a new user using the GUI please check [here](https://github.com/sonata-nfv/son-gui/wiki). Users registered in the GUI are of type `developer`.
+
+## Registering a user using the BSS
+To register a new user using the BSS please check [here](https://github.com/sonata-nfv/son-bss/wiki). Users registered in the GUI are of type `customer`.
 
 ## Registering a user using the API
 To register a new user using the API you may use any tool, such as `curl`, like in
