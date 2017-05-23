@@ -1,5 +1,10 @@
 ## Private packages
 add licence verification
+Four cases
+### Package is public
+### User requesting is the package's owner
+### User requesting is not the package's owner but has a reuse licence
+### User requesting is not the package's owner and has not a reuse licence
 
 # Examples
 First, make sure you're a [[registered user|User registration feature]] and you are [[logged in|User login feature]].
