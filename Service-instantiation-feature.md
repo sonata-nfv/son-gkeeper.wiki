@@ -2,6 +2,22 @@
 add licence verification
 
 # Examples
+```
+{
+    "count": 1, 
+    "items": {
+        "created_at": "2017-05-25T12:48:18.129Z", 
+        "id": "396d7fe1-757f-4637-bddf-cab1a46444da", 
+        "request_type": "CREATE", 
+        "service_instance_uuid": null, 
+        "service_uuid": "617b0290-e59e-4570-a102-f7afcf312be5", 
+        "status": "NEW", 
+        "updated_at": "2017-05-25T12:48:18.129Z"
+    }, 
+    "message": "OK", 
+    "status": 201
+}
+```
 service instantiation requests
 ```
 [
