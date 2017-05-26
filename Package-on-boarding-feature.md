@@ -3,7 +3,9 @@ A **package** is an aggregator of a (network) **service** descriptor, at least o
 ## Package ownership
 A package is stored with the `username` that has on-boarded the package, making it the **package owner**.
 
-This ownership is used to control who can download and reuse it (see 
+This ownership is used to control who can download and reuse it (see [[Types of package licences|Package-on-boarding-feature#types-of-package-licences]], below).
+
+The service and the functions of the package also get the same owner, unless they are found to already belong to the Catalogue where the package is being on-boarded: in this case, the on-boarded package will have its owner stored, but the service and functions will keep their original owners.
 
 ## Types of package licences
 add licence verification
