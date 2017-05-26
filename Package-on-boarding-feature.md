@@ -1,4 +1,11 @@
-## Private packages
+A **package** is an aggregator of a (network) **service** descriptor, at least one (virtual network) **function** and all its dependencies (see [`son-schema`](https://github.com/sonata-nfv/son-schema/tree/master/package-descriptor)).
+
+## Package ownership
+A package is stored with the `username` that has on-boarded the package, making it the **package owner**.
+
+This ownership is used to control who can download and reuse it (see 
+
+## Types of package licences
 add licence verification
 
 # Input data
