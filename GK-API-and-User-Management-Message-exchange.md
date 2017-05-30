@@ -370,7 +370,7 @@ Check if token has expired  | GET | /api/v1/token-check | 200: OK<br>401: Unauth
 
 Both Actions serve the same purpose which is checking if the provided access token is still valid. The difference between these Actions is found in the logics behind the checks. User Management expected message format for token status or expiry check: <br>
 - HTTP method: GET <br>
-- Required header: `Authentication` set with the token to be evaluated
+- Required header: `Authorization` set with the token to be evaluated
 
 - User Management response: <br>
 It returns an HTTP code which states the result of the check.
