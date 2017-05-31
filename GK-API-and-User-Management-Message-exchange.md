@@ -368,7 +368,9 @@ Action | HTTP method | Path | Response | Requires token
 Check if token's status is active | GET | /api/v1/token-status | 200: OK<br>401: Unauthorized | Yes
 Check if token has expired  | GET | /api/v1/token-check | 200: OK<br>401: Unauthorized | Yes
 
-Both Actions serve the same purpose which is checking if the provided access token is still valid. The difference between these Actions is found in the logics behind the checks. User Management expected message format for token status or expiry check: <br>
+The first Action checks if the provided access token is still valid for the User Management and its **status** is active. It does not considers expiration time. <br>
+The second Action checks if the provided access token is alive or expired, considering its **lifespan**. However, it does not check if the token is valid for the User Management. <br>
+User Management expected message format for token status or expiry check: <br>
 - HTTP method: GET <br>
 - Required header: `Authorization` set with the token to be evaluated
 
@@ -378,6 +380,14 @@ It returns an HTTP code which states the result of the check.
 Examples: <br>
 `GET` <br>
 `url = URI("http://<address>:<port>/api/v1/token-status")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+Valid token: 200, OK <br>
+Expired token: 401, Unauthorized
+
+Examples: <br>
+`GET` <br>
+`url = URI("http://<address>:<port>/api/v1/token-check")` <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
 - Response: <br>
 Valid token: 200, OK <br>
