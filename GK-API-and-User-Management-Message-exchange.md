@@ -1,4 +1,4 @@
-# User Management API Input Message definition (Initial release version)
+# User Management API Input Message definition
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
@@ -368,7 +368,7 @@ Action | HTTP method | Path | Response | Requires token
 Check if token's status is active | GET | /api/v1/token-status | 200: OK<br>401: Unauthorized | Yes
 Check if token has expired  | GET | /api/v1/token-check | 200: OK<br>401: Unauthorized | Yes
 
-The first Action checks if the provided access token is still valid for the User Management and its **status** is active. It does not considers expiration time. <br>
+The first Action checks if the provided access token is still valid for the User Management and its **status** is active. It does not consider expiration time. <br>
 The second Action checks if the provided access token is alive or expired, considering its **lifespan**. However, it does not check if the token is valid for the User Management. <br>
 User Management expected message format for token status or expiry check: <br>
 - HTTP method: GET <br>
