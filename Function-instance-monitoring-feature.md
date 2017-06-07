@@ -12,7 +12,7 @@ First, make sure:
 1. find the function you want to monitor -- note the `uuid` field of the response;
     * [[on-board a package|Package on-boarding feature]] containing it, if you don't find it;
 1. find the instance of the function you want to monitor -- note the `uuid` field of the response;
-    * [[find a service|Service listing feature]] containing that function;
+    * [[find a service|Service descriptor downloading feature]] containing that function;
     * [[instantiate that service|Service instantiation feature]];
 
 ## Asynchronous monitoring data
