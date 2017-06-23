@@ -776,3 +776,29 @@ Example: <br>
 - Response: <br>
 `204 No Content`
 
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Assign role to a user | POST | /api/v1/roles/assign | 204: No content<br>400: Bad request | No
+Unassign role to a user | POST | /api/v1/roles/unassign  | 204: No content<br>400: Bad request | No
+
+User Management expected message format for assign/unassign role to a user: <br>
+- HTTP method: POST <br>
+- Body must contain a JSON object with next fields properly set: `username`, `role`<br>
+- User Management POST response: <br>
+It returns `204` code<br>
+
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Assign group to a user | POST | /api/v1/groups/assign | 204: No content<br>400: Bad request | No
+Unassign group to a user | POST | /api/v1/groups/unassign  | 204: No content<br>400: Bad request | No
+
+User Management expected message format for assign/unassign group to a user: <br>
+- HTTP method: POST <br>
+- Body must contain a JSON object with next fields properly set: `username`, `group`<br>
+- User Management POST response: <br>
+It returns `204` code<br>
+
