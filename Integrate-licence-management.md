@@ -12,6 +12,8 @@ A licence is an authorization for a:
 
 That is, an **instantiation licence** is needed whenever a **Customer** wants to **instantiate a service** that is marked in its descriptor as `private`. A **reuse licence** is needed when a **Developer** wants to **reuse** a service or function that is marked in its descriptor as `private`.
 
+If the package, service or function descriptor omits the type of the licence, it is assumed to be `public`.
+
 # Where can I find (or buy) a licence?
 Licences can be bought in a **Licence Store**. 
 
