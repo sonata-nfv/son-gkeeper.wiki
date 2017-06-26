@@ -14,3 +14,18 @@ That is, an **instantiation licence** is needed whenever a **Customer** wants to
 Licences can be bought in a **Licence Store**. 
 
 In order to keep things simple, we provide a Licence Store where both **Customers** and **Developers** can buy licences (see the **BSS** module).
+
+# Licence for a package, a service or a function?
+**Instantiation** licences only make sense for **services**, since customers do not have direct contact with the **package** or the **function** concepts.
+
+**Reuse** licences make sense at all three levels:
+# at the **package** level, giving access to all the services and functions the package provides;
+# at the **service** level, allowing the service description to be reused;
+# at the **function** level, given the licence owner the right to reuse that specific function.
+
+# Where (within the code) is a licence verified?
+Given the above, we have to verify the existence/validity of a licence in the following situations.
+
+## Service instantiation
+
+## Package download
