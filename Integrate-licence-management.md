@@ -40,24 +40,24 @@ Given the above, we have to create a licence in whenever we (successfully) **on-
 Given the above, we have to verify the existence/validity of a licence in the following situations.
 
 ## Service instantiation
-A `private` service can only be instantiated if the **customer** (the BSS user) requesting the instantiation has an **instantiation** licence to it.
+A `private` service can only be instantiated if the **customer** (the **BSS** user) requesting the instantiation has an **instantiation** licence to it.
 
 `public` services can be instantiated without restrictions.
 
 ## Package download
-A `private` package can only be downloaded if the **developer** (the SDK user) requesting the downloading has a **reuse** licence to it.
+A `private` package can only be downloaded if the **developer** (the **SDK** user) requesting the downloading has a **reuse** licence to it.
 
 `public` packages can be downloaded without restrictions.
 
 ## Package metadata download
-A `private` package metadata can only be downloaded if the **developer** (the SDK user) requesting the downloading has a **reuse** licence to it.
+A `private` package metadata can only be downloaded if the **developer** (the **SDK** user) requesting the downloading has a **reuse** licence to it.
 
 `public` packages' metadata can be downloaded without restrictions.
 ## Service metadata download
-A `private` service metadata can only be downloaded if the **developer** (the SDK user) requesting the downloading has a **reuse** licence to it.
+A `private` service metadata can only be downloaded if the **developer** (the **SDK** user) requesting the downloading has a **reuse** licence to it.
 
 `Public` services' metadata can be downloaded without restrictions.
 ## Function metadata download
-A `private` function metadata can only be downloaded if the **developer** (the SDK user) requesting the downloading has a **reuse** licence to it.
+A `private` function metadata can only be downloaded if the **developer** (the **SDK** user) requesting the downloading has a **reuse** licence to it.
 
 `public` functions' metadata can be downloaded without restrictions.
