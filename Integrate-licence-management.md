@@ -34,7 +34,11 @@ A **private** service can only be instantiated if the **customer** (the BSS user
 **Public** services can be instantiated without restrictions.
 
 ## Package download
+**Public** packages can be downloaded without restrictions.
 
 ## Package metadata download
+**Public** packages' metadata can be downloaded without restrictions.
 ## Service metadata download
+**Public** services' metadata can be downloaded without restrictions.
 ## Function metadata download
+**Public** functions' metadata can be downloaded without restrictions.
