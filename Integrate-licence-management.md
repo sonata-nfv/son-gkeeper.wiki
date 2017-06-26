@@ -25,6 +25,15 @@ In order to keep things simple, we provide a Licence Store where both **Customer
 1. at the **service** level, allowing the service description to be reused;
 1. at the **function** level, given the licence owner the right to reuse that specific function.
 
+# Which processes create a licence?
+Given the above, we have to create a licence in whenever we (successfully) **on-board** a package.
+
+## Licensing the package
+
+## Licensing the package's service
+
+## Licensing the package's functions
+
 # Which processes verify a licence?
 Given the above, we have to verify the existence/validity of a licence in the following situations.
 
