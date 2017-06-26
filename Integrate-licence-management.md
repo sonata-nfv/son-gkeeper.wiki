@@ -2,6 +2,8 @@ This pages summarises the design of the **Licence Management** module into the *
 
 This supports issue [#733](https://github.com/sonata-nfv/son-gkeeper/issues/733).
 
+**Note:** we are not yet considering **private packages**, but all the analysis below covers that scenario as well.
+
 # What is a licence?
 A licence is an authorization for a:
 
@@ -27,6 +29,9 @@ In order to keep things simple, we provide a Licence Store where both **Customer
 Given the above, we have to verify the existence/validity of a licence in the following situations.
 
 ## Service instantiation
+A **private** service can only be instantiated if the **customer** (the BSS user) requesting the instantiation has an **instantiation licence** licence to it.
+
+**Public** services can be instantiated without restrictions.
 
 ## Package download
 
