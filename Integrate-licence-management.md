@@ -9,4 +9,6 @@ A licence is an authorization for a:
 * **Developer** to reuse a package (with a service and functions within).
 
 # Where can I find a licence?
-Licences can be bought in a *Licence Store*. 
+Licences can be bought in a **Licence Store**. 
+
+In order to keep things simple, we provide a Licence Store where both **Customers** and **Developers** can buy licences.
