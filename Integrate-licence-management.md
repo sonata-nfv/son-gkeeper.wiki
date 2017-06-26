@@ -19,9 +19,9 @@ In order to keep things simple, we provide a Licence Store where both **Customer
 **Instantiation** licences only make sense for **services**, since customers do not have direct contact with the **package** or the **function** concepts.
 
 **Reuse** licences make sense at all three levels:
-# at the **package** level, giving access to all the services and functions the package provides;
-# at the **service** level, allowing the service description to be reused;
-# at the **function** level, given the licence owner the right to reuse that specific function.
+1. at the **package** level, giving access to all the services and functions the package provides;
+1. at the **service** level, allowing the service description to be reused;
+1. at the **function** level, given the licence owner the right to reuse that specific function.
 
 # Where (within the code) is a licence verified?
 Given the above, we have to verify the existence/validity of a licence in the following situations.
