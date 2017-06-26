@@ -30,11 +30,11 @@ In order to keep things simple, we provide a Licence Store where both **Customer
 # Which processes create a licence?
 Given the above, we have to create a licence in whenever we (successfully) **on-board** a package.
 
-## Licensing the package
+## Licensing a package
 
-## Licensing the package's service
+## Licensing a package's service
 
-## Licensing the package's functions
+## Licensing a package's functions
 
 # Which processes verify a licence?
 Given the above, we have to verify the existence/validity of a licence in the following situations.
