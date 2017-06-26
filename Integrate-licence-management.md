@@ -2,6 +2,11 @@ This pages summarises the design of the **Licence Management** module into the *
 
 This supports issue [#733](https://github.com/sonata-nfv/son-gkeeper/issues/733).
 
-# What's a licence
+# What is a licence?
+A licence is an authorization for a:
 
-# Where can I find a licence
+* **Customer** to instantiate a service;
+* **Developer** to reuse a package (with a service and functions within).
+
+# Where can I find a licence?
+Licences can be bought in a *Licence Store*. 
