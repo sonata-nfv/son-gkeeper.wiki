@@ -29,3 +29,7 @@ Given the above, we have to verify the existence/validity of a licence in the fo
 ## Service instantiation
 
 ## Package download
+
+## Package metadata download
+## Service metadata download
+## Function metadata download
