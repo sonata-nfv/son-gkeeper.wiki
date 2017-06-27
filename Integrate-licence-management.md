@@ -30,6 +30,11 @@ In order to keep things simple, we provide a Licence Store where both **Customer
 # Which processes create a licence?
 Given the above, we have to create a licence in whenever we (successfully) **on-board** a package.
 
+For the sake of simplicity, all these processes are:
+
+1. assumed to be treated by the developer **off-line**, directly with the **Licence Store**;
+1. simplified to just **service licensing**.
+
 ## Licensing a package
 
 ## Licensing a package's service
