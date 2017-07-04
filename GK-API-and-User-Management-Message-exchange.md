@@ -802,3 +802,20 @@ User Management expected message format for assign/unassign group to a user: <br
 - User Management POST response: <br>
 It returns `204` code<br>
 
+--------------------------------------------------------------------------------------------------
+
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Create new group | POST | /api/v1/groups | 201 Created<br>400: Bad request | No
+Update existing group | PUT | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
+Delete existing group | DELETE | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
+
+
+--------------------------------------------------------------------------------------------------
+WIP!!
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+Create new role | POST | /api/v1/groups | 201 Created<br>400: Bad request | No
+Update existing role | PUT | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
+Delete existing role | DELETE | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
+
