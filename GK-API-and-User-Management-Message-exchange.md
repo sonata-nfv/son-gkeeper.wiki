@@ -819,3 +819,12 @@ Create new role | POST | /api/v1/groups | 201 Created<br>400: Bad request | No
 Update existing role | PUT | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
 Delete existing role | DELETE | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
 
+--------------------------------------------------------------------------------------------------
+WIP!!
+Action | HTTP method | Path | Response | Requires token
+------ | ----------- | ---- | -------- | --------------
+List resource permissions | GET | /api/v1/resources| 201 Created<br>400: Bad request | No
+Create resource permission | POST | /api/v1/resources | 201 Created<br>400: Bad request | No
+Update existing resource permission | PUT | /api/v1/resources?name=  | 204: No content<br>400: Bad request | No
+Delete existing resource permission | DELETE | /api/v1/resources?name=  | 204: No content<br>400: Bad request | No
+
