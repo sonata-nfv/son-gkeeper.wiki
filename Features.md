@@ -17,13 +17,13 @@ This page lists all the features the SONATA's Gatekeeper is capable of. It is a 
 * [[Package descriptor downloading|Package descriptor downloading feature]]
 
 # Services
-Services are on-boarded in the Service Platform as [[Package on-boarding|part of a package]] and are stored in the **[Catalogue](https://github.com/sonata-nfv/son-catalogue-repos)**. Services can be instantiated.
+Services are on-boarded in the Service Platform as [[part of a package|Package on-boarding feature]] and are stored in the **[Catalogue](https://github.com/sonata-nfv/son-catalogue-repos)**. Services can be instantiated.
 
 * [[Service descriptor downloading|Service descriptor downloading feature]]
 * [[Service instantiation|Service instantiation feature]]
 
 # Functions
-Functions are on-boarded in the Service Platform as [[Package on-boarding|part of a package]] and they must be part of a Service.
+Functions are on-boarded in the Service Platform as [[part of a package|Package on-boarding feature]] and they must be part of a Service.
 
 * [[Function descriptor downloading|Function descriptor downloading feature]]
 * [[Function instantiation|Function instantiation feature]]: this is new, and needed for Pilot #3 (SP-to-SP)
