@@ -21,6 +21,7 @@ Services are on-boarded in the Service Platform as [[part of a package|Package o
 
 * [[Service descriptor downloading|Service descriptor downloading feature]]
 * [[Service instantiation|Service instantiation feature]]
+* [[Service termination|Service termination feature]]
 
 # Functions
 Functions are on-boarded in the Service Platform as [[part of a package|Package on-boarding feature]] and they must be part of a Service.
