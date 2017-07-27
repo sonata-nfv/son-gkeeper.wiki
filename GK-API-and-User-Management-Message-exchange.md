@@ -53,9 +53,6 @@ User Management expected message format:
       "protocol": "openid-connect",
       "fullScopeAllowed": false}`
 <br>
-**@jbonnet -> @dang03**: please provide some text with the meaning/options of each field in the example;
-...also a minimal example and a full example would be great, with fields that are mandatory and must be verified.<br>
-<br>
 User registration template definition:
 <br>
 `username`: The user account name. REQUIRED <br>
@@ -226,22 +223,20 @@ User Management expected message format:
 - Authorization header must include a string following the next pattern: <br>
 `request.env["HTTP_AUTHORIZATION"] = "Bearer <access_token>` <br>
 
-- Content-type: JSON or x-www-form-urlencoded are supported <br>
-`request.content_type = 'application/x-www-form-urlencoded'` <br> 
+- Content-type: JSON or QUERY are supported <br>
 `request.content_type = 'application/json'`
 
 The Gatekeeper API needs to provide two critical parameters: <br>
-- provide the **UrlPath** the user is trying to access (/path) <br>
+- provide the **UrlPath** the user is trying to access (`/path/.../last`). In this case, is important to note that the User Management takes care of the `path` and `last` parts. This is useful to differentiate actions that use the same HTTP method, e.g.: GET `/packages` is considered a `read` action, while GET `/packages/download` is considered `download` action.<br>
 - provide the **HTTP method** from the user request (GET, POST, PUT, DELETE, ...) <br>
 The Gatekeeper can provide this information to the User management in the request Body, using JSON or form formats.  <br>
 This is critical because the User Management needs to know which is the resource the user is trying to access through the URL path, and which is the action the user is trying to trigger through the HTTP method. The user management will evaluate if the user has the proper role to access the resource and read/write/execute the resource.
 
 - Body: JSON object <br>
-`{"path": "/pathTotheResource",` <br>
+`{"path": "/pathTotheResource/optionalAction",` <br>
 ` "method": "httpMethod"}` <br>
 
-- Body: x-www-form-urlencoded form <br>
-`payload = "path=/pathTotheResource/?&method=httpMethod"`
+- Query: `url?path=/pathTotheResource/optionalAction?&method=httpMethod`<br>
 
 Examples using `application/json`: <br>
 - User requests to GET a descriptor from SP Catalogues <br>
@@ -258,6 +253,7 @@ Examples using `application/json`: <br>
 `request.content_type = 'application/json'` <br>
 `request.body = {"path": "/packages", "method": "POST"}` <br>
 
+DEPRECATED<br>
 Examples using `x-www-form-urlencoded`: <br>
 - User requests to GET a descriptor from SP Catalogues <br>
 `POST` <br>
@@ -265,7 +261,7 @@ Examples using `x-www-form-urlencoded`: <br>
 `request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
 `request.content_type = x-www-form-urlencoded'` <br>
 `request.body = "path/services&method=GET"` <br>
-
+DEPRECATED<br>
 - User requests to POST a package to SP Catalogues <br>
 `POST` <br>
 `url = URI("http://<address>:<port>/api/v1/authorize")` <br>
