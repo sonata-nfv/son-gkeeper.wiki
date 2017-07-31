@@ -699,6 +699,16 @@ Example: <br>
 - HTTP method: PUT <br>
 - Required: PUT method requires either `username` or `id` query in the URL
 - Body must contain a JSON object similar to the user registration form, however `username`, `id`, `email` are forbidden fields<br>
+- Supported queries in the URL: 
+URL: `http://<address>:<port>/api/v1/users?username=`_username_ or URL: `http://<address>:<port>/api/v1/users?id=`_user_uuid_
+Content-Type: `application/json`
+
+**Important**: When updating user `attributes`, request's Body must include all user's `attributes` data fields, the whole hash (except `public_key`). If a field is missing it will be removed from the user `attributes` data. This means that if mobile number update is requested, body will be like:
+Body: `{"attributes":{"phone_number":[92848374232],"userType":["developer"]}}`
+
+The suggested workflow should be to first GET the user data from `http://<address>:5600/api/v1/users?username=`_username_, parse the `attributes` and update (PUT) them including the changes.
+
+It is also important to mention that `username` field can't be modified nor updated.
 
 - User Management PUT response: <br>
 It returns a 204 code response<br>
@@ -713,6 +723,7 @@ Example: <br>
 "lastName": "lastName",
 "attributes":{"phone_number":[123123123],"userType":["developer"], "public_key": "asniu42783GgGFGg3827receg", "deck_num": "192"}
 }`
+
 - Response: <br>
 `204 No Content`<br>
 
