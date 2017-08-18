@@ -3,9 +3,9 @@ Running service instances may be stoped (terminated) at any time, by the custome
 # Input data
 Termination a service instance requires a `POST` with the following headers:
 
-|Name|Value|Description|
-|-|-|-|
-|`Authorization`|`Bearer $A`||
+|Name|Value|Mandatory?|Description|
+|-|-|-|-|
+|`Authorization`|`Bearer <user_token>`|Yes|A valid user token, obtained after a successful login.|
 
 The body of the `POST` should contain the following fields:
 
