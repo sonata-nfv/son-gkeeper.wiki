@@ -43,7 +43,7 @@ Under these pre-conditions, the command to stop the service instance is:
 ```
 $ curl -X POST \
 > -H "Authorization:Bearer $ACCESS_TOKEN" \
-> -d "{'service_instance_uuid':$SIUUID, 'request_type':'TERMINATE'}" \
+> -d '{"service_instance_uuid":"'"$SIUUID"'","request_type":"TERMINATE"}' \
 > https://<service platform url>/api/v2/requests
 ```
 
