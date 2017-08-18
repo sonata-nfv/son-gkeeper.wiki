@@ -1,6 +1,15 @@
 Running service instances may be stoped (terminated) at any time, by the customer who has asked for its instantiation in the first place.
 
 # Input data
+Termination a service instance requires a `POST` with the following headers:
+|Name|Value|Description|
+|`Authorization`|`Bearer $A`|
+
+The body of the `POST` should contain the following data:
+|Field|Description|
+|-|-|
+|`service_instance_uuid`||
+|`request_type`|'TERMINATE'|
 
 # Results
 
