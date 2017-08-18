@@ -14,8 +14,23 @@ The body of the `POST` should contain the following fields:
 |`service_instance_uuid`|Yes|The `UUID` of the service instance.|
 |`request_type`|Yes|This field should contain the value (a `string`) 'TERMINATE'.|
 
-The result of using a tool such as `curl`
+Using a tool such as `curl`, the following request can be made:
+
+```
+$ curl -X POST \
+> -H "Authorization:Bearer <valid user token> \
+> -d '{"service_instance_uuid":<service instance uuid>, "request_type":"TERMINATE"}' \
+> https://<service platform url>/api/v2/requests
+```
+
 # Results
+HTTP/1.1 200 OK
+Content-Length: 628
+Content-Type: application/json
+Link: <http://sp.int3.sonata-nfv.eu:32001/api/v2/requests?offset=0&limit=10>; rel="first",<http://sp.int3.sonata-nfv.eu:32001/api/v2/requests?offset=0&limit=10>; rel="last"
+Record-Count: 2
+X-Content-Type-Options: nosniff
+
 $ http sp.int3.sonata-nfv.eu:32001/api/v2/requests service_instance_uuid=$SIUUID request_type='TERMINATE' authorization:"bearer $ACCESS_TOKEN"
 HTTP/1.1 201 Created
 Content-Length: 313
