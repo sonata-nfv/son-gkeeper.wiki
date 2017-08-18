@@ -46,6 +46,21 @@ $ curl -X POST \
 > -d '{"service_instance_uuid":"'"$SIUUID"'","request_type":"TERMINATE"}' \
 > https://<service platform url>/api/v2/requests
 ```
+This command results in (after some format has been added):
+
+```
+{
+    "created_at": "2017-08-18T12:24:20.938Z", 
+    "egress": null, 
+    "id": "b487d5ef-6104-40af-9963-614f4fb49080", 
+    "ingress": null, 
+    "request_type": "TERMINATE", 
+    "service_instance_uuid": "e4129125-09bb-450f-9224-01d7e7bc41d0", 
+    "service_uuid": "69ec1135-e556-4223-bd3b-ce8d7a289656", 
+    "status": "NEW", 
+    "updated_at": "2017-08-18T12:24:20.938Z"
+}
+```
 
 # See also
 * [BSS](https://github.com/sonata-nfv/son-bss)
