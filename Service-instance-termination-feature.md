@@ -115,3 +115,5 @@ X-Content-Type-Options: nosniff
 # See also
 * BSS
 * GUI
+* [[User login|User login feature]]
+* [[User registration|User registration feature]]
