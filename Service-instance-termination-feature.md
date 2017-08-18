@@ -29,9 +29,8 @@ Results of the above call can be one of the following:
 HTTP code|Headers|Data|Comments
 :-:|-|-|-
 201|<ul><li>`Content-Type: application/json`</li><li>`Content-Length: 313`</li></ul>|Created entity (see Examples section, below)|Note the `"status":"NEW"` field.
-400|||
-401|<ul><li>`Content-Type: application/json`</li><li>`Content-Length: 77`</li></ul>|`{"error": {"code": 401, "message": "Unauthorized: missing authorization header"}}`|
-404|||
+400|<ul><li>`Content-Type: application/json`</li><li>`Content-Length: 57`</li></ul>|`{"error": {"code": 400, "message": "No request was created"}}`|Whenever an access is tried with a missing or invalid parameter.
+401|<ul><li>`Content-Type: application/json`</li><li>`Content-Length: 77`</li></ul>|`{"error": {"code": 401, "message": "Unauthorized: missing authorization header"}}`|Whenever an access is tried with an out-of-date user token.
 
 HTTP/1.1 200 OK
 Content-Length: 628
