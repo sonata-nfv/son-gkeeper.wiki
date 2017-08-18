@@ -3,16 +3,16 @@ Running service instances may be stoped (terminated) at any time, by the custome
 # Input data
 Termination a service instance requires a `POST` with the following headers:
 
-|Name|Value|Mandatory?|Description|
-|-|-|-|-|
-|`Authorization`|`Bearer <user_token>`|Yes|A valid user token, obtained after a successful login.|
+Name|Value|Mandatory?|Description
+-|-|-|-
+`Authorization`|`Bearer <user_token>`|Yes|A valid user token, obtained after a successful login.
 
 The body of the `POST` should contain the following fields:
 
-|Field|Mandatory?|Description|
-|-|-|-|
-|`service_instance_uuid`|Yes|The `UUID` of the service instance.|
-|`request_type`|Yes|This field should contain the value (a `string`) 'TERMINATE'.|
+Field|Mandatory?|Description
+-|-|-
+`service_instance_uuid`|Yes|The `UUID` of the service instance.
+`request_type`|Yes|This field should contain the value (a `string`) 'TERMINATE'.
 
 Using a tool such as `curl`, the following request can be made:
 
@@ -74,6 +74,20 @@ X-Content-Type-Options: nosniff
     }
 ]
 
+HTTP/1.1 401 Unauthorized
+Connection: keep-alive
+Content-Length: 1847
+Content-Type: application/json
+Date: Fri, 18 Aug 2017 13:12:11 GMT
+Server: nginx/1.11.10
+X-Content-Type-Options: nosniff
+
+{
+    "error": {
+        "code": 401, 
+        "message": "Unauthorized: token eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJPdFQ3WEkzRXYxRWp6eW9MbWZSTVZfMVpYaDZuWDVRV3JrVUJ5eVBvLXowIn0.eyJqdGkiOiI5NThjNDcwMS03NzNhLTQyMWUtYTNhZi1lYTM3ZTE4MDA1Y2YiLCJleHAiOjE1MDMwNjAwNzAsIm5iZiI6MCwiaWF0IjoxNTAzMDU4ODcwLCJpc3MiOiJodHRwOi8vc29uLWtleWNsb2FrOjU2MDEvYXV0aC9yZWFsbXMvc29uYXRhIiwiYXVkIjoiYWRhcHRlciIsInN1YiI6IjQwYjA3MzQ2LTgzNDYtNGY2My1hNzE3LTRjM2QxODZmMGMwYSIsInR5cCI6IkJlYXJlciIsImF6cCI6ImFkYXB0ZXIiLCJhdXRoX3RpbWUiOjAsInNlc3Npb25fc3RhdGUiOiI1ZWQ1OGMxYi1jN2JjLTRhMzItYTUzOC0xOWI5YWY3NGRjZjUiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbImh0dHA6Ly9zb24tZ3RrdXNyOjU2MDAiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImFkbWluIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJyZWFsbS1tYW5hZ2VtZW50Ijp7InJvbGVzIjpbInZpZXctcmVhbG0iLCJ2aWV3LWlkZW50aXR5LXByb3ZpZGVycyIsIm1hbmFnZS1pZGVudGl0eS1wcm92aWRlcnMiLCJpbXBlcnNvbmF0aW9uIiwicmVhbG0tYWRtaW4iLCJjcmVhdGUtY2xpZW50IiwibWFuYWdlLXVzZXJzIiwicXVlcnktcmVhbG1zIiwidmlldy1hdXRob3JpemF0aW9uIiwicXVlcnktY2xpZW50cyIsInF1ZXJ5LXVzZXJzIiwibWFuYWdlLWV2ZW50cyIsIm1hbmFnZS1yZWFsbSIsInZpZXctZXZlbnRzIiwidmlldy11c2VycyIsInZpZXctY2xpZW50cyIsIm1hbmFnZS1hdXRob3JpemF0aW9uIiwibWFuYWdlLWNsaWVudHMiLCJxdWVyeS1ncm91cHMiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sIm5hbWUiOiJBZG1pbiBEZWZhdWx0IiwicHJlZmVycmVkX3VzZXJuYW1lIjoic29uYXRhIiwiZ2l2ZW5fbmFtZSI6IkFkbWluIiwiZmFtaWx5X25hbWUiOiJEZWZhdWx0IiwiZW1haWwiOiJzb25hdGEuYWRtaW5AZW1haWwuY29tIn0.Zz_meIGtqUPtZ0ulnDw6GbaWkZE7DAJ25k-aTM_tCCxJ9DUJY4OgNX31u4gihcVMjo80dEQAnebT4ya7vgJoHzsnY031MqceMQmuiuoX_07MfbhQkiuxLE1r61KMSah2h8sBiYVQXu__x2fBTTm1JUQ_DXCYR1KqtwVpFcLovU77_3lGZ1UkJjFfoXZQi8xGppM7wnV6m7d-ujzygh4kHZVujgVpGSBnqYpX43VPyvya7t-ofUZAOXyw6w_04tPwjAnIxNzHHcXkpXx-SAGu3vNyhoPInuYSEYfFBOBRfy1NetdG7ke8-FudSautTQekQd4mRJkcA7FRyngsqYjlDQ is not active"
+    }
+}
 
 # Examples
 `http sp.int3.sonata-nfv.eu:32001/api/v2/sessions username=sonata password=1234`
