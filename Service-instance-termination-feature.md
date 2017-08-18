@@ -48,8 +48,8 @@ $ curl -X POST \
 ```
 
 # See also
-* [BSS](https://github.com/sonata/son-bss)
-* [GUI](https://github.com/sonata/son-gui)
+* [BSS](https://github.com/sonata-nfv/son-bss)
+* [GUI](https://github.com/sonata-nfv/son-gui)
 * [[Service instantiation|Service instantiation feature]]
 * [[User login|User login feature]]
 * [[User registration|User registration feature]]
