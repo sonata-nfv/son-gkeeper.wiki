@@ -9,10 +9,10 @@ Termination a service instance requires a `POST` with the following headers:
 
 The body of the `POST` should contain the following fields:
 
-|Field|Description|
-|-|-|
-|`service_instance_uuid`|The `UUID` of the service instance.|
-|`request_type`|This field should contain the value (a `string`) 'TERMINATE'.|
+|Field|Mandatory?|Description|
+|-|-|-|
+|`service_instance_uuid`|Yes|The `UUID` of the service instance.|
+|`request_type`|Yes|This field should contain the value (a `string`) 'TERMINATE'.|
 
 # Results
 
