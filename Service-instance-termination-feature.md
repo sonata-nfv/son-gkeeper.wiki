@@ -5,6 +5,18 @@ Running service instances may be stoped (terminated) at any time, by the custome
 # Results
 
 # Examples
+`http sp.int3.sonata-nfv.eu:32001/api/v2/sessions username=sonata password=1234`
+`export A=...`
+`http sp.int3.sonata-nfv.eu:32001/api/v2/services authorization:"bearer $A"`
+`export SUUID=...`
+`http sp.int3.sonata-nfv.eu:32001/api/v2/requests service_uuid=$SUUID ingresses=[] egresses=[] authorization:"bearer $A"`
+
+`# Repeat until service instance uuid is available`
+`http sp.int3.sonata-nfv.eu:32001/api/v2/requests authorization:"bearer $A"`
+`http sp.int3.sonata-nfv.eu:32001/api/v2/requests service_instance_uuid=$SIUUID request_type='TERMINATE' authorization:"bearer $A"`
+
+`# list users`
+`http sp.int3.sonata-nfv.eu:32001/api/v2/users authorization:"bearer $A"`
 
 # See also
 * BSS
