@@ -2,14 +2,17 @@ Running service instances may be stoped (terminated) at any time, by the custome
 
 # Input data
 Termination a service instance requires a `POST` with the following headers:
-|Name|Value|Description|
-|`Authorization`|`Bearer $A`|
 
-The body of the `POST` should contain the following data:
+|Name|Value|Description|
+|-|-|-|
+|`Authorization`|`Bearer $A`||
+
+The body of the `POST` should contain the following fields:
+
 |Field|Description|
 |-|-|
-|`service_instance_uuid`||
-|`request_type`|'TERMINATE'|
+|`service_instance_uuid`|The `UUID` of the service instance.|
+|`request_type`|This field should contain the value (a `string`) 'TERMINATE'.|
 
 # Results
 
@@ -26,6 +29,7 @@ The body of the `POST` should contain the following data:
 
 `# list users`
 `http sp.int3.sonata-nfv.eu:32001/api/v2/users authorization:"bearer $A"`
+<service_platform_url>
 
 # See also
 * BSS
