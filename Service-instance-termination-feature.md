@@ -3,13 +3,13 @@ Running service instances may be stoped (terminated) at any time, by the custome
 # Input data
 Termination a service instance requires a `POST` with the following headers:
 
-Name|Value|Mandatory?|Description
+Name|Value|Mandatory?|Comments
 -|-|-|-
 `Authorization`|`Bearer <user_token>`|Yes|A valid user token, obtained after a successful login.
 
 The body of the `POST` should contain the following fields:
 
-Field|Mandatory?|Description
+Field|Mandatory?|Comments
 -|-|-
 `service_instance_uuid`|Yes|The `UUID` of the service instance.
 `request_type`|Yes|This field should contain the value (a `string`) 'TERMINATE'.
@@ -24,10 +24,17 @@ $ curl -X POST \
 ```
 
 # Results
+Results of the above call can be one of the following:
+HTTP code|Headers|Data|Comments
+:-:|-|-|-
+200||||
+400||||
+401||||
+404||||
 HTTP/1.1 200 OK
 Content-Length: 628
 Content-Type: application/json
-Link: <http://sp.int3.sonata-nfv.eu:32001/api/v2/requests?offset=0&limit=10>; rel="first",<http://sp.int3.sonata-nfv.eu:32001/api/v2/requests?offset=0&limit=10>; rel="last"
+Link: <http://<service platform url>/api/v2/requests?offset=0&limit=10>; rel="first",<http://<service platform url>/api/v2/requests?offset=0&limit=10>; rel="last"
 Record-Count: 2
 X-Content-Type-Options: nosniff
 
