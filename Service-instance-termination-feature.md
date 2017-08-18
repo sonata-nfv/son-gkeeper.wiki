@@ -18,7 +18,7 @@ Using a tool such as `curl`, the following request can be made:
 
 ```
 $ curl -X POST \
-> -H "Authorization:Bearer <valid user token> \
+> -H "Authorization:Bearer <valid user token>" \
 > -d '{"service_instance_uuid":<service instance uuid>, "request_type":"TERMINATE"}' \
 > https://<service platform url>/api/v2/requests
 ```
@@ -36,24 +36,20 @@ HTTP code|Headers|Data|Comments
 # Examples
 ## Terminating a service instance
 Preconditions:
-* there is a [[registered user|User registration feature]] with a [[valid token|User login feature]];
-* there is a [[service instance|Service instantiation feature]] running;
-`http sp.int3.sonata-nfv.eu:32001/api/v2/sessions username=sonata password=1234`
-`export A=...`
-`http sp.int3.sonata-nfv.eu:32001/api/v2/services authorization:"bearer $A"`
-`export SUUID=...`
-`http sp.int3.sonata-nfv.eu:32001/api/v2/requests service_uuid=$SUUID ingresses=[] egresses=[] authorization:"bearer $A"`
+* there is a [[registered user|User registration feature]] with a [[valid token|User login feature]] (`ACCESS_TOKEN`);
+* there is a [[service instance|Service instantiation feature]] running, with a known **service instance uuid** (`SIUUID`);
 
-`# Repeat until service instance uuid is available`
-`http sp.int3.sonata-nfv.eu:32001/api/v2/requests authorization:"bearer $A"`
-`http sp.int3.sonata-nfv.eu:32001/api/v2/requests service_instance_uuid=$SIUUID request_type='TERMINATE' authorization:"bearer $A"`
-
-`# list users`
-`http sp.int3.sonata-nfv.eu:32001/api/v2/users authorization:"bearer $A"`
-<service_platform_url>
+Under these pre-conditions, the command to stop the service instance is:
+```
+$ curl -X POST \
+> -H "Authorization:Bearer $ACCESS_TOKEN" \
+> -d "{'service_instance_uuid':$SIUUID, 'request_type':'TERMINATE'}" \
+> https://<service platform url>/api/v2/requests
+```
 
 # See also
-* BSS
-* GUI
+* [BSS](https://github.com/sonata/son-bss)
+* [GUI](https://github.com/sonata/son-gui)
+* [[Service instantiation|Service instantiation feature]]
 * [[User login|User login feature]]
 * [[User registration|User registration feature]]
