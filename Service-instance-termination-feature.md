@@ -14,7 +14,51 @@ The body of the `POST` should contain the following fields:
 |`service_instance_uuid`|Yes|The `UUID` of the service instance.|
 |`request_type`|Yes|This field should contain the value (a `string`) 'TERMINATE'.|
 
+The result of using a tool such as `curl`
 # Results
+$ http sp.int3.sonata-nfv.eu:32001/api/v2/requests service_instance_uuid=$SIUUID request_type='TERMINATE' authorization:"bearer $ACCESS_TOKEN"
+HTTP/1.1 201 Created
+Content-Length: 313
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+
+{
+    "created_at": "2017-08-18T12:24:20.938Z", 
+    "egress": null, 
+    "id": "b487d5ef-6104-40af-9963-614f4fb49080", 
+    "ingress": null, 
+    "request_type": "TERMINATE", 
+    "service_instance_uuid": "e4129125-09bb-450f-9224-01d7e7bc41d0", 
+    "service_uuid": "69ec1135-e556-4223-bd3b-ce8d7a289656", 
+    "status": "NEW", 
+    "updated_at": "2017-08-18T12:24:20.938Z"
+}
+
+[
+    {
+        "created_at": "2017-08-18T12:21:59.421Z", 
+        "egress": null, 
+        "id": "43ba6e52-55c6-4669-aa4d-b57073378eed", 
+        "ingress": null, 
+        "request_type": "CREATE", 
+        "service_instance_uuid": "e4129125-09bb-450f-9224-01d7e7bc41d0", 
+        "service_uuid": "69ec1135-e556-4223-bd3b-ce8d7a289656", 
+        "status": "READY", 
+        "updated_at": "2017-08-18T12:23:00.554Z"
+    }, 
+    {
+        "created_at": "2017-08-18T12:24:20.938Z", 
+        "egress": null, 
+        "id": "b487d5ef-6104-40af-9963-614f4fb49080", 
+        "ingress": null, 
+        "request_type": "TERMINATE", 
+        "service_instance_uuid": "e4129125-09bb-450f-9224-01d7e7bc41d0", 
+        "service_uuid": "69ec1135-e556-4223-bd3b-ce8d7a289656", 
+        "status": "NEW", 
+        "updated_at": "2017-08-18T12:24:20.938Z"
+    }
+]
+
 
 # Examples
 `http sp.int3.sonata-nfv.eu:32001/api/v2/sessions username=sonata password=1234`
