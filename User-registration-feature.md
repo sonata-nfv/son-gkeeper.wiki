@@ -72,6 +72,24 @@ A successful **user registration** request returns a `201`(`Created`) code and t
 ```shell
 {"username":"sonata","uuid":"9f107932-19b0-4e9e-87e9-3b0b2ec318a7"}
 ```
+$ http :5000/api/v2/users username=jbonnet password=1234 user_type=developer email=jbonnet@example.com
+HTTP/1.1 201 Created
+Content-Length: 183
+Content-Type: application/json
+Location: http://sp.int3.sonata-nfv.eu:5600/api/v2/users/3df4d006-40e5-441a-8865-7e1b1355c33d
+X-Content-Type-Options: nosniff
+
+{
+    "created_at": null, 
+    "email": "jbonnet@example.com", 
+    "secret": "amJvbm5ldDoxMjM0", 
+    "session": null, 
+    "user_type": "developer", 
+    "username": "jbonnet", 
+    "uuid": "3df4d006-40e5-441a-8865-7e1b1355c33d"
+}
+
+
 # See also
 * [[Micro-service login|Micro-service login feature]]
 * [[Micro-service registration|Micro-service registration feature]]
