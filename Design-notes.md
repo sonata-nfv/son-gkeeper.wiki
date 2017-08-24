@@ -4,3 +4,4 @@ This and connected pages summarise some of the design notes of [SONATA's Gatekee
 * [[Integrate user management]]
 * [[Integrate licence management]]
 * [[Integrate kpis management]]
+* [[Feature toggling]]
