@@ -1,3 +1,4 @@
-[You can use numbers for reference-style link definitions][1]
+As [Martin Fowler][1] very well puts it
+> 
 
-[1]: http://slashdot.org
+[1]: https://martinfowler.com/articles/feature-toggles.html
