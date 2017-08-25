@@ -33,6 +33,7 @@ The base `URL` used throughout this documentation (`<base URL>` from here on) is
 curl -X POST <base URL>/users \
   -d '{"username":"myself", "password":"1234", "user_type": "developer", "email": "myself@example.com"}'
 ```
+The `username` must not exist already in the system. The fields shown in the request are all mandatory. Extra fields are: `first_name`, `last_name`, `phone_number`, `certificate` and `public_key`.
 
 * Response:
 ```
@@ -93,6 +94,26 @@ When the authorization token used belongs to a user that has been created with t
     "user_type": "developer", 
     "username": "myself", 
     "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
+}
+```
+
+#### PUT
+
+* Request:
+```
+curl -X PUT <base URL>/users \
+  -d '{"username":"myself", "password":"9876", "user_type": "customer", "email": "myself-customer@example.com"}'
+```
+The `username` can not be changed.
+
+* Response:
+```
+{
+    "created_at": "2017-08-25T13:17:22+00:00", 
+    "email": "myself-customer@example.com", 
+    "user_type": "customer", 
+    "username": "myself", 
+    "uuid": "cb2790f8-bdd5-4293-8a77-bc570714f535"
 }
 ```
 
