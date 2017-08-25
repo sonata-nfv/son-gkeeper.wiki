@@ -54,7 +54,7 @@ curl -X GET <base URL>/users -H 'authorization:bearer <token>'
 
 * Response:
 
-When the autorization token used belongs to a user of type `admin`, a list of all users is presented
+When the authorization token used belongs to a user of type `admin`, a list of all users is presented
 ```
 [
     {
@@ -85,7 +85,29 @@ When the autorization token used belongs to a user of type `admin`, a list of al
 ]
 ```
 
-When the autorization token used belongs to a user that has been created with type either `developer` or `customer`, only that user's data is presented
+When the authorization token used belongs to a user that has been created with type either `developer` or `customer`, only that user's data is presented
+```
+{
+    "created_at": "2017-08-25T13:17:22+00:00", 
+    "email": "sonata-1503667042@sonata-nfv.eu", 
+    "user_type": "developer", 
+    "username": "myself", 
+    "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
+}
+```
+
+### `/users/<user_uuid>`
+
+#### GET
+
+* Request:
+```
+curl -X GET <base URL>/users/<user_uuid> -H 'authorization:bearer <token>'
+```
+
+* Response:
+
+When the authorization token used belongs to a user of type `admin`, the requested data is returned, whatever the user it belongs to. Otherwise, the user's data is returned
 ```
 {
     "created_at": "2017-08-25T13:17:22+00:00", 
