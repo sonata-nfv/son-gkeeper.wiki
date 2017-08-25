@@ -18,10 +18,9 @@ We have adopted a **micro-service** based architecture, with each micro-service 
 
 # Usage
 
-The son-gkeeper REST API endpoint are coded in [these](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtkapi/routes) files.  
-This page gives an overview of implemented REST API commands.
+The son-gkeeper REST API endpoint are coded in [these](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtkapi/routes) files. This page gives an overview of implemented REST API commands.
 
-The base `URL` used throughout this documentation is in the form of `http://<service platform url>/api/v2`. 
+The base `URL` used throughout this documentation (`<base URL>` from here on) is in the form of `http://<service platform url>/api/v2`. 
 
 ## Authentication
 
