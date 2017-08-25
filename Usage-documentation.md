@@ -7,6 +7,8 @@ The place of the **Gatekeeper** in the overall **SONATA Service platform** is sh
 
 ![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens_4x3.png)
 
+![The Gatekeeper's high level architecture.](images/SONATA-GK-HighLevelArchitecture.png)
+
 # Usage
 **TODO**
 ***
