@@ -3,7 +3,7 @@
 
 # Architecture
  (Module internals and data model)
-The place of the **Gatekeeper** in the overall **SONATA Service platform** is shown below (from). 
+The place of the **Gatekeeper** in the overall **SONATA Service platform** is shown below (from [here][1]). 
 
 ![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens_4x3.png)
 
@@ -311,3 +311,8 @@ Control the resource allocation of docker containers, using the same parameters 
 
 # Build and install
  (Instructions and specs for deployment and configuration)
+
+
+
+
+[1]: https://martinfowler.com/articles/feature-toggles.html
