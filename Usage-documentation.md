@@ -7,7 +7,11 @@ The place of the **Gatekeeper** in the overall **SONATA Service platform** is sh
 
 ![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens_4x3.png)
 
+The **Gatekeeper**'s internal architecture is shown next.
+
 ![The Gatekeeper's high level architecture.](images/SONATA-GK-HighLevelArchitecture.png)
+
+We have adopted a **micro-service** based architecture, with each micro-service in it's own container ([docker][2] containers).
 
 # Usage
 **TODO**
@@ -318,3 +322,4 @@ Control the resource allocation of docker containers, using the same parameters 
 
 
 [1]: http://sonata-nfv.eu/sites/default/files/sonata/public/content-files/deliverables/SONATA%20D4.1%20Orchestrator%20Prototype.pdf
+[2]: http://www.docker.com
