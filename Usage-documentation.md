@@ -1,12 +1,16 @@
 # Introduction
  (Module purpose and offered functions)
+
 # Architecture
  (Module internals and data model)
+The place of the **Gatekeeper** in the overall **SONATA Service platform** is shown below (from). 
 
-![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens_16x10.png)
 ![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens_4x3.png)
 
 # Usage
+**TODO**
+***
+
 The son-emu REST API endpoint is coded in `src/emuvim/rest/rest_api_endpoint.py` 
 This REST API is mainly used by the `son-cli` tools to control a deployed service in `son-emu`.
 This page gives an overview of implemented REST API commands.
