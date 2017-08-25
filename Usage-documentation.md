@@ -116,6 +116,18 @@ The `username` can not be changed.
     "uuid": "cb2790f8-bdd5-4293-8a77-bc570714f535"
 }
 ```
+#### OPTIONS
+
+* Request:
+```
+curl -X OPTIONS <base URL>/users -H 'authorization:bearer <token>'
+```
+
+* Response:
+
+```
+<empty>
+```
 
 ### `/users/<user_uuid>`
 
