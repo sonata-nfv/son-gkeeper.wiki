@@ -26,6 +26,57 @@ The base `URL` used throughout this documentation (`<base URL>` from here on) is
 
 ### `/users`
 
+#### POST
+
+* Request:
+```
+curl -X POST <base URL>/users -d '{"username":"myself", "password":"1234", "user_type": "developer", "email": "myself@example.com"}'
+```
+
+* Response:
+
+When the autorization token used belongs to a user of type `admin`, a list of all users is presented
+```
+[
+    {
+        "created_at": "2017-08-25T13:16:12+00:00", 
+        "email": "demo.user@email.com", 
+        "first_name": "Demo", 
+        "last_name": "User", 
+        "user_type": "developer", 
+        "username": "demo", 
+        "uuid": "c4584602-090e-4f05-9022-4ebfa88508d8"
+    }, 
+    {
+        "created_at": "2017-08-25T13:16:07+00:00", 
+        "email": "sonata.admin@email.com", 
+        "first_name": "Admin", 
+        "last_name": "Default", 
+        "user_type": "admin", 
+        "username": "sonata", 
+        "uuid": "d60af432-25bd-47b9-83f2-4396e3b202f2"
+    }, 
+    {
+        "created_at": "2017-08-25T13:17:22+00:00", 
+        "email": "sonata-1503667042@sonata-nfv.eu", 
+        "user_type": "developer", 
+        "username": "sonata-1503667042", 
+        "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
+    }
+]
+```
+
+When the autorization token used belongs to a user that has been created with type either `developer` or `customer`, only that user's data is presented
+```
+{
+    "created_at": "2017-08-25T13:17:22+00:00", 
+    "email": "sonata-1503667042@sonata-nfv.eu", 
+    "user_type": "developer", 
+    "username": "sonata-1503667042", 
+    "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
+}
+```
+
 #### GET
 
 * Request:
@@ -73,58 +124,6 @@ When the autorization token used belongs to a user that has been created with ty
     "email": "sonata-1503667042@sonata-nfv.eu", 
     "user_type": "developer", 
     "username": "myself", 
-    "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
-}
-```
-
-#### POST
-
-* Request:
-```
-curl -X POST <base URL>/users \
- -d '{"username":"myself"
-```
-
-* Response:
-
-When the autorization token used belongs to a user of type `admin`, a list of all users is presented
-```
-[
-    {
-        "created_at": "2017-08-25T13:16:12+00:00", 
-        "email": "demo.user@email.com", 
-        "first_name": "Demo", 
-        "last_name": "User", 
-        "user_type": "developer", 
-        "username": "demo", 
-        "uuid": "c4584602-090e-4f05-9022-4ebfa88508d8"
-    }, 
-    {
-        "created_at": "2017-08-25T13:16:07+00:00", 
-        "email": "sonata.admin@email.com", 
-        "first_name": "Admin", 
-        "last_name": "Default", 
-        "user_type": "admin", 
-        "username": "sonata", 
-        "uuid": "d60af432-25bd-47b9-83f2-4396e3b202f2"
-    }, 
-    {
-        "created_at": "2017-08-25T13:17:22+00:00", 
-        "email": "sonata-1503667042@sonata-nfv.eu", 
-        "user_type": "developer", 
-        "username": "sonata-1503667042", 
-        "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
-    }
-]
-```
-
-When the autorization token used belongs to a user that has been created with type either `developer` or `customer`, only that user's data is presented
-```
-{
-    "created_at": "2017-08-25T13:17:22+00:00", 
-    "email": "sonata-1503667042@sonata-nfv.eu", 
-    "user_type": "developer", 
-    "username": "sonata-1503667042", 
     "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
 }
 ```
