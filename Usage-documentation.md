@@ -2,6 +2,7 @@
  (Module purpose and offered functions)
 # Architecture
  (Module internals and data model)
+
 # Usage
 The son-emu REST API endpoint is coded in `src/emuvim/rest/rest_api_endpoint.py` 
 This REST API is mainly used by the `son-cli` tools to control a deployed service in `son-emu`.
