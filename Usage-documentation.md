@@ -14,14 +14,17 @@ The **Gatekeeper**'s internal architecture is shown next.
 
 ![The Gatekeeper's high level architecture.](images/SONATA-GK-HighLevelArchitecture.png)
 
-We have adopted a **micro-service** based architecture, with each micro-service in it's own container ([docker][2] containers).
+We have adopted a **micro-service** based architecture, with each micro-service in it's own container ([docker][2] containers), orchestrated with [this](https://github.com/sonata-nfv/son-gkeeper/blob/master/docker-compose.yml) file.
 
 # Usage
 
-The son-gkeeper REST API endpoint are coded in these files.  
+The son-gkeeper REST API endpoint are coded in [these](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtkapi/routes) files.  
 This page gives an overview of implemented REST API commands.
 
-## Datacenter
+The base `URL` used throughout this documentation is in the form of `http://<service platform url>/api/v2`. 
+
+## Authentication
+
 ### `/restapi/datacenter`
 
 #### GET
