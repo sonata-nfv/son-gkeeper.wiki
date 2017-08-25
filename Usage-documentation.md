@@ -315,4 +315,4 @@ Control the resource allocation of docker containers, using the same parameters 
 
 
 
-[1]: https://martinfowler.com/articles/feature-toggles.html
+[1]: http://sonata-nfv.eu/sites/default/files/sonata/public/content-files/deliverables/SONATA%20D4.1%20Orchestrator%20Prototype.pdf
