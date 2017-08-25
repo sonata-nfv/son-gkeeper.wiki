@@ -24,49 +24,55 @@ The base `URL` used throughout this documentation (`<base URL>` from here on) is
 
 ## Authentication
 
-### `/restapi/datacenter`
+### `/users`
 
 #### GET
 
 * Request:
 ```
-curl -X GET http://127.0.0.1:5001/restapi/datacenter
+curl -X GET <base URL>/users -H 'authorization:bearer <token>'
 ```
 
 * Response
+When the autorization token used belongs to a user of type `admin`, a list of all users is presented
 ```
 [
     {
-        "internalname": "dc2",
-        "label": "datacenter2",
-        "metadata": {},
-        "n_running_containers": 0,
-        "switch": "dc2.s1"
-    },
+        "created_at": "2017-08-25T13:16:12+00:00", 
+        "email": "demo.user@email.com", 
+        "first_name": "Demo", 
+        "last_name": "User", 
+        "user_type": "developer", 
+        "username": "demo", 
+        "uuid": "c4584602-090e-4f05-9022-4ebfa88508d8"
+    }, 
     {
-        "internalname": "dc3",
-        "label": "long_data_center_name3",
-        "metadata": {},
-        "n_running_containers": 0,
-        "switch": "dc3.s1"
-    },
+        "created_at": "2017-08-25T13:16:07+00:00", 
+        "email": "sonata.admin@email.com", 
+        "first_name": "Admin", 
+        "last_name": "Default", 
+        "user_type": "admin", 
+        "username": "sonata", 
+        "uuid": "d60af432-25bd-47b9-83f2-4396e3b202f2"
+    }, 
     {
-        "internalname": "dc1",
-        "label": "datacenter1",
-        "metadata": {},
-        "n_running_containers": 0,
-        "switch": "dc1.s1"
-    },
-    {
-        "internalname": "dc4",
-        "label": "datacenter4",
-        "metadata": {
-            "mydata": "we can also add arbitrary metadata to each DC"
-        },
-        "n_running_containers": 0,
-        "switch": "dc4.s1"
+        "created_at": "2017-08-25T13:17:22+00:00", 
+        "email": "sonata-1503667042@sonata-nfv.eu", 
+        "user_type": "developer", 
+        "username": "sonata-1503667042", 
+        "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
     }
 ]
+```
+When the autorization token used belongs to a user that has not been created with type `admin`, only this user's data is presented
+```
+{
+    "created_at": "2017-08-25T13:17:22+00:00", 
+    "email": "sonata-1503667042@sonata-nfv.eu", 
+    "user_type": "developer", 
+    "username": "sonata-1503667042", 
+    "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
+}
 ```
 
 ### `/restapi/datacenter/<dc_label>`
