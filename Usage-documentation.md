@@ -3,7 +3,7 @@ The **Gatekeeper** is the entry module of the **SONATA Service platform**, as sh
 
 ![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens_4x3.png)
 
-As it is represented, every external interaction goes through the **Gatekeeper**, the most relevant one being the **SONATA's Software Development Kit*** (SDK).
+As it is represented, every external interaction goes through the **Gatekeeper**, the most relevant one being the **SONATA's Software Development Kit** (SDK).
 
 # Architecture
  (Module internals and data model)
