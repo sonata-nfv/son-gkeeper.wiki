@@ -101,7 +101,7 @@ When the authorization token used belongs to a user that has been created with t
 
 * Request:
 ```
-curl -X PUT <base URL>/users \
+curl -X PUT <base URL>/users -H 'authorization:bearer <token>' \
   -d '{"username":"myself", "password":"9876", "user_type": "customer", "email": "myself-customer@example.com"}'
 ```
 The `username` can not be changed.
@@ -138,11 +138,76 @@ When the authorization token used belongs to a user of type `admin`, the request
     "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
 }
 ```
+### `/users/<user_name>/user-public-key`
+#### PATCH
+* Request:
+```
+curl -X PATCH <base URL>/users/<user_name>/user-public-key -H 'authorization:bearer <token>' \
+  -d '{"public-key":"..."}'
+```
+
+* Response:
+```
+{
+    "created_at": "2017-08-25T13:17:22+00:00", 
+    "email": "sonata-1503667042@sonata-nfv.eu",
+    "public-key": "...",
+    "user_type": "developer", 
+    "username": "myself", 
+    "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
+}
+```
+### `/users/public-key`
+#### GET
+Obtains the User Management module Public Key.
+* Request:
+```
+curl -X GET <base URL>/users/public-key
+```
+
+* Response:
+
+When the authorization token used belongs to a user of type `admin`, the requested data is returned, whatever the user it belongs to. Otherwise, the user's data is returned
+```
+{
+    "created_at": "2017-08-25T13:17:22+00:00", 
+    "email": "sonata-1503667042@sonata-nfv.eu", 
+    "user_type": "developer", 
+    "username": "myself", 
+    "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
+}
+```
 ### `/sessions`
 #### POST
+* Request:http :5000/api/v2/sessions username=sonata-1503667042 password=1234
+
+```
+curl -X POST <base URL>/users -d '{"username":"myself", "password":"1234"}'
+```
+
+* Response:
+```
+{
+    "session_began_at": "2017-08-25 14:16:09 UTC", 
+    "token": {
+        "access_token": "...", 
+        "expires_in": 1200, 
+        "not-before-policy": 0, 
+        "refresh_expires_in": 1800, 
+        "refresh_token": "...", 
+        "session_state": "c8242f9c-8333-4a6c-84ff-2158bd6d2709", 
+        "token_type": "bearer"
+    }, 
+    "username": "myself"
+}
+```
 #### DELETE
 
-## Logging
+## Administration
+### `/`
+### `/api-doc`
+### `/admin/logs`
+### `/available-services`
 
 # Build and install
  (Instructions and specs for deployment and configuration)
