@@ -178,13 +178,13 @@ When the authorization token used belongs to a user of type `admin`, the request
 }
 ```
 ### `/sessions`
+A user may have simultaneously several valid sessions.
 #### POST
-* Request:http :5000/api/v2/sessions username=sonata-1503667042 password=1234
-
+Creates a session (i.e., logs in).
+* Request:
 ```
 curl -X POST <base URL>/users -d '{"username":"myself", "password":"1234"}'
 ```
-
 * Response:
 ```
 {
@@ -202,7 +202,15 @@ curl -X POST <base URL>/users -d '{"username":"myself", "password":"1234"}'
 }
 ```
 #### DELETE
-
+Destroys the session (i.e., logs out).
+* Request:
+```
+curl -X DELETE <base URL>/users -H 'authorization:bearer <token>'
+```
+* Response:
+```
+<empty>
+```
 ## Administration
 ### `/`
 ### `/api-doc`
