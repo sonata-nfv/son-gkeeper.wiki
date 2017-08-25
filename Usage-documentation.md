@@ -3,7 +3,8 @@
 # Architecture
  (Module internals and data model)
 
-![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens.png)
+![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens_16x10.png)
+![The Gatekeeper in the SONATA architecture.](images/Implementation_architecture_post_athens_4x3.png)
 
 # Usage
 The son-emu REST API endpoint is coded in `src/emuvim/rest/rest_api_endpoint.py` 
