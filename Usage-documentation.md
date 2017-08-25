@@ -1,3 +1,5 @@
+This page has the usage documentation of the Gatekeeper module of the SONATA Platform.
+
 # Introduction
 The **Gatekeeper** is the entry module of the **SONATA Service platform**, as shown below (from [here][1]). 
 
@@ -15,11 +17,8 @@ The **Gatekeeper**'s internal architecture is shown next.
 We have adopted a **micro-service** based architecture, with each micro-service in it's own container ([docker][2] containers).
 
 # Usage
-**TODO**
-***
 
-The son-emu REST API endpoint is coded in `src/emuvim/rest/rest_api_endpoint.py` 
-This REST API is mainly used by the `son-cli` tools to control a deployed service in `son-emu`.
+The son-gkeeper REST API endpoint are coded in these files.  
 This page gives an overview of implemented REST API commands.
 
 ## Datacenter
