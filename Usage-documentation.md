@@ -117,6 +117,11 @@ When the authorization token used belongs to a user of type `admin`, the request
     "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
 }
 ```
+### `/sessions`
+#### POST
+#### DELETE
+
+## Logging
 
 # Build and install
  (Instructions and specs for deployment and configuration)
