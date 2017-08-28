@@ -25,8 +25,7 @@ TODO
 ## GET
 * Request:
 ```
-curl -X POST <base URL>/packages -H 'authorization:bearer <token>'\
-  -F "package=@<package file name>"
+curl <base URL>/packages -H 'authorization:bearer <token>'\
 ```
 Packages are univocally identified by the trio of fields `vendor`, `name` and `version`, which has to be unique. 
 * Response:
