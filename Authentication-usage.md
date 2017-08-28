@@ -1,8 +1,8 @@
-## Authentication
+This page summarises the authentication usage that can be done in the SONATA's Gatekeeper API.
 
-### `/users`
+# `/users`
 
-#### POST
+## POST
 
 * Request:
 ```
@@ -22,7 +22,7 @@ The `username` must not exist already in the system. The fields shown in the req
 }
 ```
 
-#### GET
+## GET
 
 * Request:
 ```
@@ -73,7 +73,7 @@ When the authorization token used belongs to a user that has been created with t
 }
 ```
 
-#### PUT
+## PUT
 
 * Request:
 ```
@@ -92,7 +92,7 @@ The `username` can not be changed.
     "uuid": "cb2790f8-bdd5-4293-8a77-bc570714f535"
 }
 ```
-#### OPTIONS
+## OPTIONS
 
 * Request:
 ```
@@ -107,7 +107,7 @@ curl -X OPTIONS <base URL>/users -H 'authorization:bearer <token>'
 
 ### `/users/<user_uuid>`
 
-#### GET
+## GET
 
 * Request:
 ```
@@ -126,8 +126,8 @@ When the authorization token used belongs to a user of type `admin`, the request
     "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
 }
 ```
-### `/users/<user_name>/user-public-key`
-#### PATCH
+# `/users/<user_name>/user-public-key`
+## PATCH
 * Request:
 ```
 curl -X PATCH <base URL>/users/<user_name>/user-public-key -H 'authorization:bearer <token>' \
@@ -145,8 +145,8 @@ curl -X PATCH <base URL>/users/<user_name>/user-public-key -H 'authorization:bea
     "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
 }
 ```
-### `/users/public-key`
-#### GET
+# `/users/public-key`
+## GET
 Obtains the User Management module Public Key.
 * Request:
 ```
@@ -165,9 +165,9 @@ When the authorization token used belongs to a user of type `admin`, the request
     "uuid": "771123c8-c860-4e97-8be1-0fe35e52a685"
 }
 ```
-### `/sessions`
+# `/sessions`
 A user may have simultaneously several valid sessions.
-#### POST
+## POST
 Creates a session (i.e., logs in).
 * Request:
 ```
@@ -189,7 +189,7 @@ curl -X POST <base URL>/users -d '{"username":"myself", "password":"1234"}'
     "username": "myself"
 }
 ```
-#### DELETE
+## DELETE
 Destroys the session (i.e., logs out).
 * Request:
 ```
