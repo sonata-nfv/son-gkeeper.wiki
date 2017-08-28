@@ -100,7 +100,7 @@ Packages are univocally identified by the trio of fields `vendor`, `name` and `v
         "uuid": "954ba283-1353-46ba-97c4-37cbe43e7217"
     }
 ]
-
+```
 # `/packages/<package_uuid>`
 ## GET
 ## DELETE
