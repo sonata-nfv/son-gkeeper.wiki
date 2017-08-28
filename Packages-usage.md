@@ -1,4 +1,4 @@
-This page details the *Package*-related endpoints of the SONATA Gatekeeper API.
+This page details the **Package**-related endpoints of the SONATA Gatekeeper API.
 
 # `/packages`
 ## POST
