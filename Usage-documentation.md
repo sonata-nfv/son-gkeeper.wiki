@@ -23,7 +23,12 @@ The son-gkeeper REST API endpoints are coded in [these](https://github.com/sonat
 The base `URL` used throughout this documentation (`<base URL>` from here on) is in the form of `http://<service platform url>/api/v2`.
 
 * [[Authentication|Authentication usage]]
-* ...
+* [[Packages|Packages usage]]
+* [[Services|Services usage]]
+* [[Functions|Functions usage]]
+* [[Records|Records usage]]
+* [[Requests|Requests usage]]
+* [[Services|Services usage]]
 * [[Administration|Administration usage]]
 
 # Build and install
