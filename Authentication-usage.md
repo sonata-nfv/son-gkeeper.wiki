@@ -1,4 +1,4 @@
-This page summarises the authentication usage that can be done in the SONATA's Gatekeeper API.
+This page details the *Authentication*-related endpoints of the SONATA Gatekeeper API.
 
 # `/users`
 
