@@ -28,7 +28,8 @@ The base `URL` used throughout this documentation (`<base URL>` from here on) is
 * [[Functions|Functions usage]]
 * [[Records|Records usage]]
 * [[Requests|Requests usage]]
-* [[Services|Services usage]]
+* [[VIMs/WIMs|VIMs and WIMs usage]]
+* [[KPIs|KPIs usage]]
 * [[Administration|Administration usage]]
 
 # Build and install
