@@ -2,7 +2,7 @@ This page details the **Package**-related endpoints of the SONATA Gatekeeper API
 
 # `/packages`
 ## POST
-Accepts a SONATA package, validates and stores it in the Catalogues.
+Through this endpoint POST request, the Gatekeeper accepts a SONATA package, validates and stores it in the Catalogues.
 
 * Request:
 ```
@@ -23,6 +23,8 @@ TODO
 ```
 
 ## GET
+Through this endpoint GET request, the Gatekeeper returns the packages meta-data.
+
 * Request:
 ```
 curl <base URL>/packages -H 'authorization:bearer <token>'\
@@ -103,7 +105,9 @@ Packages are univocally identified by the trio of fields `vendor`, `name` and `v
 ```
 # `/packages/<package_uuid>`
 ## GET
+Through this endpoint GET request, the Gatekeeper 
 ## DELETE
-
+Through this endpoint DELETE request, the Gatekeeper 
 # `/packages/<package_uuid>/download`
 ## GET
+Through this endpoint GET request, the Gatekeeper 
