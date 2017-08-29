@@ -23,7 +23,7 @@ TODO
 ```
 
 ## GET
-Through this endpoint GET request, the Gatekeeper returns the packages meta-data.
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of packages meta-data.
 
 * Request:
 ```
@@ -105,9 +105,9 @@ Packages are univocally identified by the trio of fields `vendor`, `name` and `v
 ```
 # `/packages/<package_uuid>`
 ## GET
-Through this endpoint GET request, the Gatekeeper 
+Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted package meta-data.
 ## DELETE
-Through this endpoint DELETE request, the Gatekeeper 
+Through this endpoint DELETE request, the Gatekeeper returns no data, deleting the package meta-data, file and associated service and functions meta-data.
 # `/packages/<package_uuid>/download`
 ## GET
-Through this endpoint GET request, the Gatekeeper 
+Through this endpoint GET request, the Gatekeeper returns the original file that constitutes the package.
