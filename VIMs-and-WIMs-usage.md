@@ -28,14 +28,13 @@ curl <base URL>/vims -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
-[
-    {
-        "status":201,
-        "count":1,
-        "items":{"request_uuid":"f876549d-35a5-43fb-b9f4-a76e0199e84e"},"message":"OK"},
-    {
-    }
-]
+{
+    "status":201,
+    "count":1,
+    "items":{
+        "request_uuid":"f876549d-35a5-43fb-b9f4-a76e0199e84e"},
+        "message":"OK"
+}
 ```
 # `/vims/<vim id>`
 ## GET
@@ -48,10 +47,51 @@ curl <base URL>/vims/f876549d-35a5-43fb-b9f4-a76e0199e84e \
 ```
 * Response:
 ``` 
-[{"core_total":20,"core_used":12,"memory_total":51200,"memory_used":28672,"vim_city":"Athens","vim_endpoint":"10.100.32.200","vim_name":"Athens-200","vim_uuid":"1111-22222222-33333333-4444"}]
+[
+    {
+        "core_total":20,
+        "core_used":12,
+        "memory_total":51200,
+        "memory_used":28672,
+        "vim_city":"Athens",
+        "vim_endpoint":"10.100.32.200",
+        "vim_name":"Athens-200",
+        "vim_uuid":"1111-22222222-33333333-4444"
+    }
+]
 ```
 # `/wims/`
-{"status":201,"count":1,"items":{"request_uuid":"25d94669-c581-44ec-86b2-65019100a440"},"message":"OK"}
-
+## POST
+* Request:
+* Response:
+## GET
+* Request:
+```
+```
+* Response:
+```
+{
+    "status":201,
+    "count":1,
+    "items":{
+        "request_uuid":"25d94669-c581-44ec-86b2-65019100a440"
+    },
+    "message":"OK"
+}
+```
 # `/wims/<wim id>`
-[{"uuid":"1234-12345678-12345678-1234","name":"AthensWan","attached_vims":["1111-22222222-33333333-4444"]}]
+* Request:
+```
+```
+* Response:
+```
+[
+    {
+        "uuid":"1234-12345678-12345678-1234",
+        "name":"AthensWan",
+        "attached_vims": [
+            "1111-22222222-33333333-4444"
+        ]
+    }
+]
+```
