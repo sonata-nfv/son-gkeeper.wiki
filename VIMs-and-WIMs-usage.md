@@ -62,11 +62,28 @@ curl <base URL>/vims/f876549d-35a5-43fb-b9f4-a76e0199e84e \
 ```
 # `/wims/`
 ## POST
-* Request:
-* Response:
-## GET
+Through this endpoint POST request, the Gatekeeper creates a WIM and submits it to the Infrastructure Abstraction module, returning a `JSON` formatted object that has just been created.
 * Request:
 ```
+curl -X POST <base URL>/wims -H 'authorization:bearer <token>' \
+  -d '{"name":"wim-name","wim_vendor":"VTN","wim_address":"192.168.1.1","username":"admin","pass":"admin"}'
+```
+* Response:
+```
+{
+    "status":201,
+    "count":1,
+    "items":{
+        "request_uuid":"5e2d316f-5be3-4546-ba70-0b15338176c3"
+    },
+    "message":"OK"
+}
+```
+## GET
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of VIMs.
+* Request:
+```
+curl <base URL>/wims -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
@@ -79,19 +96,21 @@ curl <base URL>/vims/f876549d-35a5-43fb-b9f4-a76e0199e84e \
     "message":"OK"
 }
 ```
+
 # `/wims/<wim id>`
+## GET
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted meta-data of the given WIM.
+
 * Request:
 ```
+curl <base URL>/wims/<wim request id> -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
 [
     {
-        "uuid":"1234-12345678-12345678-1234",
-        "name":"AthensWan",
-        "attached_vims": [
-            "1111-22222222-33333333-4444"
-        ]
+        "uuid":"b92a8c6f-aed6-4d17-b5de-4a4ba7a8b810",
+        "name":"wim-name"
     }
 ]
 ```
