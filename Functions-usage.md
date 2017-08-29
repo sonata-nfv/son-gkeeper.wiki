@@ -507,9 +507,17 @@ Through this endpoint GET request, the Gatekeeper returns a **Web Socket URL**, 
 
 * Request:
 ```
-curl <base URL>/functions/<function instance uuid>/<vdu id>/<vc uuid>/synch-mon-data/metrics=<metric name>&since=<starting date>&until=<ending date>&step=<step of collection> \
+curl <base URL>/functions/<function instance uuid>/<vdu id>/<vc uuid>/synch-mon-data/metrics=<metric name list>&since=<starting date>&until=<ending date>&step=<step of collection> \
  -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
+{
+    "status": "SUCCESS",
+    "function_instance_uuid":"e60558d6-91c3-4196-abad-46079a0e3c61",
+    "vdu_id": "vdu01",
+    "vc_uuid": "fa8869e3-cc5f-4a5e-8520-932226d804e1",
+    "metrics": ["vm_cpu_perc"],
+    "ws_url": "ws://<web socket server url>/ws/<ws id>"
+}
 ```
