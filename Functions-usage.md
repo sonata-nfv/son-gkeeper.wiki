@@ -4,7 +4,14 @@ Please note that functions are created, updated or deleted only when a package c
 
 # `/functions`
 ## GET
-Gets a paginated list of functions meta-data.
+Through this endpoint GET request, the Gatekeeper returns a paginated list of functions meta-data.
+
+* Request:
+```
+curl <base URL>/functions -H 'authorization:bearer <token>'\
+```
+Like Packages, Functions are univocally identified by the trio of fields `vendor`, `name` and `version`, which is unique, besides the UUID. 
+* Response:
 ```
 [
     {
@@ -146,6 +153,14 @@ Gets a paginated list of functions meta-data.
 ```
 # `/functions/<function_uuid>`
 ## GET
+Through this endpoint GET request, the Gatekeeper returns a function meta-data.
+
+* Request:
+```
+curl <base URL>/functions/<function_uuid> -H 'authorization:bearer <token>'\
+```
+Like Packages, Functions are univocally identified by the trio of fields `vendor`, `name` and `version`, which is unique, besides the UUID. 
+* Response:
 ```
 {
     "created_at": "2017-08-28T15:23:31.653+00:00", 
@@ -282,3 +297,17 @@ Gets a paginated list of functions meta-data.
     }
 }
 ```
+# `/functions/metrics/:instance_uuid/:vdu_id/:vc_uuid/asynch-mon-data/`
+## GET
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted monitoring data, according to the filtering mandatory parameters:
+* `metrics`:
+* `since`:
+* `until`:
+* `step`:
+
+* Request:
+```
+curl <base URL>/functions/<function_uuid> -H 'authorization:bearer <token>'\
+```
+Like Packages, Functions are univocally identified by the trio of fields `vendor`, `name` and `version`, which is unique, besides the UUID. 
+* Response:
