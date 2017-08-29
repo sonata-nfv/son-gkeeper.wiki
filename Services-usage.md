@@ -4,7 +4,7 @@ Please note that services are created, updated or deleted only when a package co
 
 # `/services`
 ## GET
-Through this endpoint GET request, the Gatekeeper returns the services meta-data.
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of services meta-data.
 
 * Request:
 ```
@@ -256,7 +256,7 @@ Like Packages, Services are univocally identified by the trio of fields `vendor`
 ```
 # `/services/<service_uuid>`
 ## GET
-Through this endpoint GET request, the Gatekeeper 
+Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted service meta-data.
 * Request:
 ```
 curl <base URL>/services -H 'authorization:bearer <token>'\
@@ -386,6 +386,3 @@ Like Packages, Services are univocally identified by the trio of fields `vendor`
     "uuid": "16b645dc-0deb-4082-b8a8-b1f6c4c0d41e"
 }
 ```
-# `/packages/<package_uuid>/download`
-## GET
-Through this endpoint GET request, the Gatekeeper 
