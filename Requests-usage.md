@@ -62,7 +62,8 @@ Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted r
 
 * Request:
 ```
-curl <base URL>/requests/0da4fbc4-97bd-48ed-94ba-5ae4fd8fcb82 -H 'authorization:bearer <token>'
+curl <base URL>/requests/0da4fbc4-97bd-48ed-94ba-5ae4fd8fcb82 \
+  -H 'authorization:bearer <token>'
 ```
 * Response:
 ``` 
