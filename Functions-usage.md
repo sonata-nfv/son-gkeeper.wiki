@@ -1,5 +1,10 @@
+This page details the **Function**-related endpoints of the SONATA Gatekeeper API.
+
+Please note that functions are created, updated or deleted only when a package containing them is created, updated or deleted.
+
 # `/functions`
 ## GET
+Gets a paginated list of functions meta-data.
 ```
 [
     {
