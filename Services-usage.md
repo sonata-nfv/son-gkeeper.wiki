@@ -254,6 +254,16 @@ Like Packages, Services are univocally identified by the trio of fields `vendor`
     }
 ]
 ```
+## OPTIONS
+Through this endpoint OPTIONS request, the Gatekeeper returns the set of headers defined to answer this kind of request.
+
+* Request:
+```
+curl <base URL>/services -X OPTIONS -H 'authorization:bearer <token>'\
+```
+* Response:
+```
+```
 # `/services/<service_uuid>`
 ## GET
 Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted service meta-data.
