@@ -491,11 +491,11 @@ curl <base URL>/functions/<function instance uuid>/<vdu id>/<vc uuid>/asynch-mon
                     [1504012253,"0"],
                     [1504012267,"0"],
                     [1504012281,"0"]
-                ]
-            }
-        ]
-    }
-}]}
+                ]}
+            ]}
+        }
+    ]
+}
 ```
 # `/functions/metrics/<function instance uuid>/<vdu id>/<vc uuid>/synch-mon-data/`
 ## GET
