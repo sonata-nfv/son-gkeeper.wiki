@@ -8,7 +8,7 @@ Through this endpoint GET request, the Gatekeeper returns a paginated list of fu
 
 * Request:
 ```
-curl <base URL>/functions -H 'authorization:bearer <token>'\
+curl <base URL>/functions -H 'authorization:bearer <token>'
 ```
 Like Packages, Functions are univocally identified by the trio of fields `vendor`, `name` and `version`, which is unique, besides the UUID. 
 * Response:
@@ -157,7 +157,7 @@ Through this endpoint GET request, the Gatekeeper returns a function meta-data.
 
 * Request:
 ```
-curl <base URL>/functions/<function_uuid> -H 'authorization:bearer <token>'\
+curl <base URL>/functions/<function_uuid> -H 'authorization:bearer <token>'
 ```
 Like Packages, Functions are univocally identified by the trio of fields `vendor`, `name` and `version`, which is unique, besides the UUID. 
 * Response:
@@ -297,17 +297,35 @@ Like Packages, Functions are univocally identified by the trio of fields `vendor
     }
 }
 ```
-# `/functions/metrics/:instance_uuid/:vdu_id/:vc_uuid/asynch-mon-data/`
+# `/functions/metrics/<function instance uuid>/<vdu id>/<vc uuid>/asynch-mon-data/`
 ## GET
-Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted monitoring data, according to the filtering mandatory parameters:
-* `metrics`:
-* `since`:
-* `until`:
-* `step`:
+Through this endpoint GET request, the Gatekeeper returns a **`JSON` formatted** monitoring data, according to the filtering mandatory parameters:
+* `metrics`: a comma-separated list of metric names;
+* `since`: the starting date of the metrics collection;
+* `until`: the ending date of the metrics collection;
+* `step`: the step to be used, in seconds, in the metrics' collection.
 
 * Request:
 ```
-curl <base URL>/functions/<function_uuid> -H 'authorization:bearer <token>'\
+curl <base URL>/functions/<function instance uuid>/<vdu id>/<vc uuid>/asynch-mon-data/metrics=<metric name>&since=<starting date>&until=<ending date>&step=<step of collection> \
+ -H 'authorization:bearer <token>'
 ```
-Like Packages, Functions are univocally identified by the trio of fields `vendor`, `name` and `version`, which is unique, besides the UUID. 
 * Response:
+```
+```
+# `/functions/metrics/<function instance uuid>/<vdu id>/<vc uuid>/synch-mon-data/`
+## GET
+Through this endpoint GET request, the Gatekeeper returns a **Web Socket URL**, through which the client can get the monitoring data, according to the filtering mandatory parameters:
+* `metrics`: a comma-separated list of metric names;
+* `since`: the starting date of the metrics collection;
+* `until`: the ending date of the metrics collection;
+* `step`: the step to be used, in seconds, in the metrics' collection.
+
+* Request:
+```
+curl <base URL>/functions/<function instance uuid>/<vdu id>/<vc uuid>/synch-mon-data/metrics=<metric name>&since=<starting date>&until=<ending date>&step=<step of collection> \
+ -H 'authorization:bearer <token>'
+```
+* Response:
+```
+```
