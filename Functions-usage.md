@@ -4,7 +4,7 @@ Please note that functions are created, updated or deleted only when a package c
 
 # `/functions`
 ## GET
-Through this endpoint GET request, the Gatekeeper returns a paginated list of functions meta-data.
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of functions meta-data.
 
 * Request:
 ```
@@ -153,7 +153,7 @@ Like Packages, Functions are univocally identified by the trio of fields `vendor
 ```
 # `/functions/<function_uuid>`
 ## GET
-Through this endpoint GET request, the Gatekeeper returns a function meta-data.
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted function meta-data.
 
 * Request:
 ```
@@ -299,7 +299,7 @@ Like Packages, Functions are univocally identified by the trio of fields `vendor
 ```
 # `/functions/metrics/<function instance uuid>/<vdu id>/<vc uuid>/asynch-mon-data/`
 ## GET
-Through this endpoint GET request, the Gatekeeper returns a **`JSON` formatted** monitoring data, according to the filtering mandatory parameters:
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted monitoring data, according to the filtering mandatory parameters:
 * `metrics`: a comma-separated list of metric names;
 * `since`: the starting date of the metrics collection;
 * `until`: the ending date of the metrics collection;
