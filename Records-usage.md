@@ -4,7 +4,7 @@ Records are created or updated as a consequence of [[service instantiation|Reque
 
 # `/records/services`
 ## GET
-Through this endpoint GET request, the Gatekeeper returns a paginated list of service records.
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of service records.
 
 * Request:
 ```
@@ -15,7 +15,7 @@ curl <base URL>/records/services -H 'authorization:bearer <token>'
 ```
 # `/records/functions`
 ## GET
-Through this endpoint GET request, the Gatekeeper returns a paginated list of function records.
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of function records.
 
 * Request:
 ```
