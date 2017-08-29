@@ -4,19 +4,21 @@ Requests are made to create, update or delete service instances.
 
 # `/requests`
 ## POST
-Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of requests.
+Through this endpoint POST request, the Gatekeeper creates a request, stores it in a database and submits it to the MANO Framework, returning a `JSON` formatted request.
+
 
 * Request:
 ```
-curl <base URL>/requests -H 'authorization:bearer <token>'
+curl <base URL>/requests -H 'authorization:bearer <token>' \
+  -d '{"service_uuid":<service uuid>, "ingresses":[], "egresses":[]}'
 ```
+If absent from the request, the `request_type` field is treated as having the value `CREATE`. The other possible value for this field is `TERMINATE`, for terminating a service instance that is running.
+
 * Response:
 ```
 {
     "created_at": "2017-08-29T11:04:48.100Z", 
-    "egress": null, 
     "id": "0da4fbc4-97bd-48ed-94ba-5ae4fd8fcb82", 
-    "ingress": null, 
     "request_type": "CREATE", 
     "service_instance_uuid": null, 
     "service_uuid": "e6d0fbd6-74be-43c6-959d-667f3ace1cb4", 
