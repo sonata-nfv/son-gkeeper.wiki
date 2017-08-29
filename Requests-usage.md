@@ -38,9 +38,7 @@ curl <base URL>/requests -H 'authorization:bearer <token>'
 [
     {
         "created_at": "2017-08-29T09:38:15.485Z", 
-        "egress": null, 
         "id": "7282a2a4-24fd-4d20-a378-5c00a3d6305e", 
-        "ingress": null, 
         "request_type": "CREATE", 
         "service_instance_uuid": null, 
         "service_uuid": "88e6be04-46d2-4245-85d3-3be692ce8a4f", 
@@ -49,9 +47,7 @@ curl <base URL>/requests -H 'authorization:bearer <token>'
     }, 
     {
         "created_at": "2017-08-29T11:04:48.100Z", 
-        "egress": null, 
         "id": "0da4fbc4-97bd-48ed-94ba-5ae4fd8fcb82", 
-        "ingress": null, 
         "request_type": "CREATE", 
         "service_instance_uuid": null, 
         "service_uuid": "e6d0fbd6-74be-43c6-959d-667f3ace1cb4", 
@@ -59,4 +55,24 @@ curl <base URL>/requests -H 'authorization:bearer <token>'
         "updated_at": "2017-08-29T11:04:56.142Z"
     }
 ]
+```
+# `/requests/<request id>`
+## GET
+Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted request data.
+
+* Request:
+```
+curl <base URL>/requests/0da4fbc4-97bd-48ed-94ba-5ae4fd8fcb82 -H 'authorization:bearer <token>'
+```
+* Response:
+``` 
+{
+    "created_at": "2017-08-29T11:04:48.100Z", 
+    "id": "0da4fbc4-97bd-48ed-94ba-5ae4fd8fcb82", 
+    "request_type": "CREATE", 
+    "service_instance_uuid": null, 
+    "service_uuid": "e6d0fbd6-74be-43c6-959d-667f3ace1cb4", 
+    "status": "INSTANTIATING", 
+    "updated_at": "2017-08-29T11:04:56.142Z"
+}
 ```
