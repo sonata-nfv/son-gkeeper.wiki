@@ -11,6 +11,8 @@ Through this endpoint GET request, the Gatekeeper returns a paginated list of se
 curl <base URL>/records/services -H 'authorization:bearer <token>'
 ```
 * Response:
+```
+```
 # `/records/functions`
 ## GET
 Through this endpoint GET request, the Gatekeeper returns a paginated list of function records.
