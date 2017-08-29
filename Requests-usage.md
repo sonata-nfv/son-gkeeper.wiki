@@ -35,17 +35,6 @@ curl <base URL>/requests -H 'authorization:bearer <token>'
 ```
 [
     {
-        "created_at": "2017-08-29T09:09:47.408Z", 
-        "egress": null, 
-        "id": "163ad959-8cee-450e-9780-34691ef76151", 
-        "ingress": null, 
-        "request_type": "CREATE", 
-        "service_instance_uuid": null, 
-        "service_uuid": "bd4d6260-e2ed-45c1-b117-a1ff0d43eadc", 
-        "status": "ERROR", 
-        "updated_at": "2017-08-29T09:12:10.444Z"
-    }, 
-    {
         "created_at": "2017-08-29T09:38:15.485Z", 
         "egress": null, 
         "id": "7282a2a4-24fd-4d20-a378-5c00a3d6305e", 
@@ -64,7 +53,7 @@ curl <base URL>/requests -H 'authorization:bearer <token>'
         "request_type": "CREATE", 
         "service_instance_uuid": null, 
         "service_uuid": "e6d0fbd6-74be-43c6-959d-667f3ace1cb4", 
-        "status": "ERROR", 
+        "status": "INSTANTIATING", 
         "updated_at": "2017-08-29T11:04:56.142Z"
     }
 ]
