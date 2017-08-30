@@ -17,10 +17,12 @@ curl <base URL>/records/services -H 'authorization:bearer <token>'
 ## PUT
 Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of service records.
 
+**Note:** this endpoint will soon become a [[request|Requests usage]], like the [[service instantiation or termination|Requests-usage#post]] requests.
+ 
 * Request:
 ```
 curl -X PUT <base URL>/records/services/<service uuid> -H 'authorization:bearer <token>' \
-  -d '{"nsd_id":nsdId,"latest_nsd_id":latestNsdId}'
+  -d '{"nsd_id":<service uuid>,"latest_nsd_id":<latest service descriptor uuid>}'
 ```
 * Response:
 ```
