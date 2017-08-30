@@ -170,7 +170,7 @@ Through this endpoint GET request, the Gatekeeper returns the original file that
 * Request:
 ```
 curl <base URL>/packages/0470e2e4-7bcb-4cb1-a2a5-05f0f54e2623/download \
-  -H 'authorization:bearer <token>'\
+  -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
