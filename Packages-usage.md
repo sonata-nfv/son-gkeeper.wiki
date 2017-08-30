@@ -27,7 +27,7 @@ Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted pag
 
 * Request:
 ```
-curl <base URL>/packages -H 'authorization:bearer <token>'\
+curl <base URL>/packages -H 'authorization:bearer <token>'
 ```
 Packages are univocally identified by the trio of fields `vendor`, `name` and `version`, which has to be unique. 
 * Response:
@@ -110,7 +110,7 @@ Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted p
 * Request:
 ```
 curl <base URL>/packages/0470e2e4-7bcb-4cb1-a2a5-05f0f54e2623 \
-  -H 'authorization:bearer <token>'\
+  -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
@@ -155,7 +155,7 @@ Through this endpoint DELETE request, the Gatekeeper returns no data, deleting t
 * Request:
 ```
 curl -X DELETE <base URL>/packages/0470e2e4-7bcb-4cb1-a2a5-05f0f54e2623 \
-  -H 'authorization:bearer <token>'\
+  -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
