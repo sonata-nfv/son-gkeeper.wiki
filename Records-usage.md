@@ -13,6 +13,28 @@ curl <base URL>/records/services -H 'authorization:bearer <token>'
 * Response:
 ```
 ```
+# `/records/services/<service uuid>`
+## PUT
+Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of service records.
+
+* Request:
+```
+curl -X PUT <base URL>/records/services/<service uuid> -H 'authorization:bearer <token>' \
+  -d '{"nsd_id":nsdId,"latest_nsd_id":latestNsdId}'
+```
+* Response:
+```
+```
+## GET
+Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted service record.
+
+* Request:
+```
+curl <base URL>/records/services/<service uuid> -H 'authorization:bearer <token>'
+```
+* Response:
+```
+```
 # `/records/functions`
 ## GET
 Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of function records.
@@ -22,3 +44,16 @@ Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted pag
 curl <base URL>/records/functions -H 'authorization:bearer <token>'
 ```
 * Response:
+```
+```
+# `/records/functions/<function uuid>`
+## GET
+Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted function record.
+
+* Request:
+```
+curl <base URL>/records/functions -H 'authorization:bearer <token>'
+```
+* Response:
+```
+```
