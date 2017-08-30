@@ -7,7 +7,7 @@ Through this endpoint POST request, the Gatekeeper creates a VIM and submits it 
 
 * Request:
 ```
-curl <base URL>/vims -H 'authorization:bearer <token>' \
+curl -X POST <base URL>/vims -H 'authorization:bearer <token>' \
   -d '{"compute_configuration":{"tenant_id": "name", "vim_address": "ip_address", "tenant_ext_router": "uuid", "tenant_ext_net": "uuid", "username": "username", "pass": "password"}, "networking_configuration":
  {"username": "username", "pass": "password", "vim_address": "ip_address"}, "wim_id": "name", "country": "country", "city": "city", "name" : "nombre"}
 
@@ -16,7 +16,7 @@ curl <base URL>/vims -H 'authorization:bearer <token>' \
 * Response:
 ```
 {
-    
+    "request_uuid":"f876549d-35a5-43fb-b9f4-a76e0199e84e"
 }
 ```
 ## GET
@@ -29,11 +29,7 @@ curl <base URL>/vims -H 'authorization:bearer <token>'
 * Response:
 ```
 {
-    "status":201,
-    "count":1,
-    "items":{
-        "request_uuid":"f876549d-35a5-43fb-b9f4-a76e0199e84e"},
-        "message":"OK"
+    "request_uuid":"f876549d-35a5-43fb-b9f4-a76e0199e84e"
 }
 ```
 # `/vims/<vim id>`
@@ -60,7 +56,7 @@ curl <base URL>/vims/f876549d-35a5-43fb-b9f4-a76e0199e84e \
     }
 ]
 ```
-# `/wims/`
+# `/wims`
 ## POST
 Through this endpoint POST request, the Gatekeeper creates a WIM and submits it to the Infrastructure Abstraction module, returning a `JSON` formatted object that has just been created.
 * Request:
@@ -71,12 +67,7 @@ curl -X POST <base URL>/wims -H 'authorization:bearer <token>' \
 * Response:
 ```
 {
-    "status":201,
-    "count":1,
-    "items":{
-        "request_uuid":"5e2d316f-5be3-4546-ba70-0b15338176c3"
-    },
-    "message":"OK"
+    "request_uuid":"5e2d316f-5be3-4546-ba70-0b15338176c3"
 }
 ```
 ## GET
@@ -88,12 +79,7 @@ curl <base URL>/wims -H 'authorization:bearer <token>'
 * Response:
 ```
 {
-    "status":201,
-    "count":1,
-    "items":{
-        "request_uuid":"25d94669-c581-44ec-86b2-65019100a440"
-    },
-    "message":"OK"
+    "request_uuid":"25d94669-c581-44ec-86b2-65019100a440"
 }
 ```
 
