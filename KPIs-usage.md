@@ -17,5 +17,5 @@ TODO
 ```
 ## GET
 ## OPTIONS
-# `/kpis/<>
+# `/kpis/<>`
 ## GET
