@@ -490,13 +490,14 @@ curl <base URL>/records/functions -H 'authorization:bearer <token>'
     }
 ]
 ```
-# `/records/functions/27155554-02d7-46a9-a7bb-4f4162b3ac19`
+# `/records/functions/<function uuid>`
 ## GET
 Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted function record.
 
 * Request:
 ```
-curl <base URL>/records/functions -H 'authorization:bearer <token>'
+curl <base URL>/records/functions/27155554-02d7-46a9-a7bb-4f4162b3ac19 \
+  -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
