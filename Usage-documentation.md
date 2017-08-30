@@ -30,6 +30,7 @@ The base `URL` used throughout this documentation (`<base URL>` from here on) is
 * [[Requests|Requests usage]]
 * [[VIMs/WIMs|VIMs and WIMs usage]]
 * [[KPIs|KPIs usage]]
+* [[Licences|Licences usage]]
 * [[Administration|Administration usage]]
 
 # Build and install
