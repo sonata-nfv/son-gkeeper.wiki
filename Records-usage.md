@@ -120,11 +120,22 @@ Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted pag
 * Request:
 ```
 curl -X PUT <base URL>/records/services/<service uuid> -H 'authorization:bearer <token>' \
-  -d '{"nsd_id":<service uuid>,"latest_nsd_id":<latest service descriptor uuid>}'
+  -d '{"nsd_id":<service uuid>,"latest_nsd_id":<latest service descriptor version>}'
 ```
 * Response:
 ```
+{
+    "created_at": "2017-08-29T11:04:48.100Z", 
+    "id": "0da4fbc4-97bd-48ed-94ba-5ae4fd8fcb82", 
+    "request_type": "UPDATE", 
+    "service_instance_uuid": null, 
+    "service_uuid": "e6d0fbd6-74be-43c6-959d-667f3ace1cb4", 
+    "status": "NEW", 
+    "updated_at": "2017-08-29T11:04:48.100Z"
+}
 ```
+This operation with the MANO Framework is **asynchronous**: the field `status` is updated to `INSTANTIATED` or `ERROR` when the update is finished on the MANO Framework's side.
+
 ## GET
 Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted service record.
 
