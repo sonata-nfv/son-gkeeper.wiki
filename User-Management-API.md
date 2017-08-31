@@ -825,6 +825,39 @@ Create new group | POST | /api/v1/groups | 201 Created<br>400: Bad request | No
 Update existing group | PUT | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
 Delete existing group | DELETE | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
 
+User Management expected message format for create a new group: <br>
+- HTTP method: POST <br>
+- User Management POST response: <br>
+It returns a 201 code<br>
+
+Example: <br>
+`POST` <br>
+`url = URI("http://<address>:<port>/api/v1/groups")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+ Body: JSON object 
+```
+{
+    "name" => "guests",
+    "scopeParamRequired" => false,
+    "composite" => false,
+    "clientRole" => false
+}
+```
+- Response: It returns a 204 code response<br>
+
+- HTTP method: DELETE <br>
+- Required: DELETE method requires either `name` or `id` query in the URL<br>
+
+- User Management DELETE response: <br>
+It returns a 204 code response<br>
+
+Example: <br>
+`DELETE` <br>
+`url = URI("http://<address>:<port>/api/v1/services?name=son-catalogue")` <br>
+`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+- Response: <br>
+`204 No Content`
+
 
 --------------------------------------------------------------------------------------------------
 
