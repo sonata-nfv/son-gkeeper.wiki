@@ -1,4 +1,10 @@
-This page describes the Gatekeeper's User Management module API with the endpoints, methods and functions available to the Gatekeeper API. It also defines the GK's User Management message exchange with the GK API.
+This page describes the Gatekeeper's User Management module API, along many details such the endpoints, methods and functions available to the Gatekeeper API. It also defines the GK's User Management message exchange with the GK API.
+
+The Gatekeeper's User Management is responsible for the authentication and authorization processes, managing the identity and the access to the Service Platform (SP) and controlling the permissions of the platform users and micro-services, allowing or denying the requested actions.
+
+# User Management Architecture
+
+The User Management module's architecture is currently composed by three key different sub-components, which are the Adapter (the API, found in `son-gkeeper/son-gtkusr`), Keycloak and support MongoDB Database.
 
 # User Management API Input Message definition
 
