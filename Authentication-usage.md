@@ -1,5 +1,4 @@
-This page details the **Authentication**-related endpoints of the SONATA Gatekeeper API.
-
+This page details the **Authentication**-related endpoints of the SONATA Gatekeeper API. This part of the Gatekeeper API is closely related to the Gatekeeper's User Management module, which is responsible for the authentication and authorization processes. You can learn more details about the Gatekeeper's User Management module in [222](222)
 # `/users`
 
 ## POST
