@@ -1,3 +1,5 @@
+This page describes the Gatekeeper's User Management module API with the endpoints, methods and functions available to the Gatekeeper API. It also defines the GK's User Management message exchange with the GK API.
+
 # User Management API Input Message definition
 
 Action | HTTP method | Path | Response | Requires token
