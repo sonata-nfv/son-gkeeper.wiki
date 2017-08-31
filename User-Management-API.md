@@ -931,8 +931,168 @@ request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-List resource permissions | GET | /api/v1/resources| 201 Created<br>400: Bad request | No
+List resource permissions | GET | /api/v1/resources | 201 Created<br>400: Bad request | No
 Create resource permission | POST | /api/v1/resources | 201 Created<br>400: Bad request | No
 Update existing resource permission | PUT | /api/v1/resources?name=  | 204: No content<br>400: Bad request | No
 Delete existing resource permission | DELETE | /api/v1/resources?name=  | 204: No content<br>400: Bad request | No
+
+User Management expected message format to list available resource permissions: <br>
+- HTTP method: GET  <br>
+- User Management GET response: It returns a 201 code<br>
+
+Example: <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/resources")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
+- Response: It returns a 201 code response
+```
+[
+    {
+        "_id": {
+            "$oid": "59a7feeb730c6e0001000000"
+        },
+        "clientId": "gtkapi",
+        "created_at": "2017-08-31T12:19:55.440+00:00",
+        "description": "This is a global rule set to provide authorization permissions to the gtkapi endpoints",
+        "policies": [
+            {
+                "name": "developer",
+                "description": "SONATA Realm role authorized to request the resource",
+                "type": "role",
+                "logic": "positive",
+                "scopes": null
+            },
+...
+```
+
+User Management expected message format to add a new resource permission: <br>
+- HTTP method: POST <br>
+- User Management POST response: It returns a 201 code<br>
+
+Example: <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/resources")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+request.body =     {
+        "clientId": "catalogue",
+        "description": "This is a global rule set to provide authorization permissions to the service endpoints",
+        "policies": [
+            {
+                "name": "developer",
+                "description": "SONATA Realm role authorized to request the resource",
+                "type": "role",
+                "logic": "positive",
+                "scopes": null
+            },
+            {
+                "name": "customer",
+                "description": "SONATA Realm role authorized to request the resource",
+                "type": "role",
+                "logic": "positive",
+                "scopes": null
+            },
+            {
+                "name": "admin",
+                "description": "SONATA Realm role authorized to request the resource",
+                "type": "role",
+                "logic": "positive",
+                "scopes": null
+            },
+            {
+                "name": "son-slm",
+                "description": "SONATA Realm role authorized to request the resource",
+                "type": "role",
+                "logic": "positive",
+                "scopes": null
+            },
+            {
+                "name": "owner",
+                "description": "SONATA Realm user owner of the resource",
+                "type": "user",
+                "logic": "positive",
+                "scopes": null
+            }
+        ],
+        "resource_owner_name": "catalogue_api",
+        "resources": [
+            {
+                "resource_name": "services",
+                "description": null,
+                "type": "resource",
+                "URI": "services",
+                "owner": "catalogue",
+                "associated_permissions": [
+                    {
+                        "name": "read",
+                        "description": "Read a catalogue service resource",
+                        "apply_policy": [
+                            "developer",
+                            "son-slm"
+                        ],
+                        "action": "GET"
+                    },
+                    {
+                        "name": "write",
+                        "description": "Store a catalogue service resource",
+                        "apply_policy": [
+                            "developer",
+                            "owner"
+                        ],
+                        "action": "POST"
+                    },
+                    {
+                        "name": "update",
+                        "description": "Update a catalogue service resource",
+                        "apply_policy": [
+                            "developer",
+                            "owner"
+                        ],
+                        "action": "PUT"
+                    },
+                    {
+                        "name": "delete",
+                        "description": "Remove a catalogue service resource",
+                        "apply_policy": [
+                            "developer",
+                            "owner"
+                        ],
+                        "action": "DELETE"
+                    }
+                ]
+            }
+```
+- Response: It returns a 201 code response<br>
+
+User Management expected message format to update existing resource permissions: <br>
+- HTTP method: PUT <br>
+- User Management PUT response: It returns a 204 code<br>
+
+Example: <br>
+```
+PUT 
+url = URI("http://<address>:<port/api/v1/resources?name=catalogue") 
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+request.body =  "clientId": "catalogue",
+        "description": "This is a rule set for the service endpoints",
+        "policies": [
+            {
+...
+```
+- Response: It returns a 204 code response<br>
+
+User Management expected message format to existing resource permissions: <br>
+- HTTP method: DELETE <br>
+- User Management POST response: It returns a 204 code<br>
+
+Example: <br>
+```
+DELETE
+url = URI("http://<address>:<port/api/v1/resources?name=catalogue") 
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
+- Response: It returns a 204 code response<br>
+
 
