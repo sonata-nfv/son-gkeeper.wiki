@@ -882,6 +882,51 @@ Create new role | POST | /api/v1/roles | 201 Created<br>400: Bad request | No
 Update existing role | PUT | /api/v1/roles?name=  | 204: No content<br>400: Bad request | No
 Delete existing role | DELETE | /api/v1/roles?name=  | 204: No content<br>400: Bad request | No
 
+User Management expected message format to create a new role: <br>
+- HTTP method: POST <br>
+- User Management POST response: It returns a 201 code<br>
+
+Example: <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/roles")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+request.body = {
+    "name" => "guest",
+    "description" => "Role",
+}
+```
+- Response: It returns a 201 code response<br>
+
+User Management expected message format to update existing roles: <br>
+- HTTP method: PUT <br>
+- Query: Role Id or name
+- User Management PUT response: It returns a 204 code<br>
+
+Example: <br>
+```
+PUT
+url = URI("http://<address>:<port>/api/v1/roles?name=guest")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+request.body = {
+    "name" => "visitor",
+    "description" => "Role",
+}
+```
+- Response: It returns a 204 code response<br>
+
+User Management expected message format to delete existing roles: <br>
+- HTTP method: DELETE <br>
+- User Management DELETE response: It returns a 204 code<br>
+
+Example: <br>
+```
+DELETE
+url = URI("http://<address>:<port>/api/v1/roles?name=guest")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
+- Response: It returns a 204 code response<br>
+
 --------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
