@@ -798,7 +798,7 @@ Action | HTTP method | Path | Response | Requires token
 Assign role to a user | POST | /api/v1/roles/assign | 204: No content<br>400: Bad request | No
 Unassign role to a user | POST | /api/v1/roles/unassign  | 204: No content<br>400: Bad request | No
 
-User Management expected message format for assign/unassign role to a user: <br>
+User Management expected message format to assign/unassign role to a user: <br>
 - HTTP method: POST <br>
 - Body must contain a JSON object with next fields properly set: `username`, `role`<br>
 - User Management POST response: <br>
@@ -811,7 +811,7 @@ Action | HTTP method | Path | Response | Requires token
 Assign group to a user | POST | /api/v1/groups/assign | 204: No content<br>400: Bad request | No
 Unassign group to a user | POST | /api/v1/groups/unassign  | 204: No content<br>400: Bad request | No
 
-User Management expected message format for assign/unassign group to a user: <br>
+User Management expected message format to assign/unassign group to a user: <br>
 - HTTP method: POST <br>
 - Body must contain a JSON object with next fields properly set: `username`, `group`<br>
 - User Management POST response: <br>
@@ -825,19 +825,36 @@ Create new group | POST | /api/v1/groups | 201 Created<br>400: Bad request | No
 Update existing group | PUT | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
 Delete existing group | DELETE | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
 
-User Management expected message format for create a new group: <br>
+User Management expected message format to create a new group: <br>
 - HTTP method: POST <br>
-- User Management POST response: <br>
-It returns a 201 code<br>
+- User Management POST response: It returns a 201 code<br>
 
 Example: <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/groups")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
- Body: JSON object 
 ```
-{
+POST
+url = URI("http://<address>:<port>/api/v1/groups")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+request.body = {
     "name" => "guests",
+    "scopeParamRequired" => false,
+    "composite" => false,
+    "clientRole" => false
+}
+```
+- Response: It returns a 201 code response<br>
+
+User Management expected message format to update existing groups: <br>
+- HTTP method: PUT <br>
+- Query: Group Id or name
+- User Management PUT response: It returns a 204 code<br>
+
+Example: <br>
+```
+PUT
+url = URI("http://<address>:<port>/api/v1/groups?name=guests")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+request.body = {
+    "name" => "visitors",
     "scopeParamRequired" => false,
     "composite" => false,
     "clientRole" => false
@@ -845,27 +862,25 @@ Example: <br>
 ```
 - Response: It returns a 204 code response<br>
 
+User Management expected message format to delete existing groups: <br>
 - HTTP method: DELETE <br>
-- Required: DELETE method requires either `name` or `id` query in the URL<br>
-
-- User Management DELETE response: <br>
-It returns a 204 code response<br>
+- User Management DELETE response: It returns a 204 code<br>
 
 Example: <br>
-`DELETE` <br>
-`url = URI("http://<address>:<port>/api/v1/services?name=son-catalogue")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
-- Response: <br>
-`204 No Content`
-
+```
+DELETE
+url = URI("http://<address>:<port>/api/v1/groups?name=guests")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
+- Response: It returns a 204 code response<br>
 
 --------------------------------------------------------------------------------------------------
 
 Action | HTTP method | Path | Response | Requires token
 ------ | ----------- | ---- | -------- | --------------
-Create new role | POST | /api/v1/groups | 201 Created<br>400: Bad request | No
-Update existing role | PUT | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
-Delete existing role | DELETE | /api/v1/groups?name=  | 204: No content<br>400: Bad request | No
+Create new role | POST | /api/v1/roles | 201 Created<br>400: Bad request | No
+Update existing role | PUT | /api/v1/roles?name=  | 204: No content<br>400: Bad request | No
+Delete existing role | DELETE | /api/v1/roles?name=  | 204: No content<br>400: Bad request | No
 
 --------------------------------------------------------------------------------------------------
 
