@@ -11,16 +11,42 @@ curl -X POST <base URL>/packages -H 'authorization:bearer <token>'\
 ```
 Packages are univocally identified by the trio of fields `vendor`, `name` and `version`, which has to be unique. 
 * Response:
-TODO
 ```
 {
-    "created_at": "2017-08-25T13:17:22+00:00", 
-    "email": "myself@example.com", 
-    "user_type": "developer", 
-    "username": "myself", 
-    "uuid": "cb2790f8-bdd5-4293-8a77-bc570714f535"
+    "created_at": "2017-05-25T12:35:54.614+00:00", 
+    "md5": "49ce3e2f15aec5c012ef35575255ebfb", 
+    "pd": {
+        "description": "SONATA RING service for qualification environment", 
+        "descriptor_version": "1.0", 
+        "entry_service_template": "/service_descriptors/sonata-qual-1vnf-1pop.yml", 
+        "maintainer": "Felipe Vicens, ATOS, felipe.vicens@atos.net", 
+        "name": "sonata-ring-service", 
+        "package_content": [
+            {
+                "content-type": "application/sonata.service_descriptor", 
+                "md5": "3480169189d000dc70dfe5b022629c21", 
+                "name": "/service_descriptors/sonata-qual-1vnf-1pop.yml"
+            }, 
+            {
+                "content-type": "application/sonata.function_descriptor", 
+                "md5": "7dac616660f603911ac6268aa3846095", 
+                "name": "/function_descriptors/vring-vnf-vnfd.yml"
+            }
+        ], 
+        "schema": "https://raw.githubusercontent.com/sonata-nfv/son-schema/master/package-descriptor/pd-schema.yml", 
+        "sealed": true, 
+        "vendor": "eu.sonata-nfv.package", 
+        "version": "0.1"
+    }, 
+    "signature": null, 
+    "son-package-uuid": "3e38882a-c659-4039-a159-320f7dea7dc0", 
+    "status": "active", 
+    "updated_at": "2017-05-25T12:35:54.614+00:00", 
+    "username": "sonata", 
+    "uuid": "c0343293-0f1e-46be-bc40-886eddb73a38"
 }
 ```
+The `username` of the user who has submitted the package becomes the owner of the package, the service and the functions it specifies. This ownership concept is important when different kinds of **licences** (see [[Licences usage]]) are considered.
 
 ## GET
 Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted paginated list of packages meta-data.
