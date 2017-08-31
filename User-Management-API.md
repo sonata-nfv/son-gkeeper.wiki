@@ -1075,7 +1075,8 @@ Example: <br>
 PUT 
 url = URI("http://<address>:<port/api/v1/resources?name=catalogue") 
 request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
-request.body =  "clientId": "catalogue",
+request.body =  { 
+        "clientId": "catalogue",
         "description": "This is a rule set for the service endpoints",
         "policies": [
             {
