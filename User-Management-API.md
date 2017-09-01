@@ -140,7 +140,6 @@ request.body = {"username" => "sampleuser",
           "clientRoles" => {},
           "groups" => ["developers"]}
 ```
-
 - Response: <br>
 ```
 {
@@ -191,34 +190,40 @@ encoded_username_password = base64.strict_encode64("username"+":"+"password") <b
 `request.env["HTTP_AUTHORIZATION"] = "Basic encoded_username_password"` <br>
 
 - User Management parses authorization header this way: <br>
-`pass = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
-`plain_pass  = Base64.decode64(pass)` <br>
-`username = plain_pass.split(':').first # params[:username]` <br>
-`password = plain_pass.split(':').last # params[:password]` <br>
+```
+pass = request.env["HTTP_AUTHORIZATION"].split(' ').last
+plain_pass  = Base64.decode64(pass)
+username = plain_pass.split(':').first # params[:username]
+password = plain_pass.split(':').last # params[:password]
+```
 
 Examples: <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/login/user")` <br>
-`request["authorization"] = 'Basic YWRtaW46YWRtaW4="` <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/login/user")
+request["authorization"] = 'Basic YWRtaW46YWRtaW4="
+```
 
 User Management expected message format for Service Login:
 - HTTP method: POST <br>
 - Authorization header must include a string following the next pattern: <br>
-encoded_clientName_secret = base64.encode64("clientName"+":"+"secret") <br>
-`request.env["HTTP_AUTHORIZATION"] = "Basic encoded_clientName_secret"` <br>
-
-@jbonnet -> @dang03: don't you need to use (in `ruby`) `strict_encode64`, instead of `encode64`? The later adds a `\n` to the encoded string, at least in the version(s) I've been using...
+encoded_clientName_secret = base64.strict_encode64("clientName"+":"+"secret") <br>
+`request.env["HTTP_AUTHORIZATION"] = "Basic encoded_clientName_secret"`
 
 - User Management parses authorization header this way: <br>
-`pass = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
-`plain_pass  = Base64.decode64(pass)` <br>
-`clientName = plain_pass.split(':').first # params[:clientName]` <br>
-`secret = plain_pass.split(':').last # params[:secret]` <br>
+```
+pass = request.env["HTTP_AUTHORIZATION"].split(' ').last
+plain_pass  = Base64.decode64(pass)
+clientName = plain_pass.split(':').first # params[:clientName]
+secret = plain_pass.split(':').last # params[:secret]
+```
 
 Examples: <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/login/service")` <br>
-`request["authorization"] = 'Basic YWRtaW46YWRtaW4="` <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/login/service")
+request["authorization"] = 'Basic YWRtaW46YWRtaW4="
+```
 
 --------------------------------------------------------------------------------------------------
 
@@ -229,15 +234,17 @@ Log-out | POST | /api/v1/logout | 204: No Content<br>401: Unauthorized | Yes
 User Management expected message format for both User or Service to logout:
 - HTTP method: POST <br>
 - Authorization header must include a string following the next pattern: <br>
-`request.env["HTTP_AUTHORIZATION"] = "Bearer <access_token>` <br>
+`request.env["HTTP_AUTHORIZATION"] = "Bearer <access_token>`
 
 - User Management parses authorization header this way: <br>
-`user_token = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
+`user_token = request.env["HTTP_AUTHORIZATION"].split(' ').last`
 
 Examples: <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/logout")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/logout")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 
 --------------------------------------------------------------------------------------------------
 
@@ -248,7 +255,7 @@ Token Authorization | POST | /api/v1/authorize | 200: OK<br>401: Unauthorized | 
 User Management expected message format:
 - HTTP method: POST <br>
 - Authorization header must include a string following the next pattern: <br>
-`request.env["HTTP_AUTHORIZATION"] = "Bearer <access_token>` <br>
+`request.env["HTTP_AUTHORIZATION"] = "Bearer <access_token>`
 
 - Content-type: JSON or QUERY are supported <br>
 `request.content_type = 'application/json'`
@@ -260,41 +267,52 @@ The Gatekeeper can provide this information to the User management in the reques
 This is critical because the User Management needs to know which is the resource the user is trying to access through the URL path, and which is the action the user is trying to trigger through the HTTP method. The user management will evaluate if the user has the proper role to access the resource and read/write/execute the resource.
 
 - Body: JSON object <br>
-`{"path": "/pathTotheResource/optionalAction",` <br>
-` "method": "httpMethod"}` <br>
+```
+{"path": "/pathTotheResource/optionalAction",
+ "method": "httpMethod"}
+```
 
-- Query: `url?path=/pathTotheResource/optionalAction?&method=httpMethod`<br>
+- Query: `url?path=/pathTotheResource/optionalAction?&method=httpMethod`
 
 Examples using `application/json`: <br>
 - User requests to GET a descriptor from SP Catalogues <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/authorize")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
-`request.content_type = 'application/json'` <br>
-`request.body = {"path": "/services", "method": "GET"}` <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/authorize")
+request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'
+request.content_type = 'application/json'
+request.body = {"path": "/services", "method": "GET"}
+```
 
 - User requests to POST a package to SP Catalogues <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/authorize")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
-`request.content_type = 'application/json'` <br>
-`request.body = {"path": "/packages", "method": "POST"}` <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/authorize")
+request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...
+request.content_type = 'application/json
+request.body = {"path": "/packages", "method": "POST"}
+```
 
 DEPRECATED<br>
 Examples using `x-www-form-urlencoded`: <br>
 - User requests to GET a descriptor from SP Catalogues <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/authorize")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
-`request.content_type = x-www-form-urlencoded'` <br>
-`request.body = "path/services&method=GET"` <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/authorize")
+request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'
+request.content_type = x-www-form-urlencoded
+request.body = "path/services&method=GET"
+```
+
 DEPRECATED<br>
 - User requests to POST a package to SP Catalogues <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/authorize")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'` <br>
-`request.content_type = x-www-form-urlencoded'` <br>
-`request.body = "path/packages&method=POST"` <br>
+```
+POST
+url = URI("http://<address>:<port>/api/v1/authorize")
+request["authorization"] = 'Bearer eyJhbGciOiJSX0NpUUhmTm9nIn0...'
+request.content_type = x-www-form-urlencoded'
+request.body = "path/packages&method=POST"
+```
 
 --------------------------------------------------------------------------------------------------
 
@@ -313,20 +331,21 @@ User Management expected message format for Userinfo endpoint:
 `user_token = request.env["HTTP_AUTHORIZATION"].split(' ').last` <br>
 
 Examples: <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/userinfo")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
-
+```
+POST
+url = URI("http://<address>:<port>/api/v1/userinfo")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
 `{"sub":"8031545e-d4da-4086-8cb2-a417f3460de2","name":"myName myLastName","preferred_username":"tester01","given_name":"myName","family_name":"myLastName","email":"myname.company@email.com"}`
 
 - Where: <br>
-`sub`: Subject-Identifier for the End-User at the Issuer. Internal to the User management <br>
-`name`: End-User's full name in displayable form including all name parts <br>
-`preferred_username`: Shorthand name by which the End-User is referred to at the Service Platform <br>
-`given_name`: Given name(s) or first name(s) of the End-User <br>
-`family_name`: Surname(s) or last name(s) of the End-User <br>
-`email`: End-User's preferred e-mail address <br>
+* _sub_: Subject-Identifier for the End-User at the Issuer. Internal to the User management <br>
+* _name_: End-User's full name in displayable form including all name parts <br>
+* _preferred_username_: Shorthand name by which the End-User is referred to at the Service Platform <br>
+* _given_name_: Given name(s) or first name(s) of the End-User <br>
+* _family_name_: Surname(s) or last name(s) of the End-User <br>
+* _email_: End-User's preferred e-mail address <br>
 
 - Gatekeeper API suggestion: <br>
 In order to get the `username` from any user's Access Token, **GK API should parse** `preferred_username` from this request response. <br>
@@ -340,22 +359,27 @@ UM Public Key | GET | /api/v1/public-key | 200: OK<br>400: Bad request  | No
 This endpoint exposes the SONATA 'realm' `public key` from the Keycloak. The `public key` is required to decode the JWT (Access Token) and obtain its header, payload, and signature. This is the process required to verify the status of the token (expiration time). <br>
 
 User Management expected message format for Public key endpoint: <br>
-- HTTP method: GET <br>
+- HTTP method: GET
 
 - User Management response: <br>
-It returns a `text/html;charset=utf-8` that contains string with the `public key`. The `public key` is **not** provided in the encapsulated message format (Encapsulation Boundaries), so the client requesting it will have to add `-----BEGIN PUBLIC KEY-----` at the beginning and `-----END PUBLIC KEY-----` at the end of the `public key`. <br>
+It returns a `text/html;charset=utf-8` that contains string with the `public key`. The `public key` is **not** provided in the encapsulated message format (Encapsulation Boundaries), so the client requesting it will have to add `-----BEGIN PUBLIC KEY-----` at the beginning and `-----END PUBLIC KEY-----` at the end of the `public key`.
 
 Examples: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/public-key")` <br>
-
+```
+GET
+url = URI("http://<address>:<port>/api/v1/public-key")
+```
 - Response: <br>
-`MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB`
+```
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB
+```
 
 - Client Encapsulated message format Public key: <br>
-`-----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB` <br>
-`-----END PUBLIC KEY-----`
+```
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjgbyvnNVuTpc5xrCzE9PS59DMLvVWpINJ/T3SCHNASzAHDpKm/43YRCFFYDM2nGIQuUbyGlWsHrdhiZwpi1e8tdUHsW2LNBVJ7/RqEj/2oNiVh2BMEp2HHNtpobKg5kKGvciG9vMcvbdwLcG2i+hRL4B1p5C8W3npqTwE/WBpmaKdh8ae2qiUC/2LSn52qxq1LyWKEfLE0Om8QwYi1o54pybWKDi3SSj1Ksl2FrkGZ9FU0ZkOuLMMyXDe62npaycSCeUkgYR2aPcA5pEFufcXUDieg1RJwrMZog+w02cNlEl/QLZqULIMM0R8HlI5UWHEPk5pKXP2bwO8nIck0MU5QIDAQAB
+-----END PUBLIC KEY-----
+```
 
 --------------------------------------------------------------------------------------------------
 
@@ -372,15 +396,19 @@ User Management expected message format for user ID endpoint: <br>
 It returns the user ID for the given Access Token or queried username
 
 Examples: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/userid")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/userid")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`{'userId': '773746-24fsf2-24dsr2-424dd'}` <br>
+`{'userId': '773746-24fsf2-24dsr2-424dd'}`
 
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/userid?username=user01")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/userid?username=user01")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
 `{'userId': '773746-24fsf2-24dsr2-424dd'}`
 
@@ -401,17 +429,21 @@ User Management expected message format for token status or expiry check: <br>
 It returns an HTTP code which states the result of the check.
 
 Examples: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/token-status")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/token-status")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
 Valid token: 200, OK <br>
 Expired token: 401, Unauthorized
 
 Examples: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/token-check")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/token-check")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
 Valid token: 200, OK <br>
 Expired token: 401, Unauthorized
@@ -432,11 +464,14 @@ User Management expected message format for list users, client services and role
 It returns a list of users, client services or roles, with their stored information
 
 Examples: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/users")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/users")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
   {
     "id": "5e1ef7d8-b5cd-4835-8bcb-68b182140fa9",
     ....
@@ -445,13 +480,17 @@ Examples: <br>
     ....
   },
   ....
-]` <br>
+]
+```
 
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/users?username=user01")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
   {
     "id": "5e1ef7d8-b5cd-4835-8bcb-68b182140fa9",
     "createdTimestamp": 1492094414797,
@@ -472,26 +511,34 @@ Examples: <br>
     ],
     "requiredActions": []
   }
-]`
+]
+```
 
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/services")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/services")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
 {
     "id": "7653c60b-7324-4a2e-9a68-56b158f81c21",
     "clientId": "adapter",
     ....,
 },
 ....
-]`
+]
+```
 
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/services?name=adapter")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/services?name=adapter")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`{
+```
+{
     "id": "7653c60b-7324-4a2e-9a68-56b158f81c21",
     "clientId": "adapter",
     "surrogateAuthRequired": false,
@@ -504,13 +551,17 @@ Examples: <br>
       "http://localhost:8081"
     ],
 ....
-}`
+}
+```
 
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/roles")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/roles")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
   {
     "id": "01f4eb68-be6e-4497-a35c-f885af23c17d",
     "name": "customer",
@@ -521,8 +572,8 @@ Examples: <br>
     "containerId": "5605a737-93ff-402d-a0fe-064f9b0f05dd"
   },
   ....
-]`
-
+]
+```
 
 --------------------------------------------------------------------------------------------------
 
@@ -540,11 +591,14 @@ User Management expected message format for list sessions of users, user's sessi
 It returns a list of current users sessions, or client services sessions, or a user's current sessions
 
 Examples: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/sessions/users")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/sessions/users")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
   {
     "id": "18073909-1cd0-405a-988d-e7073717e2c3",
     "username": "service-account-adapter",
@@ -567,14 +621,18 @@ Examples: <br>
       "78aab20b-78a2-49c3-a6c7-9115053d421f": "adapter"
     }
   }
-]`
+]
+```
 
 Examples: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/sessions/users/user04")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/sessions/users/user04")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
   {
     "id": "3ae6e7f7-d144-4881-a354-45a16a78723c",
     "username": "user04",
@@ -586,14 +644,18 @@ Examples: <br>
       "78aab20b-78a2-49c3-a6c7-9115053d421f": "adapter"
     }
   }
-]`
+]
+```
 
 Examples: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/sessions/services")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/sessions/services")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
   {
     "clientId": "adapter",
     "active": "4",
@@ -604,7 +666,8 @@ Examples: <br>
     "active": "1",
     "id": "9325ee76-105a-434a-9d32-d6b6c03bc672"
   }
-]`
+]
+```
 
 --------------------------------------------------------------------------------------------------
 
@@ -617,13 +680,16 @@ User Management expected message format in order to add or update user's Public 
 - Authentication header includes the Access Token
 - Parameter: `username`
 - Body: JSON object that includes `public_key` field (required) and `certificate` field (optional)
-`{"public_key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArVFiBHBiLPFRGrMobAxcK98SJRKKXJOkA66NL0UEgR7g8hOjVySchYUvtGAU5wi2ZCjmPGDT0hrJd1WEBplv0kT7YrIgdRGXGH73OJFjH8c7iX+XBwk0sH1K+KMUbszSbWFCKAlyHhYa8vz95RyzmzoMJZW6TeadlhRLuVw52RECaK9eIJu311oFA8os3z8J65olLexT0vF+B9Oqtn1gVJUfC0w984PXwMoGzSOVCbb5jD0/blAXonMS8PU+JFSGF4trTwRcmjw349NDEifUQamdHE8pynuxSpAuMN2WAPAlJpjnw/fHUxQFgRNGki6vHmegnQ6qmcbuorVW3oXkMwIDAQAB", "certificate": "optional"}` <br>
+```
+{"public_key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArVFiBHBiLPFRGrMobAxcK98SJRKKXJOkA66NL0UEgR7g8hOjVySchYUvtGAU5wi2ZCjmPGDT0hrJd1WEBplv0kT7YrIgdRGXGH73OJFjH8c7iX+XBwk0sH1K+KMUbszSbWFCKAlyHhYa8vz95RyzmzoMJZW6TeadlhRLuVw52RECaK9eIJu311oFA8os3z8J65olLexT0vF+B9Oqtn1gVJUfC0w984PXwMoGzSOVCbb5jD0/blAXonMS8PU+JFSGF4trTwRcmjw349NDEifUQamdHE8pynuxSpAuMN2WAPAlJpjnw/fHUxQFgRNGki6vHmegnQ6qmcbuorVW3oXkMwIDAQAB", "certificate": "optional"}
+```
 
 - User Management response: `200, OK`
 
 Examples: <br>
 - Before: <br>
-`[
+```
+[
   {
     "id": "b8bef49d-87ff-4fcd-a64d-15e0d34fcdcb",
     "createdTimestamp": 1493038492034,
@@ -649,10 +715,11 @@ Examples: <br>
     ],
     "requiredActions": []
   }
-]`
-
+]
+```
 - After: <br>
-`[
+```
+[
   {
     "id": "b8bef49d-87ff-4fcd-a64d-15e0d34fcdcb",
     "createdTimestamp": 1493038492034,
@@ -678,7 +745,8 @@ Examples: <br>
     ],
     "requiredActions": []
   }
-]`
+]
+```
 
 --------------------------------------------------------------------------------------------------
 
@@ -696,11 +764,14 @@ User Management expected message format for get/list, update and delete users: <
 It returns a list of users or user data with their/its stored information<br>
 
 Example: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/users?username=user01")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
   {
     "id": "5e1ef7d8-b5cd-4835-8bcb-68b182140fa9",
     "createdTimestamp": 1492094414797,
@@ -721,7 +792,8 @@ Example: <br>
     ],
     "requiredActions": []
   }
-]`
+]
+```
 
 - HTTP method: PUT <br>
 - Required: PUT method requires either `username` or `id` query in the URL
@@ -741,18 +813,19 @@ It is also important to mention that `username` field can't be modified nor upda
 It returns a 204 code response<br>
 
 Example: <br>
-`PUT` <br>
-`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
-`body = {
+```
+PUT
+url = URI("http://<address>:<port>/api/v1/users?username=user01")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+body = {
 "credentials":[{"type":"password","value":"1234"}],
 "firstName": "MYFIRSTNAME",
 "lastName": "lastName",
 "attributes":{"phone_number":[123123123],"userType":["developer"], "public_key": "asniu42783GgGFGg3827receg", "deck_num": "192"}
-}`
-
+}
+```
 - Response: <br>
-`204 No Content`<br>
+`204 No Content`
 
 - HTTP method: DELETE <br>
 - Required: DELETE method requires either `username` or `id` query in the URL<br>
@@ -761,9 +834,11 @@ Example: <br>
 It returns a 204 code response<br>
 
 Example: <br>
-`DELETE` <br>
-`url = URI("http://<address>:<port>/api/v1/users?username=user01")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+DELETE
+url = URI("http://<address>:<port>/api/v1/users?username=user01")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
 `204 No Content`
 
@@ -774,7 +849,6 @@ Action | HTTP method | Path | Response | Requires token
 Get service data / List registered service clients | GET | /api/v1/services<br>/api/v1/services?name="name"<br>/api/v1/services?id="id"<br> | 200: OK<br>400: Bad request | No
 Delete service client | DELETE | /api/v1/services?name="name"<br>/api/v1/services?id="id"<br> | 204: No content<br>400: Bad request | No
 
-
 User Management expected message format for get/list and delete services: <br>
 - HTTP method: GET <br>
 - Optional: GET method optionally can query for `name` and `id` in the URL<br>
@@ -782,11 +856,14 @@ User Management expected message format for get/list and delete services: <br>
 It returns a list of service' clients or client data with their/its stored information<br>
 
 Example: <br>
-`GET` <br>
-`url = URI("http://<address>:<port>/api/v1/services?name=son-catalogue")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+GET
+url = URI("http://<address>:<port>/api/v1/services?name=son-catalogue")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
-`[
+```
+[
 {
     "id": "e3688103-2132-47d6-859b-2742ee9e4662",
     "clientId": "son-catalogue",
@@ -795,7 +872,7 @@ Example: <br>
     "clientAuthenticatorType": "client-secret",
 ...
 ]
-`
+```
 
 - HTTP method: DELETE <br>
 - Required: DELETE method requires either `name` or `id` query in the URL<br>
@@ -804,9 +881,11 @@ Example: <br>
 It returns a 204 code response<br>
 
 Example: <br>
-`DELETE` <br>
-`url = URI("http://<address>:<port>/api/v1/services?name=son-catalogue")` <br>
-`request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'` <br>
+```
+DELETE
+url = URI("http://<address>:<port>/api/v1/services?name=son-catalogue")
+request["authorization"] = 'Bearer eyJhbGciOiJSkxX0NpUUhmTm9nIn0...'
+```
 - Response: <br>
 `204 No Content`
 
