@@ -79,8 +79,8 @@ User registration template definition:
 <br>
 ```
 `username`: The user account name. REQUIRED <br>
-```
 `enabled`: States if the user account is enabled. **true** by default. REQUIRED <br>
+```
 `totp`: Time Based QR code authentication. **false** by default <br>
 `emailVerified`: States if user's email address is verified . **false** by default. REQUIRED <br>
 `firstName`: User's first name. REQUIRED <br>
