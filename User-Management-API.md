@@ -76,53 +76,53 @@ User Management expected message format:
 ```
 
 User registration template definition:<br>
-
 _username_: The user account name. REQUIRED <br>
 _enabled_: States if the user account is enabled. **true** by default. REQUIRED <br>
-`totp`: Time Based QR code authentication. **false** by default <br>
-`emailVerified`: States if user's email address is verified . **false** by default. REQUIRED <br>
-`firstName`: User's first name. REQUIRED <br>
-`lastName`: User's last name. REQUIRED <br>
-`email`: User's email address. REQUIRED <br>
-`credentials`:  <br>
-`{type`: Type of credential. Set to **password** for users. REQUIRED <br>
-`value}`:  The user's password. REQUIRED <br>
-`requiredActions`: User's actions to enable the account. Set it **[]** by default. REQUIRED <br>
-`federatedIdentities`: Links electronic user's identity. Set it **[]** by default.  <br>
-`attributes`:  Custom dict to set user's properties. Each dict's key value is a list. <br>
+_totp_: Time Based QR code authentication. **false** by default <br>
+_emailVerified_: States if user's email address is verified . **false** by default. REQUIRED <br>
+_firstName_: User's first name. REQUIRED <br>
+_lastName_: User's last name. REQUIRED <br>
+_email_: User's email address. REQUIRED <br>
+_credentials_:  <br>
+_{type_: Type of credential. Set to **password** for users. REQUIRED <br>
+_value}_:  The user's password. REQUIRED <br>
+_requiredActions_: User's actions to enable the account. Set it **[]** by default. REQUIRED <br>
+_federatedIdentities_: Links electronic user's identity. Set it **[]** by default.  <br>
+_attributes_:  Custom dict to set user's properties. Each dict's key value is a list.
+
 This is used by son-gtkusr to assign User Type roles: <br>
-`{"userType": ["Type of user"]}`: User type declares the user role to be assigned (developer, customer..). REQUIRED <br>
-`realmRoles`: User roles that enables permissions for realm scope. Set it **[]** by default. <br>
-`clientRoles`: User roles that enables permissions for micro-service scope. Set it **{}** by default. <br>
-`groups`: User aggregation groups. Set it **[]** by default. <br>
-<br>
-Micro-service Client registration template definition:
-<br>
-`clientId`: Micro-service name. REQUIRED <br>
-`surrogateAuthRequired`: Set **false** by default. <br>
-`enabled`: Set to **true** to enable the service account. REQUIRED <br>
-`clientAuthenticatorType`: Type of credentials. Set to **client-secret**. REQUIRED <br>
-`secret`: Service account password value. REQUIRED <br>
-`redirectUris`: Sets a redirect URI. It is not used but is a required field. <br>
-`["/auth/myclient"]`: Pattern of redirect URI. REQUIRED <br>
-`webOrigins`: Root of the micro-service. Set to **[]** by default. <br>
-`notBefore`: Internal parameter: Set to **0** by default. <br>
-`bearerOnly`: Set to **false**. REQUIRED <br>
-`consentRequired`: Set to **false**. REQUIRED <br>
-`standardFlowEnabled`: Enables standard token flow. Set to **true**. REQUIRED <br>
-`implicitFlowEnabled`: **false**. REQUIRED <br>
-`directAccessGrantsEnabled`: Enables service account auth flow. Set to **true**. REQUIRED <br>
-`serviceAccountsEnabled`: Enables a service account for the micro-service. Set to **true**. REQUIRED <br>
-`publicClient`: Disables auth. Set to **false**. REQUIRED <br>
-`frontchannelLogout`: Allows external logout. Set to **false**, <br>
-`protocol`: States the auth standard protocol. Set to **"openid-connect"**. REQUIRED <br>
-`fullScopeAllowed`: Enables admin role. Set to **false**. REQUIRED <br>
-<br>
+_{"userType": ["Type of user"]}_: User type declares the user role to be assigned (developer, customer..). REQUIRED <br>
+_realmRoles_: User roles that enables permissions for realm scope. Set it **[]** by default. <br>
+_clientRoles_: User roles that enables permissions for micro-service scope. Set it **{}** by default. <br>
+_groups_: User aggregation groups. Set it **[]** by default. <br>
+
+Micro-service Client registration template definition:<br>
+_clientId_: Micro-service name. REQUIRED <br>
+_surrogateAuthRequired_: Set **false** by default. <br>
+_enabled_: Set to **true** to enable the service account. REQUIRED <br>
+_clientAuthenticatorType_: Type of credentials. Set to **client-secret**. REQUIRED <br>
+_secret_: Service account password value. REQUIRED <br>
+_redirectUris_: Sets a redirect URI. It is not used but is a required field. <br>
+_["/auth/myclient"]_: Pattern of redirect URI. REQUIRED <br>
+_webOrigins_: Root of the micro-service. Set to **[]** by default. <br>
+_notBefore_: Internal parameter: Set to **0** by default. <br>
+_bearerOnly_: Set to **false**. REQUIRED <br>
+_consentRequired_: Set to **false**. REQUIRED <br>
+_standardFlowEnabled_: Enables standard token flow. Set to **true**. REQUIRED <br>
+_implicitFlowEnabled_: **false**. REQUIRED <br>
+_directAccessGrantsEnabled_: Enables service account auth flow. Set to **true**. REQUIRED <br>
+_serviceAccountsEnabled_: Enables a service account for the micro-service. Set to **true**. REQUIRED <br>
+_publicClient_: Disables auth. Set to **false**. REQUIRED <br>
+_frontchannelLogout_: Allows external logout. Set to **false**, <br>
+_protocol_: States the auth standard protocol. Set to **"openid-connect"**. REQUIRED <br>
+_fullScopeAllowed_: Enables admin role. Set to **false**. REQUIRED <br>
+
 User 'sampleuser' registration example: <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/register/user")` <br>
-`request.content_type = 'application/json'` <br>
-`request.body = {"username" => "sampleuser",
+```
+POST
+url = URI("http://<address>:<port>/api/v1/register/user")
+request.content_type = 'application/json'
+request.body = {"username" => "sampleuser",
           "enabled" => true,
           "totp" => false,
           "emailVerified" => false,
@@ -138,19 +138,23 @@ User 'sampleuser' registration example: <br>
           "attributes" => {"userType": ["developer"]},
           "realmRoles" => [],
           "clientRoles" => {},
-          "groups" => ["developers"]}` <br>
-<br>
+          "groups" => ["developers"]}
+```
+
 - Response: <br>
-`{
+```
+{
   "username": "sampleuser",
   "userId": "83c4118a-f25e-4963-b6fe-b5dedfed6503"
-}`
+}
+```
 
 Micro-service 'son-catalogue' registration example: <br>
-`POST` <br>
-`url = URI("http://<address>:<port>/api/v1/register/service")` <br>
-`request.content_type = 'application/json'` <br>
-`request.body = {"clientId"=> "son-catalogue",
+```
+POST
+url = URI("http://<address>:<port>/api/v1/register/service")
+request.content_type = 'application/json'
+request.body = {"clientId"=> "son-catalogue",
     "surrogateAuthRequired"=> false,
     "enabled"=> true,
     "clientAuthenticatorType"=> "client-secret",
@@ -170,7 +174,8 @@ Micro-service 'son-catalogue' registration example: <br>
     "frontchannelLogout"=> false,
     "protocol"=> "openid-connect",
     "fullScopeAllowed"=> false
-}`
+}
+```
 
 --------------------------------------------------------------------------------------------------
 
