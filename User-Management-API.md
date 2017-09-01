@@ -6,6 +6,18 @@ The Gatekeeper's User Management is responsible for the authentication and autho
 
 The User Management module's architecture is currently composed by three key different sub-components, which are the Adapter (the API, found in `son-gkeeper/son-gtkusr`), Keycloak and support MongoDB Database.
 
+```
+                              +-----------------------------------------------+                   
+                              |                 User Management               |
+                              |    +--------------+         +-----------+     |
++----------------+            |    |   Adapter    +---------+ Keycloak  |     |   
+| Gatekeeper API +------------+    | (son-gtkusr) |         +-----------+     | 
++----------------+            |    |      /       |         +-----------+     |
+                              |    |     API      +---------+  MongoDB  |     |
+                              |    +--------------+         +-----------+     |
+                              +-----------------------------------------------+
+```
+
 # User Management API Input Message definition
 
 Action | HTTP method | Path | Response | Requires token
