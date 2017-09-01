@@ -75,47 +75,47 @@ User Management expected message format:
       "fullScopeAllowed": false}
 ```
 
-User registration template definition:<br>
-_username_: The user account name. REQUIRED <br>
-_enabled_: States if the user account is enabled. **true** by default. REQUIRED <br>
-_totp_: Time Based QR code authentication. **false** by default <br>
-_emailVerified_: States if user's email address is verified . **false** by default. REQUIRED <br>
-_firstName_: User's first name. REQUIRED <br>
-_lastName_: User's last name. REQUIRED <br>
-_email_: User's email address. REQUIRED <br>
-_credentials_:  <br>
-_{type_: Type of credential. Set to **password** for users. REQUIRED <br>
-_value}_:  The user's password. REQUIRED <br>
-_requiredActions_: User's actions to enable the account. Set it **[]** by default. REQUIRED <br>
-_federatedIdentities_: Links electronic user's identity. Set it **[]** by default.  <br>
-_attributes_:  Custom dict to set user's properties. Each dict's key value is a list.
+User registration template definition:
+* _username_: The user account name. REQUIRED
+* _enabled_: States if the user account is enabled. **true** by default. REQUIRED
+* _totp_: Time Based QR code authentication. **false** by default
+* _emailVerified_: States if user's email address is verified . **false** by default. REQUIRED
+* _firstName_: User's first name. REQUIRED
+* _lastName_: User's last name. REQUIRED
+* _email_: User's email address. REQUIRED
+* _credentials_:
+* _{type_: Type of credential. Set to **password** for users. REQUIRED
+* _value}_:  The user's password. REQUIRED
+* _requiredActions_: User's actions to enable the account. Set it **[]** by default. REQUIRED
+* _federatedIdentities_: Links electronic user's identity. Set it **[]** by default.
+* _attributes_:  Custom dict to set user's properties. Each dict's key value is a list.
 
 This is used by son-gtkusr to assign User Type roles: <br>
-_{"userType": ["Type of user"]}_: User type declares the user role to be assigned (developer, customer..). REQUIRED <br>
-_realmRoles_: User roles that enables permissions for realm scope. Set it **[]** by default. <br>
-_clientRoles_: User roles that enables permissions for micro-service scope. Set it **{}** by default. <br>
-_groups_: User aggregation groups. Set it **[]** by default. <br>
+* _{"userType": ["Type of user"]}_: User type declares the user role to be assigned (developer, customer..). REQUIRED
+* _realmRoles_: User roles that enables permissions for realm scope. Set it **[]** by default.
+* _clientRoles_: User roles that enables permissions for micro-service scope. Set it **{}** by default.
+* _groups_: User aggregation groups. Set it **[]** by default.
 
-Micro-service Client registration template definition:<br>
-_clientId_: Micro-service name. REQUIRED <br>
-_surrogateAuthRequired_: Set **false** by default. <br>
-_enabled_: Set to **true** to enable the service account. REQUIRED <br>
-_clientAuthenticatorType_: Type of credentials. Set to **client-secret**. REQUIRED <br>
-_secret_: Service account password value. REQUIRED <br>
-_redirectUris_: Sets a redirect URI. It is not used but is a required field. <br>
-_["/auth/myclient"]_: Pattern of redirect URI. REQUIRED <br>
-_webOrigins_: Root of the micro-service. Set to **[]** by default. <br>
-_notBefore_: Internal parameter: Set to **0** by default. <br>
-_bearerOnly_: Set to **false**. REQUIRED <br>
-_consentRequired_: Set to **false**. REQUIRED <br>
-_standardFlowEnabled_: Enables standard token flow. Set to **true**. REQUIRED <br>
-_implicitFlowEnabled_: **false**. REQUIRED <br>
-_directAccessGrantsEnabled_: Enables service account auth flow. Set to **true**. REQUIRED <br>
-_serviceAccountsEnabled_: Enables a service account for the micro-service. Set to **true**. REQUIRED <br>
-_publicClient_: Disables auth. Set to **false**. REQUIRED <br>
-_frontchannelLogout_: Allows external logout. Set to **false**, <br>
-_protocol_: States the auth standard protocol. Set to **"openid-connect"**. REQUIRED <br>
-_fullScopeAllowed_: Enables admin role. Set to **false**. REQUIRED <br>
+Micro-service Client registration template definition:
+* _clientId_: Micro-service name. REQUIRED
+* _surrogateAuthRequired_: Set **false** by default.
+* _enabled_: Set to **true** to enable the service account. REQUIRED
+* _clientAuthenticatorType_: Type of credentials. Set to **client-secret**. REQUIRED
+* _secret_: Service account password value. REQUIRED
+* _redirectUris_: Sets a redirect URI. It is not used but is a required field.
+* _["/auth/myclient"]_: Pattern of redirect URI. REQUIRED
+* _webOrigins_: Root of the micro-service. Set to **[]** by default.
+* _notBefore_: Internal parameter: Set to **0** by default. 
+* _bearerOnly_: Set to **false**. REQUIRED
+* _consentRequired_: Set to **false**. REQUIRED
+* _standardFlowEnabled_: Enables standard token flow. Set to **true**. REQUIRED
+* _implicitFlowEnabled_: **false**. REQUIRED
+* _directAccessGrantsEnabled_: Enables service account auth flow. Set to **true**. REQUIRED
+* _serviceAccountsEnabled_: Enables a service account for the micro-service. Set to **true**. REQUIRED
+* _publicClient_: Disables auth. Set to **false**. REQUIRED
+* _frontchannelLogout_: Allows external logout. Set to **false**.
+* _protocol_: States the auth standard protocol. Set to **"openid-connect"**. REQUIRED
+* _fullScopeAllowed_: Enables admin role. Set to **false**. REQUIRED
 
 User 'sampleuser' registration example: <br>
 ```
