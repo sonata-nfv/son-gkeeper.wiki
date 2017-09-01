@@ -32,7 +32,8 @@ User Management expected message format:
 
 - User Registration JSON object:
 
-`{"username" => "user",
+```
+{"username" => "user",
           "enabled" => true,
           "totp" => false,
           "emailVerified" => false,
@@ -48,8 +49,8 @@ User Management expected message format:
           "attributes" => {"userType": ["developer"]},
           "realmRoles" => [],
           "clientRoles" => {},
-          "groups" => []}`
-
+          "groups" => []}
+```
 - Service Registration JSON object:
 
 `{"clientId": "myclient",
