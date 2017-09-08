@@ -16,6 +16,13 @@ The base `URL` used throughout this documentation (`<base URL>` from here on) is
 * [[Administration|Administration usage]]
 
 # Build and install
-## Instructions and specs for deployment
-## Instructions and specs for configuration
+## Install
+Installing the Gatekeeper is really easy. You'll need:
 
+1. the [ruby](http://www.ruby-lang.org) programming language: we prefer doing this by using a version manager tool such as [rvm](https://rvm.io) or [rbenv](http://rbenv.org) (we are using version **2.2.3**);
+1. in each one of the subfolders, just run:
+  1. `bundle install`
+  1. please follow each specific folder's instructions on which environment variables to set
+  1. `foreman start`
+
+## Configuration
