@@ -32,7 +32,7 @@ curl <base URL>/vims -H 'authorization:bearer <token>'
     "request_uuid":"f876549d-35a5-43fb-b9f4-a76e0199e84e"
 }
 ```
-# `/vims/<vim id>`
+# `/vims/<request id>`
 ## GET
 Through this endpoint GET request, the Gatekeeper returns the `JSON` formatted vim data.
 
@@ -83,7 +83,7 @@ curl <base URL>/wims -H 'authorization:bearer <token>'
 }
 ```
 
-# `/wims/<wim id>`
+# `/wims/<request id>`
 ## GET
 Through this endpoint GET request, the Gatekeeper returns a `JSON` formatted meta-data of the given WIM.
 
