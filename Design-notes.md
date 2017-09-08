@@ -3,5 +3,5 @@ This and connected pages summarise some of the design notes of [SONATA's Gatekee
 * [[Download package file]]
 * [[Integrate user management]]
 * [[Integrate licence management]]
-* [[Integrate kpis management]]
+* [[Integrate rate limit]]
 * [[Feature toggling]]
