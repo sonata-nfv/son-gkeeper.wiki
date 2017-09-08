@@ -1,7 +1,7 @@
 This page details the **Administration**-related endpoints of the SONATA Gatekeeper API.
 
 # `/`
-* **Response:**
+* Response:
 ```
 ---
   swagger: "2.0"
@@ -640,6 +640,47 @@ This page details the **Administration**-related endpoints of the SONATA Gatekee
 This endpoint will provide the HTML formatted documentation.
 
 # `/admin/logs`
+This endpoint returns the content of the logs of the `api` micro-service.
+* Request:
+```
+
+curl <base url>/admin/logs
+```
+* Response:
+```
+...
+D, [2017-09-08 08:31:11#8] DEBUG -- GtkApi:: GET /api/v2/services: links: request_url=http://sp.int3.sonata-nfv.eu/api/v2/services, limit=10, offset=0, total=1
+D, [2017-09-08T08:31:11.318371 #8] DEBUG -- GtkApi: Schema=http, host=sp.int3.sonata-nfv.eu, path=/api/v2/services
+D, [2017-09-08 08:31:11#8] DEBUG -- GtkApiHelper.build_pagination_headers: url: http://sp.int3.sonata-nfv.eu/api/v2/services, limit: 10, offset: 0, total: 1
+D, [2017-09-08 08:31:11#8] DEBUG -- GtkApi:: GET /api/v2/services: links: <http://sp.int3.sonata-nfv.eu/api/v2/services?offset=0&limit=10>; rel="first",<http://sp.int3.sonata-nfv.eu/api/v2/services?offset=0&limit=10>; rel="last"
+D, [2017-09-08T08:31:11.318531 #8] DEBUG -- GtkApi::KpiManagerService#update_metric: entered with {:job=>"sonata", :instance=>"gtkapi", :metric_type=>"counter", :name=>"services_metadata_queries", :docstring=>"how many service metadata queries have been made", :base_labels=>{:result=>"ok", :uuid=>"", :elapsed_time=>"0.103654518", :method=>"GET", :module=>"services", :time_stamp=>2017-09-08 08:31:11 UTC}}
+D, [2017-09-08T08:31:11.318560 #8] DEBUG -- GtkApi::KpiManagerService#update_metric: url = http://sp.int3.sonata-nfv.eu:5400
+D, [2017-09-08T08:31:11.318616 #8] DEBUG -- GtkApi::ManagerService#putCurb: entered with url=http://sp.int3.sonata-nfv.eu:5400/kpis, body={"job":"sonata","instance":"gtkapi","metric_type":"counter","name":"services_metadata_queries","docstring":"how many service metadata queries have been made","base_labels":{"result":"ok","uuid":"","elapsed_time":"0.103654518","method":"GET","module":"services","time_stamp":"2017-09-08 08:31:11 UTC"}}
+D, [2017-09-08T08:31:11.413009 #8] DEBUG -- GtkApi::ManagerService#putCurb: response body=
+D, [2017-09-08T08:31:11.413059 #8] DEBUG -- GtkApi::ManagerService#putCurb: status 201, parsed_response=[]
+E, [2017-09-08T08:31:11.413095 #8] ERROR -- GtkApi::KpiManagerService#update_metric: response={:status=>201, :count=>1, :items=>[], :message=>"OK"}
+172.20.0.34 - - [08/Sep/2017:08:31:11 +0000] "GET /api/v2/services HTTP/1.0" 200 1748 0.1991
+D, [2017-09-08 08:31:14#8] DEBUG -- GtkApi GET /admin/logs: entered
+```
+
+# `/admin/<micro-service name>/logs`
+This endpoint returns the content of the logs of the micro-service given in the `URL` (for a list of available micro-service names see the next section, on the `/available-services` endpoint).
+* Request:
+```
+curl <base url>/admin/packages/logs
+```
+* Response:
+```
+...
+D, [2017-09-08 08:24:19#7] DEBUG -- GtkPkg:: GET "/packages/?offset=0&limit=10": entered
+D, [2017-09-08T08:24:19.015749 #7] DEBUG -- Catalogue.find: params={"offset"=>"0", "limit"=>"10"}, headers={"Accept"=>"application/json", "Content-Type"=>"application/json", :params=>{"offset"=>"0", "limit"=>"10"}}
+D, [2017-09-08T08:24:19.049483 #7] DEBUG -- Catalogue.find: response was [{"created_at":"2017-09-08T01:48:18.377+00:00","md5":"510341c643b740192d08d85143d68c49","pd":{"description":"SONATA vTC Y1 demo service","descriptor_version":"1.0","entry_service_template":"/service_descriptors/sonata-demo.yml","maintainer":"Steven Van Rossem, Ghent University","name":"sonata-vtc-service-sp","package_content":[{"content-type":"application/sonata.service_descriptor","md5":"9e87f0349779603960dfea601280298e","name":"/service_descriptors/sonata-demo.yml"},{"content-type":"application/sonata.function_descriptor","md5":"e84bc7ba1a5045d560fbff4ade9f95b5","name":"/function_descriptors/vtc-vnf-vnfd.yml"}],"schema":"https://raw.githubusercontent.com/sonata-nfv/son-schema/master/package-descriptor/pd-schema.yml","sealed":true,"vendor":"eu.sonata-nfv.package","version":"0.4"},"signature":null,"son_package_uuid":"106d4825-34fe-44eb-874a-1c76104790e4","status":"active","updated_at":"2017-09-08T01:48:18.789+00:00","username":"jenkins","uuid":"5b7544d2-a3c9-4618-b049-ec363e135f6d"}]
+D, [2017-09-08 08:24:19#7] DEBUG -- GtkPkg:: GET "/packages/?offset=0&limit=10": packages: [{"created_at"=>"2017-09-08T01:48:18.377+00:00", "md5"=>"510341c643b740192d08d85143d68c49", "pd"=>{"description"=>"SONATA vTC Y1 demo service", "descriptor_version"=>"1.0", "entry_service_template"=>"/service_descriptors/sonata-demo.yml", "maintainer"=>"Steven Van Rossem, Ghent University", "name"=>"sonata-vtc-service-sp", "package_content"=>[{"content-type"=>"application/sonata.service_descriptor", "md5"=>"9e87f0349779603960dfea601280298e", "name"=>"/service_descriptors/sonata-demo.yml"}, {"content-type"=>"application/sonata.function_descriptor", "md5"=>"e84bc7ba1a5045d560fbff4ade9f95b5", "name"=>"/function_descriptors/vtc-vnf-vnfd.yml"}], "schema"=>"https://raw.githubusercontent.com/sonata-nfv/son-schema/master/package-descriptor/pd-schema.yml", "sealed"=>true, "vendor"=>"eu.sonata-nfv.package", "version"=>"0.4"}, "signature"=>nil, "son_package_uuid"=>"106d4825-34fe-44eb-874a-1c76104790e4", "status"=>"active", "updated_at"=>"2017-09-08T01:48:18.789+00:00", "username"=>"jenkins", "uuid"=>"5b7544d2-a3c9-4618-b049-ec363e135f6d"}]
+D, [2017-09-08 08:24:19#7] DEBUG -- GtkPkg:: GET "/packages/?offset=0&limit=10": leaving with 1 package(s) found
+172.20.0.1 - - [08/Sep/2017:08:24:19 +0000] "GET /packages?offset=0&limit=10 HTTP/1.1" 200 998 0.0347
+D, [2017-09-08 08:35:14#7] DEBUG -- : GtkPkg: entered GET /admin/logs
+```
+
 # `/available-services`
 This endpoint returns a list of the available micro-services. Each element of the list consists of three fields:
 * `alive_since`: the date since the micro-service is running;
@@ -648,11 +689,11 @@ This endpoint returns a list of the available micro-services. Each element of th
 
 When a micro-service does not implement the internal `API` needed to retrieve `alive_since` and calculate `seconds`, the value `null` is given to both these fields.
 
-* **Request:**
+* Request:
 ```
-curl /api/v2/available-services
+curl <base url>/api/v2/available-services
 ```
-* **Response:**
+* Response:
 ```javascript
 [
     {
