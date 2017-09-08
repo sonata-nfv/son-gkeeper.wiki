@@ -25,4 +25,9 @@ Installing the Gatekeeper is really easy. You'll need:
   1. please follow each specific folder's instructions on which environment variables to set
   1. `foreman start`
 
+Installation can also be done using [son-install](https://github.com/sonata-nfv/son-install).
+
 ## Configuration
+In the [ruby](http://www.ruby-lang.org) modules, configuration is in a `services.yml` (or `services.yml.erb`) file (e.g., [this one](https://github.com/sonata-nfv/son-gkeeper/blob/master/son-gtkapi/config/services.yml)), in the `config` folder of each one of the modules. The exception is the [Licence Management](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtklic) module, built in [python](), which has that configuration in the [`settings.py`](https://github.com/sonata-nfv/son-gkeeper/blob/master/son-gtklic/settings.py) file, at the [root of the module](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtklic).
+
+Needed `ENV` variables are also set in each one of the module's `Dockerfile` (e.g., [this one](https://github.com/sonata-nfv/son-gkeeper/blob/master/son-gtkapi/Dockerfile) from the Gatekeeper's API).
