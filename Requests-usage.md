@@ -2,7 +2,7 @@ This page details the **Requests**-related endpoints of the SONATA Gatekeeper AP
 
 Requests are made to create, update or delete service instances. Requests have the following state diagram.
 
-
+![Requests' state diagram](images/RequestStateDiagram.png)
 
 # `/requests`
 ## POST
