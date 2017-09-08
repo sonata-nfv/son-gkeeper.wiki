@@ -3,7 +3,5 @@ Here we document the **SONATA's Gatekeeper** component, both in terms of its [[i
 
 # Documentation
 The documentation produced can be found in the following pages:
-* [[Design notes]]
 * [[Usage documentation]]
-
-
+* [[Design notes]]
