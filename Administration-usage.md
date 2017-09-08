@@ -1,6 +1,11 @@
 This page details the **Administration**-related endpoints of the SONATA Gatekeeper API.
 
 # `/`
+This endpoint provides the `API` documentation in [Swagger](http://swagger.io) format.
+* Request:
+```
+curl <base url>/
+```
 * Response:
 ```
 ---
@@ -636,8 +641,6 @@ This page details the **Administration**-related endpoints of the SONATA Gatekee
       description: "Offset the list of returned results by this amount. Default is zero"
       type: "integer"
 ```
-# `/doc`
-This endpoint will provide the HTML formatted documentation.
 
 # `/admin/logs`
 This endpoint returns the content of the logs of the `api` micro-service.
