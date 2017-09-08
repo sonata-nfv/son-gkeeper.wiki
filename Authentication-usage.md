@@ -104,7 +104,7 @@ curl -X OPTIONS <base URL>/users -H 'authorization:bearer <token>'
 <empty>
 ```
 
-### `/users/<user_uuid>`
+# `/users/<user_uuid>`
 
 ## GET
 
