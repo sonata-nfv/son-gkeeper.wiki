@@ -19,5 +19,3 @@ The base `URL` used throughout this documentation (`<base URL>` from here on) is
 ## Instructions and specs for deployment
 ## Instructions and specs for configuration
 
-[1]: http://sonata-nfv.eu/sites/default/files/sonata/public/content-files/deliverables/SONATA%20D4.1%20Orchestrator%20Prototype.pdf
-[2]: http://www.docker.com
