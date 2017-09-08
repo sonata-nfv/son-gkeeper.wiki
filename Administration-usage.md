@@ -1,6 +1,6 @@
 This page details the **Administration**-related endpoints of the SONATA Gatekeeper API.
 
-At the moment of writing, any user role has access to these endpoints, but this may change in the future. Therefore, all these endpoints are under the `anonymous operations` type of `rate limit` (for further details on the `rate limit` implementation, please check the [Rate Limit Design]()).
+At the moment of writing, any user role has access to these endpoints, but this may change in the future. Therefore, all these endpoints are under the `anonymous operations` type of `rate limit` (for further details on the `rate limit` implementation, please check the [Integrate the Rate Limit](https://github.com/sonata-nfv/son-gkeeper/wiki/Integrate-rate-limit) wiki page).
 
 # `/`
 This endpoint provides the `API` documentation in [Swagger](http://swagger.io) format.
