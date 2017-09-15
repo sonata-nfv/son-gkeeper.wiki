@@ -7,7 +7,11 @@ Requests are made to create, update or delete service instances. Requests have t
 * **New:** this is the default state for new `CREATE` request. The request has been submitted to the [MANO Framework]() and no answer has yet been received;
 * **Instantiating:** 
 * **Created:**
-* **Error:*
+* **Updating:**
+* **Updated:**
+* **Terminating:**
+* **Terminated:**
+* **Error:**
 
 # `/requests`
 ## POST
