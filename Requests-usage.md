@@ -4,6 +4,11 @@ Requests are made to create, update or delete service instances. Requests have t
 
 ![Requests' state diagram](images/RequestStateDiagram.png)
 
+* **New:** this is the default state for new `CREATE` request. The request has been submitted to the [MANO Framework]() and no answer has yet been received;
+* **Instantiating:** 
+* **Created:**
+* **Error:*
+
 # `/requests`
 ## POST
 Through this endpoint POST request, the Gatekeeper creates a request, stores it in a database and submits it to the MANO Framework, returning a `JSON` formatted request.
