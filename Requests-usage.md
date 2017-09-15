@@ -4,18 +4,18 @@ Requests are made to create, update or delete service instances. Requests have t
 
 ![Requests' state diagram](images/RequestStateDiagram.png)
 
-* **New:** this is the default state for new `CREATE` request. The request has been submitted to the [MANO Framework]() and no answer has yet been received;
-* **Instantiating:** 
-* **Created:**
-* **Updating:**
-* **Updated:**
-* **Terminating:**
-* **Terminated:**
-* **Error:**
+* **New:** this is the default state for new `CREATE` request. The request has been submitted to the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) and no answer has yet been received;
+* **Instantiating:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the request and is working on its execution;
+* **Created:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished instantiating the service;
+* **Updating:** the customer who had previously requested the service instantiation is now requesting an update (through the the [BSS](https://github.com/sonata-nfv/son-bss)). The [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the `UPDATE` request and is working on its execution;
+* **Updated:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished updating the service instance;
+* **Terminating:** the customer who had previously requested the service instantiation is now requesting a termination (through the the [BSS](https://github.com/sonata-nfv/son-bss)). The [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the `TERMINATE` request and is working on its execution;
+* **Terminated:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished terminating the service instance;
+* **Error:** whenever the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) fails to execute a `CREATE`, `UPDATE` or `TERMINATE` request, the request is put into this state.
 
 # `/requests`
 ## POST
-Through this endpoint POST request, the Gatekeeper creates a request, stores it in a database and submits it to the MANO Framework, returning a `JSON` formatted request.
+Through this endpoint POST request, the Gatekeeper creates a request, stores it in a database and submits it to the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework), returning a `JSON` formatted request.
 ### Create request
 * Request:
 ```
@@ -38,7 +38,7 @@ If absent from the request, the `request_type` field is treated as having the va
     "updated_at": "2017-09-15T13:36:04.867Z"
 }
 ```
-Please note fields `status` (with value `NEW`) and `service_instance_uuid`(with value `null`): this is because the request to the [MANO Frameowork]() is **asynchronous**. If a request (see GET, below) is done some time after, the answer may be the following:
+Please note fields `status` (with value `NEW`) and `service_instance_uuid`(with value `null`): this is because the request to the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) is **asynchronous**. If a request (see GET, below) is done some time after, the answer may be the following:
 ```javascript
 {
     "began_at": "2017-09-15T13:36:04.805Z", 
