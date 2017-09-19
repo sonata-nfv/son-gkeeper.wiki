@@ -5,3 +5,5 @@ This and connected pages summarise some of the design notes of [SONATA's Gatekee
 * [[Integrate licence management]]
 * [[Integrate the rate limiter|Integrate rate limit]]
 * [[Feature toggling]]
+* [[Working with callbacks]]
+* [[Options in deploying micro-services]]
