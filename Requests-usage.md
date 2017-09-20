@@ -4,16 +4,17 @@ Requests are made to create, update or delete service instances. Service instanc
 
 ![Service Instances' state diagram](images/service_instance_state_diagram.png)
 
+* **Created:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished instantiating or updating the service;
+* **Updating:** the customer who had previously requested the service instantiation is now requesting an update (through the the [BSS](https://github.com/sonata-nfv/son-bss)). The [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the `UPDATE` request and is working on its execution;
+* **Terminating:** the customer who had previously requested the service instantiation is now requesting a termination (through the the [BSS](https://github.com/sonata-nfv/son-bss)). The [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the `TERMINATE` request and is working on its execution;
+
 Requests have the following state diagram.
 
 ![Requests' state diagram](images/request_state_diagram.png)
 
 * **New:** this is the default state for new `CREATE` request. The request has been submitted to the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) and no answer has yet been received;
 * **Instantiating:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the request and is working on its execution;
-* **Created:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished instantiating the service;
-* **Updating:** the customer who had previously requested the service instantiation is now requesting an update (through the the [BSS](https://github.com/sonata-nfv/son-bss)). The [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the `UPDATE` request and is working on its execution;
 * **Updated:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished updating the service instance;
-* **Terminating:** the customer who had previously requested the service instantiation is now requesting a termination (through the the [BSS](https://github.com/sonata-nfv/son-bss)). The [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the `TERMINATE` request and is working on its execution;
 * **Terminated:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished terminating the service instance;
 * **Error:** whenever the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) fails to execute a `CREATE`, `UPDATE` or `TERMINATE` request, the request is put into this state.
 
