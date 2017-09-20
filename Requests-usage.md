@@ -1,8 +1,12 @@
 This page details the **Requests**-related endpoints of the SONATA Gatekeeper API.
 
-Requests are made to create, update or delete service instances. Requests have the following state diagram.
+Requests are made to create, update or delete service instances. Service instances have the following state diagra:
 
-![Requests' state diagram](images/RequestStateDiagram.png)
+![Service Instances' state diagram](images/service_instance_state_diagram.png)
+
+Requests have the following state diagram.
+
+![Requests' state diagram](images/request_state_diagram.png)
 
 * **New:** this is the default state for new `CREATE` request. The request has been submitted to the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) and no answer has yet been received;
 * **Instantiating:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the request and is working on its execution;
