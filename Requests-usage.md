@@ -13,9 +13,8 @@ Requests have the following state diagram.
 ![Requests' state diagram](images/request_state_diagram.png)
 
 * **New:** this is the default state for new `CREATE` request. The request has been submitted to the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) and no answer has yet been received;
-* **Instantiating:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the request and is working on its execution;
-* **Updated:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished updating the service instance;
-* **Terminated:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished terminating the service instance;
+* **Temporary:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has accepted the request and is working on its execution;
+* **Succeeded:** the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) has successfully finished instantiating, updating or terminating the service instance;
 * **Error:** whenever the [MANO Framework](https://github.com/sonata-nfv/son-mano-framework) fails to execute a `CREATE`, `UPDATE` or `TERMINATE` request, the request is put into this state.
 
 # `/requests`
