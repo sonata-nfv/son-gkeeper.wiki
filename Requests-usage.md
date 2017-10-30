@@ -1,6 +1,6 @@
 This page details the **Requests**-related endpoints of the SONATA Gatekeeper API.
 
-Requests are made to create, update or delete service instances. Service instances have the following state diagra:
+Requests are made to create, update or delete service instances. Service instances have the following state diagram:
 
 ![Service Instances' state diagram](images/service_instance_state_diagram.png)
 
