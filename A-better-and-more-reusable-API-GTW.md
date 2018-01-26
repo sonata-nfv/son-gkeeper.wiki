@@ -10,7 +10,7 @@ In SONATA's v3, the Gatekeeper has the architecture shown below.
 The [`Security Gateway`](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-sec-gw) and the [`Gatekeeper API`](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtkapi) modules shown can be made generic so that they can also serve the V&V Platform.
 
 # Discussion
-
+![Proposed API Gateway, to serve both V&V and Service Platforms.](images/5GTANGO-ToBeAPI-Gateway.png)
 # Conclusion
 
 
