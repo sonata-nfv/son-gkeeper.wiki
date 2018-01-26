@@ -3,6 +3,6 @@
 # Context
 In SONATA's v3, the Gatekeeper...
 
-https://github.com/sonata-nfv/son-gkeeper/wiki/Architecture
+![The Gatekeeper's high level architecture.](images/SONATA-GK-HighLevelArchitecture.png)
 
 The generic...
