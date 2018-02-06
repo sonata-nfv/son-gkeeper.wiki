@@ -16,7 +16,11 @@ The result would be something like it is shown in the next picture.
 
 ![Proposed API Gateway, to serve both V&V and Service Platforms.](images/to_be_api_gateway.png)
 
-![Proposed API Gateway, to serve both V&V and Service Platforms.](images/to_be_shared_gateway.png)
+Eventually, more modules could also be made autonomous in order to be re-used (e.g., the `Package Manager`).
+
+This `API Gateway` could be re-used as shown in the next picture:
+
+![How the API Gateway could be re-used](images/to_be_shared_gateway.png)
 
 # Conclusion
 
