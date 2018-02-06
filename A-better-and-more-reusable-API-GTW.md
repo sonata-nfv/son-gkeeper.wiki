@@ -14,7 +14,9 @@ The [`Security Gateway`](https://github.com/sonata-nfv/son-gkeeper/tree/master/s
 
 The result would be something like it is shown in the next picture.
 
-![Proposed API Gateway, to serve both V&V and Service Platforms.](images/5GTANGO-ToBeAPI-Gateway.png)
+![Proposed API Gateway, to serve both V&V and Service Platforms.](images/to_be_api_gateway.png)
+
+![Proposed API Gateway, to serve both V&V and Service Platforms.](images/to_be_shared_gateway.png)
 
 # Conclusion
 
