@@ -1,4 +1,4 @@
-This wiki page summarizes the thoughts and discussions behind 5GTANGO's issue [#225](https://git.cs.upb.de/5gtango/UserStories/issues/225).
+This wiki page summarizes the thoughts and discussions behind 5GTANGO's issue [#225](https://git.cs.upb.de/5gtango/UserStories/issues/225) (pictures' source available [her](https://git.cs.upb.de/5gtango/generalInfo/wikis/plantuml-graphics-for-a-better-and-more-reusable-api-gtw)).
 
 **This is a WiP**!
 
@@ -7,9 +7,14 @@ In SONATA's v3, the Gatekeeper has the architecture shown below.
 
 ![The Gatekeeper's high level architecture.](images/SONATA-GK-HighLevelArchitecture.png)
 
-The [`Security Gateway`](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-sec-gw) and the [`Gatekeeper API`](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtkapi) modules shown can be made generic so that they can also serve the V&V Platform.
+This architecture has served us very well, but we can improve it in order to make the [`Security Gateway`](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-sec-gw) and the [`Gatekeeper API`](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtkapi) more re-usable (namely for the [5GTANGO](http://5gtango.eu/) project, where there'll be a Validation&Verification Platform with similar needs in terms of an **API Gateway**).
 
 # Discussion
+The [`Security Gateway`](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-sec-gw) and the [`Gatekeeper API`](https://github.com/sonata-nfv/son-gkeeper/tree/master/son-gtkapi) modules shown above can be made generic so that they can also serve the V&V Platform.
+
+The result would be something like it is shown in the next picture.
+
+![Proposed API Gateway, to serve both V&V and Service Platforms.](images/5GTANGO-ToBeAPI-Gateway.png)
 
 # Conclusion
 
