@@ -1,4 +1,4 @@
-This wiki page summarizes the thoughts and discussions behind 5GTANGO's issue [#225](https://git.cs.upb.de/5gtango/UserStories/issues/225) (pictures' source available [her](https://git.cs.upb.de/5gtango/generalInfo/wikis/plantuml-graphics-for-a-better-and-more-reusable-api-gtw)).
+This wiki page summarizes the thoughts and discussions behind 5GTANGO's issue [#225](https://git.cs.upb.de/5gtango/UserStories/issues/225) (pictures' source available [here](https://git.cs.upb.de/5gtango/generalInfo/wikis/plantuml-graphics-for-a-better-and-more-reusable-api-gtw)).
 
 **This is a WiP**!
 
