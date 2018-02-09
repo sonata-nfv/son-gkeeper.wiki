@@ -22,6 +22,8 @@ This `API Gateway` could be re-used as shown in the next picture:
 
 ![How the API Gateway could be re-used](images/to_be_shared_gateway.png)
 
+This clearer separation would allow for a (later) replacement of this `API GTW` by another one, like **AWS**'s, **Kong**'s, etc. This is not done at the moment since we would have to pay for AWS sooner or later and using Kong would mean to migrate User Management, KPIs, etc, to their plugins.
+
 # Conclusion
 
 
