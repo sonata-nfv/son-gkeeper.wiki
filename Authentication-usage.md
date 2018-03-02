@@ -170,7 +170,7 @@ A user may have simultaneously several valid sessions.
 Creates a session (i.e., logs in).
 * Request:
 ```
-curl -X POST <base URL>/users -d '{"username":"myself", "password":"1234"}'
+curl -X POST <base URL>/sessions -d '{"username":"myself", "password":"1234"}'
 ```
 * Response:
 ```
