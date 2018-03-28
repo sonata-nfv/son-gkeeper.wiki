@@ -192,7 +192,7 @@ curl -X POST <base URL>/sessions -d '{"username":"myself", "password":"1234"}'
 Destroys the session (i.e., logs out).
 * Request:
 ```
-curl -X DELETE <base URL>/users -H 'authorization:bearer <token>'
+curl -X DELETE <base URL>/sessions -H 'authorization:bearer <token>'
 ```
 * Response:
 ```
